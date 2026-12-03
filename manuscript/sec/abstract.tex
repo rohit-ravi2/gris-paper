@@ -3,12 +3,9 @@
 How much of a movement is determined by the body that makes it? We study this question on humanoid robot models by
 treating the body's physical capacities both as the input from which movement is constructed and as a variable that
 can be changed experimentally. A body is described by a simulator model file and a short specification of actuator
-ratings, kinematic chains and support, with the source of every number recorded. From this description we derive a
-torque--speed actuator envelope; a hierarchy of bounds on joint work, each with its assumptions, in which the
-conditional bound is never larger than the peak-power bound for monotone, speed-limited motion; an energy ceiling on takeoff
-speed, with the rigorous per-trajectory bound, the conditional pose-pair bound, the sampled frontier estimate and the
-global ceiling kept distinct; a static-equilibrium certificate relative to a stated contact model; and the joint
-loads induced by a contact. These quantities constrain and seed a search whose objective is only a physical effect,
+ratings, kinematic chains and support, with the source of every number recorded. From this description we derive an actuator envelope, bounds on joint work and takeoff energy, a
+static-equilibrium certificate, and the joint loads induced by a contact. Each is stated with the assumptions it
+needs. These quantities constrain and seed a search whose objective is only a physical effect,
 with no demonstrations and no learned policy. In simulation the search produces coordinated whole-body movements that
 were not programmed, and their organisation follows the body's capacities. The number of joint groups sharing the
 work of a jump rises with the demanded takeoff speed on two humanoid models, and on the one examined at high demand
@@ -17,5 +14,5 @@ and when leg or arm capacity is halved in the specification the division of work
 motion computed from the specification changes the jump strategy that a fixed-budget search finds; this comparison
 was made under an earlier form of the actuator envelope and was replicated in a second simulator and on a second
 robot. Simulations were run in MuJoCo, with that one result replicated in Drake; no hardware experiments were
-performed. The implementation, Generalized Robotic Intelligence Software (GRIS), is a proof of concept.
+performed.
 \end{abstract}

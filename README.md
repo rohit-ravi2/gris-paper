@@ -2,6 +2,8 @@
 
 Private repository for the LaTeX source of the report and the files it references.
 
+The manuscript here is the 3 December 2026 revision that shortens the abstract catalogue, drops the Organisation subsection, and removes the “proof of concept” closer.
+
 This repository is private. The link in the manuscript does not make these files public.
 
 ## Layout
