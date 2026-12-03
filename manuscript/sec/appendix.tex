@@ -1,11 +1,8 @@
 \section{Claim registry, provenance and audits}\label{app:claims}
 
 The main text refers to results in words. This appendix gives, for each, the identifier, grade and wording limits
-from the project's claim registry (\code{CLAIM_REGISTRY.md}) and its addendum of 11 October 2026
-(\code{CLAIM_REGISTRY_ADDENDUM_2026-10-11.md}), and the file each number, table and figure was taken from. Paths are
-relative to the project's source tree, collected under \code{referenced/} at
-\url{https://github.com/rohit-ravi2/gris-paper}. The files \code{EQUATION_SOURCES.md}
-and \code{CLAIM_LOCK.md} that accompany the manuscript give the same maps with line numbers.
+from the project's claim registry and its addendum of 11 October 2026. The \LaTeX{} source of this report, and the
+files it references, are collected at \url{https://github.com/rohit-ravi2/gris-paper}.
 
 \subsection{Grades}
 
@@ -110,43 +107,6 @@ at. (iii) The envelope audit above. Two defects in the certificate's contact-poi
 comparison with simulation: a tilted capsule touching at one end had both ends counted (P11), and a heel point could
 be attached to a thigh geometry above it (P14). An overestimated capsule footprint inflated the G1 foot support by
 40\,mm before the correction described in Section~\ref{sec:gate1}.
-
-\subsection{Sources of numbers, tables and figures}
-
-{\small
-\begin{longtable}{@{}p{0.34\linewidth}p{0.62\linewidth}@{}}
-\caption{Source file for each table, figure and group of numbers outside the registry.}\label{tab:prov}\\
-\toprule
-item & source \\
-\midrule
-\endfirsthead
-\toprule
-item & source \\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-Table~\ref{tab:declared}; Table~\ref{tab:caps}; spec example & \code{src/movement_law/spec/} (schema, derive, capabilities); reviewed spec files; \code{paper/matrix1/} number audit for spec statistics \\
-G1 ratings and mass (Section~\ref{sec:ratings}) & \code{spec/g1.yaml}; \code{results/movements/MOVEMENTS_2026-10-19.md}; \code{results/heldout/summary.json} (Apollo assumption) \\
-Frontier values 7.82, 6.30; 6.59, 4.75, 4.25 & \code{docs/FRONTIER_g1_h1.md}; \code{docs/historical/ANALYTIC_LAYER_VERDICT.md} \\
-Ratio 0.560; human 225.3 and 154.7\,cm; $+2.77$\,m/s; seed spreads & \code{docs/historical/FINDINGS_LEDGER.md} (F-018, F-002, F-017) \\
-Fig.~\ref{fig:overlay} & \code{results/phase9/figs/analytic_vs_dynamic_overlay.png}, copied unchanged \\
-Table~\ref{tab:gate1}; certificate validation & \code{docs/GATE1_STATIC_FEASIBILITY.md} \\
-Table~\ref{tab:intrinsic} & \code{results/unified/fall/intrinsic.json} (values re-read for this revision) \\
-Eq.~\eqref{eq:capshare} value 4.66 & \code{docs/historical/TAUTOLOGY_AUDITS.md} \\
-Table~\ref{tab:throwrec}; Fig.~\ref{fig:throwrec}; segment speeds and timings; seeded against unseeded throw & \code{docs/historical/PHASE11_RESULTS.md} \\
-Fig.~\ref{fig:ladder} & registry (JUMP-01, JUMP-03, JUMP-04); \code{docs/historical/PHASE13_RESULTS.md} \\
-Fig.~\ref{fig:mech}; 16.0\,m/s throw record & \code{results/mechanism_corrected_throw.png}, copied unchanged; \code{results/mechanism_corrected_throw.json}; \code{results/audit_baseline_manifest.json} \\
-Table~\ref{tab:capacity}; Table~\ref{tab:construct}; Eq.~\eqref{eq:own} values & \code{results/construct/LEDGER.md} (work by group, release-speed decomposition, validity, budget); addendum \\
-Table~\ref{tab:mjobs} & \code{results/movements/MOVEMENTS_2026-10-19.md}; \code{results/overnight/QUOTABLE_OCT27.md} \S F \\
-Running (Section~\ref{sec:run}); stride-model ceilings & \code{results/overnight/QUOTABLE_OCT27.md} \S A3, \S E; \code{results/heldout/summary.json} \\
-Cell matrix (Section~\ref{app:matrix}) & \code{paper/matrix1/main.tex} and its generated tables \\
-Activities; Table~\ref{tab:segments} & \code{docs/framework/ACTIVITIES_SCOREBOARD.md}; \code{WRAPUP.md} (1 December 2026) \\
-Landing; Table~\ref{tab:disturb} & \code{docs/historical/PHASE14_RESULTS.md}; registry (LAND-01..03) \\
-Carrying; Table~\ref{tab:score} & \code{results/overnight/QUOTABLE_OCT27.md} \S A1, \S C1, \S E1 \\
-Controlled descent; Table~\ref{tab:rho} & \code{docs/FALLING.md}; \code{docs/VIABILITY.md}; \code{docs/DERIVED_MOVEMENTS.md} \\
-\end{longtable}
-}
 
 \paragraph{Notes on the sources.}
 The running, movement, carrying, descent, cell-matrix and activity results are not registry claims and carry no
