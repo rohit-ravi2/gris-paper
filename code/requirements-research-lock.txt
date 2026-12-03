@@ -1,0 +1,10 @@
+# Minimal reproducible research environment (Python 3.12, Linux x86_64)
+mujoco==3.2.7
+cma==4.5.0
+numpy==2.5.4
+scipy==1.18.1
+pytest==9.1.1
+pyyaml
+matplotlib
+imageio
+imageio-ffmpeg

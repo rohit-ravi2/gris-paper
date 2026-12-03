@@ -7,3 +7,4 @@
 *.blg
 *.synctex.gz
 __pycache__/
+*.egg-info/

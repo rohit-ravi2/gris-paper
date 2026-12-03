@@ -1,6 +1,6 @@
 # EQUATION_SOURCES — map from every numbered equation to its source (revision r2)
 
-Manuscript: `manuscript/main.tex` (r2, compiled 2026-12-02). Source tree (read-only): `/home/rohit/work/robot-framework/g1-full/`.
+Manuscript: `manuscript/main.tex` (r2, compiled 2026-12-02). Source tree: `code/` and `referenced/` in this repository.
 v1 map: `manuscript-v1/EQUATION_SOURCES_v1.md`. Each numbered equation carries a `% SOURCE:` comment on the line above it
 in the tex. In r2 the main text (sections 1–8) names no file or function; the function names are in Appendix B,
 Table "Numbered equations and their sources", and the paths are here and in Appendix C.

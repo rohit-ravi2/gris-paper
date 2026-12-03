@@ -33,7 +33,7 @@ smoke:
 derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
 notes: Holonomic base modelled as x/y/theta position-servoed joints (planar base, no wheel contact) + Kinova Gen3 + Robotiq 2F-85.
 tuned: {}
-_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/stanford_tidybot/body.yaml
+_spec_file: code/spec/bodies/stanford_tidybot/body.yaml
 ext_base:
   type: planar
   planar_joints:

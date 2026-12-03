@@ -26,7 +26,7 @@ OUT = REPO / "results" / "release_v1"
 
 if os.environ.get("V1_TRACE_OPENS"):
     # asset audit for the clean-checkout package: log every file under the repo or the models dir that the engine opens for reading
-    _trace_f = os.environ["V1_TRACE_OPENS"]; _roots = (str(REPO), os.environ.get("MOVEMENT_LAW_MODELS", str(REPO.parent / "models")))
+    _trace_f = os.environ["V1_TRACE_OPENS"]; _roots = (str(REPO), os.environ.get("MOVEMENT_LAW_MODELS", str(REPO / "models")))
     def _hook(ev, args):
         if ev == "open" and args and isinstance(args[0], (str, bytes, os.PathLike)):
             pth = os.path.abspath(os.fsdecode(args[0])); mode = args[1] if len(args) > 1 else "r"

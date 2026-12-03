@@ -39,6 +39,6 @@ notes: 'PINNED upstream commit 4f896189ae5b83b76c1e43a74c02e6d673018dee (2025-02
   objects. AMENDED 2026-11-23 after smoke run 1: base-mounted skid/caster geoms declared as passive support (support.passive_contacts: root_low); run 1 counted them
   as non-support floor contact.'
 tuned: {}
-_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/hello_robot_stretch_3/body.yaml
+_spec_file: code/spec/bodies/hello_robot_stretch_3/body.yaml
 migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
 rated_speed_status: 'UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off'

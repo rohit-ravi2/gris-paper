@@ -12,8 +12,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = f"{HERE}/ports/hands"; 
 from engine import second_hand as SH
 from bodyspec.adapters import hands as A
 
-H5B = "/home/rohit/projects/movement-law/run2/results/hands/H5b_second_hand"
-LEGACY_SCENES = "/home/rohit/projects/movement-law/models/menagerie_hands/shadow_hand"
+H5B = os.environ.get("H5B_DIR", "results/hands/H5b_second_hand")
+LEGACY_SCENES = os.environ.get("MOVEMENT_LAW_MODELS", "models") + "/menagerie_hands/shadow_hand"
 
 
 def j(x): return json.loads(json.dumps(x, default=lambda o: o.tolist() if hasattr(o, "tolist") else (None if o is None else float(o))))
@@ -21,7 +21,7 @@ def strip(r): return {k: v for k, v in r.items() if k != "trace"}
 
 
 def main(only=None):
-    stamp = time.strftime("%Y%m%d_%H%M%S"); res = f"/home/rohit/scratch/robot-bodies/hands_res_{stamp}"
+    stamp = time.strftime("%Y%m%d_%H%M%S"); res = f"{os.environ.get('SCRATCH', '/tmp')}/hands_res_{stamp}"
     rep = dict(made=time.strftime("%Y-%m-%d %H:%M %Z"), env=dict(H2_SEED=os.environ["H2_SEED"], H5_CLOSE=os.environ["H5_CLOSE"]), identity={}, hands={})
     if only in (None, "shadow"):
         I = rep["identity"]; reg = A.register("shadow_hand_right"); hid = "shadow_hand_right"

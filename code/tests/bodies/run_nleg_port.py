@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = f"{HERE}/ports/nleg"; o
 from engine import nleg as NL, nleg_sim as NS
 from bodyspec.adapters import nleg as A
 
-W3 = "/home/rohit/projects/movement-law/run2/results/movements/W3_quadruped"
+W3 = os.environ.get("W3_DIR", "results/movements/W3_quadruped")
 KEYS = ("valid", "reasons", "v_meas", "cot", "periodic_run", "label_measured", "phase_measured", "flight_frac", "duty_measured", "overspeed", "slip_max")
 
 
@@ -31,7 +31,7 @@ def plant_sig(S):
 
 def main(only=None):
     rep = dict(made=time.strftime("%Y-%m-%d %H:%M %Z"), identity={}, bodies={})
-    stamp = time.strftime("%Y%m%d_%H%M%S"); res = f"/home/rohit/scratch/robot-bodies/nleg_res_{stamp}"
+    stamp = time.strftime("%Y%m%d_%H%M%S"); res = f"{os.environ.get('SCRATCH', '/tmp')}/nleg_res_{stamp}"
     if only in (None, "go2"):
         A.register("unitree_go2")
         I = rep["identity"]

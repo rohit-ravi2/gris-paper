@@ -54,7 +54,7 @@ notes: '16 position servos, NO declared force limit in the MJCF (TG-1 cannot gra
   is th_ds (th_tip is a geom; the H5b HANDS entry ''th_tip'' never resolved: same right_hand.xml md5 as models/menagerie_hands). rated_torque applied by adapters.hands
   as actuator forcerange on a derived copy (models/_derived).'
 tuned: {}
-_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/leap_hand_right/body.yaml
+_spec_file: code/spec/bodies/leap_hand_right/body.yaml
 actuators:
 - name: if_mcp_act
   rated_torque:

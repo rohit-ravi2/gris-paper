@@ -1,8 +1,8 @@
 #!/bin/bash
 # M5 walking: sequential search driver (detached). Each queue line: robot v turn_deg iters pop workers seed [warm_json] [ENV=VAL ...]
 # Logs/results in results/movements/M5_walking/<robot>/ ; WALK_TAG (env of the driver, or a line ENV) tags the result names.
-cd /home/rohit/projects/movement-law/run2/src
-PY=~/venvs/wave2-neuron/bin/python
+cd "$(dirname "$0")/.."
+PY=${PYTHON:-python}
 while read -r R V TD IT POP WK SD WARM ENVS; do
   [ -z "$R" ] && continue
   [ "$WARM" = "-" ] && WARM=""

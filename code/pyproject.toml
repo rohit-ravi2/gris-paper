@@ -15,12 +15,15 @@ dependencies = [
   "numpy>=1.26",
   "scipy>=1.11",
   "PyYAML>=6",
+  "cma>=4.0,<5",            # imported by the search scripts; the research lock pins 4.5.0
 ]
 classifiers = ["Private :: Do Not Upload"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
-viz = ["imageio>=2.30", "imageio-ffmpeg>=0.5"]
+viz = ["imageio>=2.30", "imageio-ffmpeg>=0.5", "matplotlib"]
+drake = ["drake"]          # second-simulator replication scripts (pydrake)
+baselines = ["torch"]      # a few baseline scripts only
 
 [project.scripts]
 mlaw = "movement_law.mlaw:main"

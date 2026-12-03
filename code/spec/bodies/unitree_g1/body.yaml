@@ -36,7 +36,7 @@ derived: everything else (tree, ranges, actuators, gear-aware ratings, contact g
 notes: Stock Menagerie G1 (29 DoF, no hands). The legacy engine's G1/G1H use the project copy in <models>/mujoco_menagerie plus spec/g1.yaml; this entry is the cross-check
   that the adapter derives the same ratings from the stock model.
 tuned: {}
-_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/unitree_g1/body.yaml
+_spec_file: code/spec/bodies/unitree_g1/body.yaml
 migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
 actuators:
 - name: left_ankle_pitch_joint

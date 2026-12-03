@@ -27,6 +27,6 @@ smoke:
 derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
 notes: Legs only (12 DoF, no arms).
 tuned: {}
-_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/berkeley_humanoid/body.yaml
+_spec_file: code/spec/bodies/berkeley_humanoid/body.yaml
 migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
 rated_speed_status: 'UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off'

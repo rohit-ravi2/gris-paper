@@ -45,7 +45,7 @@ smoke:
 derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
 notes: 16 position servos, no declared force limit. Scene includes a free object.
 tuned: {}
-_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/wonik_allegro_right/body.yaml
+_spec_file: code/spec/bodies/wonik_allegro_right/body.yaml
 actuators:
 - name: ffa0
   rated_torque:

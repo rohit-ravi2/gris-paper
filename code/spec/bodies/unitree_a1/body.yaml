@@ -31,7 +31,7 @@ smoke:
 derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
 notes: Position servos; foot geoms unnamed, so feet are the calf bodies.
 tuned: {}
-_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/unitree_a1/body.yaml
+_spec_file: code/spec/bodies/unitree_a1/body.yaml
 migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
 actuators:
 - name: FL_calf_joint

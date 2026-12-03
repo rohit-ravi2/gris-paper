@@ -26,8 +26,8 @@ below are r2 section numbers.
   wind-up acceptance of friction-infeasible poses with ≥ 2 cm support margin (§3.9, one clause).
 
 Sources (read-only):
-- `R` = `/home/rohit/work/robot-framework/g1-full/CLAIM_REGISTRY.md` (line numbers as of 2026-12-02)
-- `A` = `/home/rohit/work/robot-framework/g1-full/CLAIM_REGISTRY_ADDENDUM_2026-10-11.md`
+- `R` = `CLAIM_REGISTRY.md` (research-tree file, not in this repository) (line numbers as of 2026-12-02)
+- `A` = `CLAIM_REGISTRY_ADDENDUM_2026-10-11.md` (research-tree file, not in this repository)
 
 Rule applied: no claim is stated more strongly than its row; grade is given beside the claim in the text; forbidden
 phrasings appear only inside quotation marks as forbidden phrasings. "Audit" = whether the quoted speeds are from before

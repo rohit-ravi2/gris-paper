@@ -7,6 +7,8 @@ PIN=$(awk '{print $1}' MENAGERIE_PIN)
 [ -d menagerie/.git ] || git clone --filter=blob:none https://github.com/google-deepmind/mujoco_menagerie.git menagerie
 git -C menagerie fetch -q origin "$PIN" || true
 git -C menagerie checkout -q "$PIN"
+# Some code paths (movement_law.spec.registry, referenced/) look for models/mujoco_menagerie; others for models/menagerie.
+[ -e mujoco_menagerie ] || ln -s menagerie mujoco_menagerie
 # Folders pinned to an older upstream commit (reason: HEAD uses mesh inertia="shell", MuJoCo >= 3.3; repo pins 3.2.7)
 OLD=4f896189ae5b83b76c1e43a74c02e6d673018dee   # parent of dcfa5f3 "Changes to inertia inference from meshes" (2025-02-12)
 mkdir -p "menagerie_pinned/$OLD"

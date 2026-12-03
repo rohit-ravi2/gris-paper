@@ -43,7 +43,7 @@ smoke:
 derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
 notes: Torque motors. Same model W3 (engine/nleg.py) used.
 tuned: {}
-_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/unitree_go2/body.yaml
+_spec_file: code/spec/bodies/unitree_go2/body.yaml
 actuators:
 - name: FL_hip_joint
   rated_speed:

@@ -1,7 +1,7 @@
 """TG-1 judge (TORQUE_GATE_PREREG.md; BARS quoted there verbatim). Pure: reads probe records and run records, writes a verdict.
 
   python tg_judge.py manip  --probe DIR --runs A.jsonl [B.jsonl ...] --orig A0.jsonl [B0.jsonl ...] --out verdict.json
-  python tg_judge.py overnight --probe DIR --cands candidates.jsonl --orig-dir /home/rohit/robotics_overnight_20261109/validated --out verdict.json
+  python tg_judge.py overnight --probe DIR --cands candidates.jsonl --orig-dir <dir>/validated --out verdict.json
 --runs: the rerun's run records in EXECUTION order (pilot first); --orig: the certified run records they must reproduce (K2)."""
 import os, re, sys, json, glob, argparse
 

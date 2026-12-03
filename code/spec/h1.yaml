@@ -1,7 +1,7 @@
 meta:
   name: H1
   mjcf: <menagerie>/unitree_h1/scene.xml
-  urdf: /tmp/h1.urdf
+  urdf: unitree_ros/h1.urdf  # Unitree manufacturer URDF; not in this repository
   total_mass: 51.437
   n_actuated: 19
   n_contact_pairs: 0

@@ -1,6 +1,6 @@
 """Write CITED rated_speed rows (v1 `actuators`) into spec/bodies/<id>/body.yaml from vendor primary sources.
 
-Sources are fetched by the box (pinned raw.githubusercontent URLs at a commit SHA) into /home/rohit/scratch/robot-bodies/speed_sources/
+Sources are fetched by the box (pinned raw.githubusercontent URLs at a commit SHA) into <scratch>/speed_sources/
 (not committed: third-party files); speeds_raw.json + SHA256SUMS there are the parsed values and file hashes. This script records, per row:
 value (rad/s, or m/s for prismatic), tag CITED, src = '<repo>@<sha>:<path> <limit velocity>|max_velocity, sha256 <16>'.
 Only vendor (manufacturer-published) repositories count as primary. Joints with no match stay uncited (OVERSPEED disclosed off).
@@ -10,7 +10,7 @@ import mujoco, yaml
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 from bodyspec.adapters import spec as SP
 
-SRC = "/home/rohit/scratch/robot-bodies/speed_sources"
+SRC = "<scratch>/speed_sources"
 U = "unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc"
 FILES = {   # parsed file -> (vendor repo@sha:path, field)
     "go1.urdf": (f"{U}:robots/go1_description/urdf/go1.urdf", "<limit velocity>"),

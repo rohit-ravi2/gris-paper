@@ -1,7 +1,7 @@
 meta:
   name: G1
   mjcf: <menagerie>/unitree_g1/scene_mjx.xml
-  urdf: /tmp/g1_29dof.urdf
+  urdf: unitree_ros/g1_29dof.urdf  # Unitree manufacturer URDF; not in this repository
   total_mass: 33.341
   n_actuated: 29
   n_contact_pairs: 49

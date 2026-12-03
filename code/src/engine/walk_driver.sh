@@ -1,7 +1,7 @@
 #!/bin/bash
 # M5 walking: sequential search driver (detached). Each line: robot v turn_deg iters pop workers seed. Logs/results in results/movements/M5_walking/<robot>/
-cd /home/rohit/projects/movement-law/run2/src
-PY=~/venvs/wave2-neuron/bin/python
+cd "$(dirname "$0")/.."
+PY=${PYTHON:-python}
 run() {
   echo "$(date +%H:%M) start $*" >> ../results/movements/M5_walking/driver.log
   WALK_TAG=${WALK_TAG:-} nice -n 10 $PY engine/walk.py search $1 $2 $4 $5 $6 $7 $3 >> ../results/movements/M5_walking/$1/search_v$2_turn$3${WALK_TAG:-}.out 2>&1

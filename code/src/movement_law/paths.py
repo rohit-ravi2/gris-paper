@@ -3,8 +3,8 @@
 REPO    the git worktree root (unified, or any clone of it)
 SRC     REPO/src
 RESULTS REPO/results
-MODELS  stock robot models (MuJoCo Menagerie, menagerie_hands). Default: the folder `models`
-        beside the worktree (~/projects/movement-law/models). Override: MOVEMENT_LAW_MODELS.
+MODELS  stock robot models (MuJoCo Menagerie, menagerie_hands). Default: code/models
+        (run models/fetch_menagerie.sh once to fill it). Override: MOVEMENT_LAW_MODELS.
 BASELINE the legacy human-baseline folder beside the worktree. Override: MOVEMENT_LAW_BASELINE.
 """
 import os
@@ -13,8 +13,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 SRC = REPO / "src"
 RESULTS = REPO / "results"
-MODELS = Path(os.environ.get("MOVEMENT_LAW_MODELS", REPO.parent / "models"))
-MENAGERIE = MODELS / "mujoco_menagerie"
+MODELS = Path(os.environ.get("MOVEMENT_LAW_MODELS", REPO / "models"))  # public checkout: code/models, filled by models/fetch_menagerie.sh
+# fetch_menagerie.sh clones to MODELS/menagerie and links MODELS/mujoco_menagerie to it; accept either name
+MENAGERIE = MODELS / "mujoco_menagerie" if (MODELS / "mujoco_menagerie").exists() else MODELS / "menagerie"
 MENAGERIE_HANDS = MODELS / "menagerie_hands"
 BASELINE = Path(os.environ.get("MOVEMENT_LAW_BASELINE", REPO.parent / "baseline"))
 
