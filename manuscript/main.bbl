@@ -33,8 +33,8 @@ E.~Todorov, T.~Erez, and Y.~Tassa, ``{MuJoCo: A physics engine for model-based
 \bibitem[Tedrake and {the Drake Development Team}(2019)]{tedrake2019drake}
 \BIBentryALTinterwordspacing
 R.~Tedrake and {the Drake Development Team}, ``{Drake}: Model-based design and
-  verification for robotics,'' 2019, software; citation as given on the project
-  page. [Online]. Available: \url{https://drake.mit.edu}
+  verification for robotics,'' 2019, software. [Online]. Available:
+  \url{https://drake.mit.edu}
 \BIBentrySTDinterwordspacing
 
 \bibitem[Zakka et~al.(2022)Zakka, Tassa, and {MuJoCo Menagerie
@@ -42,7 +42,7 @@ R.~Tedrake and {the Drake Development Team}, ``{Drake}: Model-based design and
 \BIBentryALTinterwordspacing
 K.~Zakka, Y.~Tassa, and {MuJoCo Menagerie Contributors}, ``{MuJoCo Menagerie}:
   A collection of high-quality simulation models for {MuJoCo},'' 2022,
-  software; citation as given in the repository README. [Online]. Available:
+  software. [Online]. Available:
   \url{https://github.com/google-deepmind/mujoco_menagerie}
 \BIBentrySTDinterwordspacing
 
@@ -81,8 +81,7 @@ D.~Tola and P.~Corke, ``{Understanding URDF: A Survey Based on User
 \bibitem[{Google DeepMind}(2021)]{mujoco_mjcf}
 \BIBentryALTinterwordspacing
 {Google DeepMind}, ``{MuJoCo} documentation: {XML} reference ({MJCF}),'' 2021,
-  software documentation; year is that of the open-source release (not stated
-  on the page opened). [Online]. Available:
+  software documentation. [Online]. Available:
   \url{https://mujoco.readthedocs.io/en/stable/XMLreference.html}
 \BIBentrySTDinterwordspacing
 
@@ -205,8 +204,7 @@ F.~Ruscelli, A.~Laurenzi, N.~G. Tsagarakis, and E.~Mingo~Hoffman, ``Horizon: A
 \bibitem[Farshidian et~al.(2017)]{farshidian_ocs2}
 \BIBentryALTinterwordspacing
 F.~Farshidian \emph{et~al.}, ``{OCS2}: An open source library for optimal
-  control of switched systems,'' 2017, software; citation as given in the
-  repository README, which states no year (year here is approximate). [Online].
+  control of switched systems,'' 2017, software repository. [Online].
   Available: \url{https://github.com/leggedrobotics/ocs2}
 \BIBentrySTDinterwordspacing
 
