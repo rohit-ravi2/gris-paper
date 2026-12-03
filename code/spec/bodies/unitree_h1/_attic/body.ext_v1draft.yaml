@@ -1,0 +1,38 @@
+# unitree_h1: body spec (v0 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v0
+ext: movement-law/body-spec-ext/v1-draft
+name: unitree_h1
+category: humanoid
+model:
+  mjcf: <vendored>/unitree_h1/scene.xml
+  menagerie_folder: unitree_h1
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'BSD-3-Clause (Copyright (c) 2016-2023 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")); see models/LICENSES.md; FLAGS: vendor
+    trademark in name: use nominatively only'
+  floor_geom: floor
+base:
+  type: floating
+  root_body: pelvis
+  attitude_body: torso_link
+support:
+  mode: legged
+  foot_bodies:
+  - left_ankle_link
+  - right_ankle_link
+keyframes:
+- home
+end_effectors:
+  left_arm:
+    kind: none
+    body: left_elbow_link
+  right_arm:
+    kind: none
+    body: right_elbow_link
+rated_speed: {}
+smoke:
+  expect: stand
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: Torque motors (ctrlrange, gear 1). Arms end at the elbow (no hands).
+tuned: {}

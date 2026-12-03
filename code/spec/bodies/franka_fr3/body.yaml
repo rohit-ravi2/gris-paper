@@ -1,0 +1,75 @@
+# franka_fr3: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: franka_fr3
+category: arm
+model:
+  mjcf: ../../../models/menagerie/franka_fr3/scene.xml
+  menagerie_folder: franka_fr3
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'Apache-2.0 (This model is released under an Apache-2.0 License.); see models/LICENSES.md; FLAGS: vendor trademark in name: use nominatively only'
+  floor_geom: floor
+base:
+  type: fixed
+  root_body: base
+support:
+  mode: fixed_base
+keyframes:
+- home
+end_effectors:
+  flange:
+    kind: tool
+    body: fr3_link7
+    site: attachment_site
+smoke:
+  expect: hold
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/franka_fr3/body.yaml
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
+actuators:
+- name: fr3_joint1
+  rated_speed:
+    value: 2.62
+    tag: CITED
+    src: frankarobotics/franka_description@7aeeddc449edf8d62b594f9e36a81da53e7796f9:robots/fr3/joint_limits.yaml joint 'joint1' limit.velocity; file sha256 42e999184f376895;
+      fetched 2026-11-23
+- name: fr3_joint2
+  rated_speed:
+    value: 2.62
+    tag: CITED
+    src: frankarobotics/franka_description@7aeeddc449edf8d62b594f9e36a81da53e7796f9:robots/fr3/joint_limits.yaml joint 'joint2' limit.velocity; file sha256 42e999184f376895;
+      fetched 2026-11-23
+- name: fr3_joint3
+  rated_speed:
+    value: 2.62
+    tag: CITED
+    src: frankarobotics/franka_description@7aeeddc449edf8d62b594f9e36a81da53e7796f9:robots/fr3/joint_limits.yaml joint 'joint3' limit.velocity; file sha256 42e999184f376895;
+      fetched 2026-11-23
+- name: fr3_joint4
+  rated_speed:
+    value: 2.62
+    tag: CITED
+    src: frankarobotics/franka_description@7aeeddc449edf8d62b594f9e36a81da53e7796f9:robots/fr3/joint_limits.yaml joint 'joint4' limit.velocity; file sha256 42e999184f376895;
+      fetched 2026-11-23
+- name: fr3_joint5
+  rated_speed:
+    value: 5.26
+    tag: CITED
+    src: frankarobotics/franka_description@7aeeddc449edf8d62b594f9e36a81da53e7796f9:robots/fr3/joint_limits.yaml joint 'joint5' limit.velocity; file sha256 42e999184f376895;
+      fetched 2026-11-23
+- name: fr3_joint6
+  rated_speed:
+    value: 4.18
+    tag: CITED
+    src: frankarobotics/franka_description@7aeeddc449edf8d62b594f9e36a81da53e7796f9:robots/fr3/joint_limits.yaml joint 'joint6' limit.velocity; file sha256 42e999184f376895;
+      fetched 2026-11-23
+- name: fr3_joint7
+  rated_speed:
+    value: 5.26
+    tag: CITED
+    src: frankarobotics/franka_description@7aeeddc449edf8d62b594f9e36a81da53e7796f9:robots/fr3/joint_limits.yaml joint 'joint7' limit.velocity; file sha256 42e999184f376895;
+      fetched 2026-11-23
+rated_speed_status: CITED 7/7 actuated joints (frankarobotics/franka_description)

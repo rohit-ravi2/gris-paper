@@ -1,0 +1,60 @@
+{
+ "body": "google_barkour_vb",
+ "category": "quadruped",
+ "mjcf": "models/menagerie/google_barkour_vb/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "stand",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "position": 12
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.11,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.999927634860643,
+   "z_start": 0.28,
+   "z_end": 0.24821418139918067,
+   "root_disp": 0.042117376997010667,
+   "qvel_inf": 0.1038806122042117,
+   "effort_max": 0.36859419197101434,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 12,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.19,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9999274596305157,
+   "z_start": 0.28,
+   "z_end": 0.24821181814047746,
+   "root_disp": 0.04212573512208618,
+   "qvel_inf": 0.10347901123259533,
+   "effort_max": 0.36864368129211933,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 12,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

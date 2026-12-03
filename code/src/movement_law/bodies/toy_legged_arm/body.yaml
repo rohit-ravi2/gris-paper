@@ -1,0 +1,24 @@
+schema: movement-law/body-spec/v1
+name: toy_legged_arm
+model: {mjcf: model.xml, license: "Apache-2.0 (own work, see LICENSE)", floor_geom: floor}
+base: {type: floating, root_body: trunk, attitude_body: trunk}
+support:
+  mode: legged
+  contacts:
+    - {name: fl, body: fl_foot, shape: point}
+    - {name: fr, body: fr_foot, shape: point}
+    - {name: hl, body: hl_foot, shape: point}
+    - {name: hr, body: hr_foot, shape: point}
+  stability: {up_min: 0.85, com_height_min_frac: 0.6}
+end_effectors:
+  gripper:
+    kind: parallel_jaw
+    body: palm
+    site: grip
+    closing_actuators: [finger_l, finger_r]
+    open: {finger_l: 0.010, finger_r: 0.010}
+    close: {finger_l: -0.022, finger_r: -0.022}
+keyframes: [home]
+actuators: []
+sim: {dt_opt: 0.001, dt_check: 0.0005}
+tuned: {}

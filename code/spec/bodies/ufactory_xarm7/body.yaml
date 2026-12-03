@@ -1,0 +1,80 @@
+# ufactory_xarm7: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: ufactory_xarm7
+category: arm
+model:
+  mjcf: ../../../models/menagerie/ufactory_xarm7/scene.xml
+  menagerie_folder: ufactory_xarm7
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'BSD-3-Clause (Copyright (c) 2018, UFACTORY Inc.); see models/LICENSES.md; FLAGS: vendor trademark in name: use nominatively only'
+  floor_geom: floor
+base:
+  type: fixed
+  root_body: link_base
+support:
+  mode: fixed_base
+keyframes:
+- home
+end_effectors:
+  gripper:
+    kind: parallel_jaw
+    body: xarm_gripper_base_link
+    site: link_tcp
+    pads:
+      left: left_finger
+      right: right_finger
+    closing_actuators:
+    - gripper
+smoke:
+  expect: hold
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/ufactory_xarm7/body.yaml
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
+actuators:
+- name: joint1
+  rated_speed:
+    value: 3.14
+    tag: CITED
+    src: xArm-Developer/xarm_ros@cf51617d98bc55a88d9aa735acfa43a0bbb8e425:xarm_description/urdf/xarm7/xarm7.urdf.xacro joint 'joint1' <limit velocity> (uniform 3.14);
+      file sha256 f9ed88538d60b56f; fetched 2026-11-23
+- name: joint2
+  rated_speed:
+    value: 3.14
+    tag: CITED
+    src: xArm-Developer/xarm_ros@cf51617d98bc55a88d9aa735acfa43a0bbb8e425:xarm_description/urdf/xarm7/xarm7.urdf.xacro joint 'joint2' <limit velocity> (uniform 3.14);
+      file sha256 f9ed88538d60b56f; fetched 2026-11-23
+- name: joint3
+  rated_speed:
+    value: 3.14
+    tag: CITED
+    src: xArm-Developer/xarm_ros@cf51617d98bc55a88d9aa735acfa43a0bbb8e425:xarm_description/urdf/xarm7/xarm7.urdf.xacro joint 'joint3' <limit velocity> (uniform 3.14);
+      file sha256 f9ed88538d60b56f; fetched 2026-11-23
+- name: joint4
+  rated_speed:
+    value: 3.14
+    tag: CITED
+    src: xArm-Developer/xarm_ros@cf51617d98bc55a88d9aa735acfa43a0bbb8e425:xarm_description/urdf/xarm7/xarm7.urdf.xacro joint 'joint4' <limit velocity> (uniform 3.14);
+      file sha256 f9ed88538d60b56f; fetched 2026-11-23
+- name: joint5
+  rated_speed:
+    value: 3.14
+    tag: CITED
+    src: xArm-Developer/xarm_ros@cf51617d98bc55a88d9aa735acfa43a0bbb8e425:xarm_description/urdf/xarm7/xarm7.urdf.xacro joint 'joint5' <limit velocity> (uniform 3.14);
+      file sha256 f9ed88538d60b56f; fetched 2026-11-23
+- name: joint6
+  rated_speed:
+    value: 3.14
+    tag: CITED
+    src: xArm-Developer/xarm_ros@cf51617d98bc55a88d9aa735acfa43a0bbb8e425:xarm_description/urdf/xarm7/xarm7.urdf.xacro joint 'joint6' <limit velocity> (uniform 3.14);
+      file sha256 f9ed88538d60b56f; fetched 2026-11-23
+- name: joint7
+  rated_speed:
+    value: 3.14
+    tag: CITED
+    src: xArm-Developer/xarm_ros@cf51617d98bc55a88d9aa735acfa43a0bbb8e425:xarm_description/urdf/xarm7/xarm7.urdf.xacro joint 'joint7' <limit velocity> (uniform 3.14);
+      file sha256 f9ed88538d60b56f; fetched 2026-11-23
+rated_speed_status: CITED 7/7 actuated joints (xArm-Developer/xarm_ros)

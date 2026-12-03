@@ -1,0 +1,35 @@
+# trossen_vx300s: body spec (v0 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v0
+ext: movement-law/body-spec-ext/v1-draft
+name: trossen_vx300s
+category: arm
+model:
+  mjcf: <vendored>/trossen_vx300s/scene.xml
+  menagerie_folder: trossen_vx300s
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: BSD-3-Clause (Copyright (c) 2023, Trossen Robotics); see models/LICENSES.md
+  floor_geom: floor
+base:
+  type: fixed
+  root_body: base_link
+support:
+  mode: fixed_base
+keyframes:
+- home
+end_effectors:
+  gripper:
+    kind: parallel_jaw
+    body: gripper_link
+    site: pinch
+    pads:
+      left: left_finger_link
+      right: right_finger_link
+    closing_actuators:
+    - gripper
+rated_speed: {}
+smoke:
+  expect: hold
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+tuned: {}

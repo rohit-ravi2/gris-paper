@@ -1,0 +1,156 @@
+# leap_hand_right: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: leap_hand_right
+category: hand
+model:
+  mjcf: ../../../models/menagerie/leap_hand/scene_right.xml
+  menagerie_folder: leap_hand
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: MIT (Copyright 2023 Ananye Agarwal); see models/LICENSES.md
+  floor_geom: floor
+base:
+  type: mounted
+  root_body: palm
+  mount:
+    joints:
+    - h5_base_0
+    - h5_base_1
+    - h5_base_2
+    - h5_base_3
+    - h5_base_4
+    - h5_base_5
+    rating:
+      slide: 200.0
+      hinge: 50.0
+      src: engine/second_hand.py BASE_RATING (H5b A1), added by the adapter
+      tag: DECLARED
+    note: 3 slides + 3 hinges on the root body, added by bodyspec.adapters (not in the MJCF)
+support:
+  mode: mounted
+keyframes: []
+end_effectors:
+  hand:
+    kind: dex_hand
+    body: palm
+    distal:
+      thumb: th_ds
+      index: if_ds
+      middle: mf_ds
+      ring: rf_ds
+    tip_axis:
+      thumb: -y
+      index: -y
+      middle: -y
+    tip_axis_src: 'DECLARED from the vendored MJCF: the fingertip collision meshes if_tip / mf_tip / th_tip extend along -y of their distal link frames (if_tip y
+      in [-0.050, -0.020] m). Disclosed adaptation A9 to the frozen H5b pad-profile rule (tip = largest POSITIVE extent picked +z, parallel to the DIP axis). Approved
+      by Rohit 2026-11-23 15:27 EST; added before any LEAP grasp rollout.'
+smoke:
+  expect: hold
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: '16 position servos, NO declared force limit in the MJCF (TG-1 cannot grade from the model; handlaw/constants.py carries a CITED 0.283 N m). Thumb distal BODY
+  is th_ds (th_tip is a geom; the H5b HANDS entry ''th_tip'' never resolved: same right_hand.xml md5 as models/menagerie_hands). rated_torque applied by adapters.hands
+  as actuator forcerange on a derived copy (models/_derived).'
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/leap_hand_right/body.yaml
+actuators:
+- name: if_mcp_act
+  rated_torque:
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme); 0.93 N m @5 V is
+      stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+- name: if_rot_act
+  rated_torque:
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme); 0.93 N m @5 V is
+      stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+- name: if_pip_act
+  rated_torque:
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme); 0.93 N m @5 V is
+      stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+- name: if_dip_act
+  rated_torque:
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme); 0.93 N m @5 V is
+      stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+- name: mf_mcp_act
+  rated_torque:
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme); 0.93 N m @5 V is
+      stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+- name: mf_rot_act
+  rated_torque:
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme); 0.93 N m @5 V is
+      stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+- name: mf_pip_act
+  rated_torque:
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme); 0.93 N m @5 V is
+      stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+- name: mf_dip_act
+  rated_torque:
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme); 0.93 N m @5 V is
+      stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+- name: rf_mcp_act
+  rated_torque:
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme); 0.93 N m @5 V is
+      stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+- name: rf_rot_act
+  rated_torque:
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme); 0.93 N m @5 V is
+      stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+- name: rf_pip_act
+  rated_torque:
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme); 0.93 N m @5 V is
+      stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+- name: rf_dip_act
+  rated_torque:
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme); 0.93 N m @5 V is
+      stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+- name: th_cmc_act
+  rated_torque:
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme); 0.93 N m @5 V is
+      stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+- name: th_axl_act
+  rated_torque:
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme); 0.93 N m @5 V is
+      stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+- name: th_mcp_act
+  rated_torque:
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme); 0.93 N m @5 V is
+      stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+- name: th_ipl_act
+  rated_torque:
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme); 0.93 N m @5 V is
+      stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative, mount A1, 16 actuator rows
+rated_speed_status: 'UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off'

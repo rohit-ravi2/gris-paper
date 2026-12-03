@@ -1,0 +1,61 @@
+{
+ "body": "hello_robot_stretch_3",
+ "category": "mobile_manipulator",
+ "mjcf": "models/menagerie_pinned/4f896189ae5b83b76c1e43a74c02e6d673018dee/hello_robot_stretch_3/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "roll_still",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "velocity": 2,
+  "position": 8
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.21,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9999939280969883,
+   "z_start": 0.0,
+   "z_end": -0.0008466729651790023,
+   "root_disp": 0.005188781341485117,
+   "qvel_inf": 0.003018802440457088,
+   "effort_max": 0.13035502893249354,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 4,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.41,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9999939236343839,
+   "z_start": 0.0,
+   "z_end": -0.0008470366774955879,
+   "root_disp": 0.0038747748260301515,
+   "qvel_inf": 0.0023905344211867163,
+   "effort_max": 0.12974293674664839,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 4,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

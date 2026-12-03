@@ -1,0 +1,3071 @@
+[
+ {
+  "body": "agility_cassie",
+  "category": "biped",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 33.312,
+  "nu": 10,
+  "actuator_kinds": {
+   "torque": 10
+  },
+  "actuators_with_declared_limit": "10/10",
+  "gear_mismatch": 10,
+  "rated_speed_cited": false,
+  "legs": 2,
+  "thrust_to_weight": null,
+  "effectors": {},
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 5 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 5 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "limited",
+    "rule": "no hand: non-prehensile only (pin/clamp between links)"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "2 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "aloha",
+  "category": "dual_arm",
+  "base": "fixed",
+  "support": "fixed_base",
+  "mass_kg": 4.259,
+  "nu": 14,
+  "actuator_kinds": {
+   "position": 14
+  },
+  "actuators_with_declared_limit": "14/14",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "left_gripper": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 6,
+    "closing": true,
+    "fingers": null,
+    "payload_N": 148.43963014586393,
+    "reach": {
+     "r_max": 0.8,
+     "r_med": 0.55,
+     "z_range": [
+      -0.148,
+      0.8
+     ]
+    }
+   },
+   "right_gripper": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 6,
+    "closing": true,
+    "fingers": null,
+    "payload_N": 148.439630145864,
+    "reach": {
+     "r_max": 1.588,
+     "r_med": 1.054,
+     "z_range": [
+      -0.148,
+      0.8
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 6 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 6 actuated + fixed_base support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "yes",
+    "rule": "grasp effectors ['left_gripper', 'right_gripper']"
+   },
+   "relocate": {
+    "status": "yes",
+    "rule": "grasp + 6-joint arm"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base fixed"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "catch: grasp + 6-joint arm"
+   },
+   "constrained_rotation": {
+    "status": "yes",
+    "rule": "grasp + 6-joint arm (orientation control)"
+   },
+   "transfer": {
+    "status": "yes",
+    "rule": "2 grasp effectors (handover)"
+   },
+   "join_separate": {
+    "status": "yes",
+    "rule": "grasp + 6-joint arm (6-D pose)"
+   }
+  },
+  "n_yes": 8
+ },
+ {
+  "body": "anybotics_anymal_b",
+  "category": "quadruped",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 33.331,
+  "nu": 12,
+  "actuator_kinds": {
+   "position": 12
+  },
+  "actuators_with_declared_limit": "12/12",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 4,
+  "thrust_to_weight": null,
+  "effectors": {},
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 3 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 3 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "limited",
+    "rule": "no hand: non-prehensile only (pin/clamp between links)"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "4 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "anybotics_anymal_c",
+  "category": "quadruped",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 44.965,
+  "nu": 12,
+  "actuator_kinds": {
+   "position": 12
+  },
+  "actuators_with_declared_limit": "12/12",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 4,
+  "thrust_to_weight": null,
+  "effectors": {},
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 3 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 3 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "limited",
+    "rule": "no hand: non-prehensile only (pin/clamp between links)"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "4 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "apptronik_apollo",
+  "category": "humanoid",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 80.898,
+  "nu": 32,
+  "actuator_kinds": {
+   "position": 32
+  },
+  "actuators_with_declared_limit": "32/32",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 2,
+  "thrust_to_weight": null,
+  "effectors": {
+   "left_wrist": {
+    "kind": "none",
+    "chain_actuated": 10,
+    "closing": null,
+    "fingers": null
+   },
+   "right_wrist": {
+    "kind": "none",
+    "chain_actuated": 10,
+    "closing": null,
+    "fingers": null
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 10 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 10 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "limited",
+    "rule": "no hand: non-prehensile only (pin/clamp between links)"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "2 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "berkeley_humanoid",
+  "category": "humanoid",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 16.057,
+  "nu": 12,
+  "actuator_kinds": {
+   "position": 12
+  },
+  "actuators_with_declared_limit": "12/12",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 2,
+  "thrust_to_weight": null,
+  "effectors": {},
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 6 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 6 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "limited",
+    "rule": "no hand: non-prehensile only (pin/clamp between links)"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "2 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "bitcraze_crazyflie_2",
+  "category": "aerial",
+  "base": "floating",
+  "support": "floating",
+  "mass_kg": 0.027,
+  "nu": 4,
+  "actuator_kinds": {
+   "thrust": 1,
+   "wrench": 3
+  },
+  "actuators_with_declared_limit": "4/4",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": 1.321,
+  "effectors": {},
+  "families": {
+   "impulse": {
+    "status": "no",
+    "rule": "no actuated limb; body ramming is not a controlled impulse"
+   },
+   "sustained_force": {
+    "status": "limited",
+    "rule": "thrust-to-weight 1.32 (surplus pushes only along thrust)"
+   },
+   "contact_grasp": {
+    "status": "no",
+    "rule": "no grasp effector"
+   },
+   "relocate": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "flight (thrust)"
+   },
+   "absorb_momentum": {
+    "status": "no",
+    "rule": "no landing support and no catching arm"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 1
+ },
+ {
+  "body": "booster_t1",
+  "category": "humanoid",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 31.614,
+  "nu": 23,
+  "actuator_kinds": {
+   "position": 23
+  },
+  "actuators_with_declared_limit": "23/23",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 2,
+  "thrust_to_weight": null,
+  "effectors": {
+   "left_hand": {
+    "kind": "none",
+    "chain_actuated": 4,
+    "closing": null,
+    "fingers": null
+   },
+   "right_hand": {
+    "kind": "none",
+    "chain_actuated": 4,
+    "closing": null,
+    "fingers": null
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 4 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 4 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "limited",
+    "rule": "no hand: non-prehensile only (pin/clamp between links)"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "2 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "boston_dynamics_spot",
+  "category": "quadruped",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 50.34,
+  "nu": 12,
+  "actuator_kinds": {
+   "position": 12
+  },
+  "actuators_with_declared_limit": "12/12",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 4,
+  "thrust_to_weight": null,
+  "effectors": {},
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 3 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 3 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "limited",
+    "rule": "no hand: non-prehensile only (pin/clamp between links)"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "4 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "boston_dynamics_spot_arm",
+  "category": "mobile_manipulator",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 56.351,
+  "nu": 19,
+  "actuator_kinds": {
+   "position": 19
+  },
+  "actuators_with_declared_limit": "19/19",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 4,
+  "thrust_to_weight": null,
+  "effectors": {
+   "gripper": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 6,
+    "closing": true,
+    "fingers": null,
+    "payload_N": 198.74061112006018,
+    "reach": {
+     "r_max": 1.09,
+     "r_med": 0.663,
+     "z_range": [
+      -0.334,
+      0.936
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 6 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 6 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "yes",
+    "rule": "grasp effectors ['gripper']"
+   },
+   "relocate": {
+    "status": "yes",
+    "rule": "grasp + mobile base"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "4 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet + catch"
+   },
+   "constrained_rotation": {
+    "status": "yes",
+    "rule": "grasp + 6-joint arm (orientation control)"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "yes",
+    "rule": "grasp + 6-joint arm (6-D pose)"
+   }
+  },
+  "n_yes": 8
+ },
+ {
+  "body": "fourier_n1",
+  "category": "humanoid",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 39.727,
+  "nu": 23,
+  "actuator_kinds": {
+   "torque": 23
+  },
+  "actuators_with_declared_limit": "23/23",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 2,
+  "thrust_to_weight": null,
+  "effectors": {
+   "left_hand": {
+    "kind": "none",
+    "chain_actuated": 6,
+    "closing": null,
+    "fingers": null
+   },
+   "right_hand": {
+    "kind": "none",
+    "chain_actuated": 6,
+    "closing": null,
+    "fingers": null
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 6 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 6 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "limited",
+    "rule": "no hand: non-prehensile only (pin/clamp between links)"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "2 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "franka_emika_panda",
+  "category": "arm",
+  "base": "fixed",
+  "support": "fixed_base",
+  "mass_kg": 17.452,
+  "nu": 8,
+  "actuator_kinds": {
+   "position": 8
+  },
+  "actuators_with_declared_limit": "8/8",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "gripper": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 7,
+    "closing": true,
+    "fingers": null,
+    "payload_N": 103.95690015360078,
+    "reach": {
+     "r_max": 1.179,
+     "r_med": 0.811,
+     "z_range": [
+      -0.111,
+      1.164
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 7 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 7 actuated + fixed_base support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "yes",
+    "rule": "grasp effectors ['gripper']"
+   },
+   "relocate": {
+    "status": "yes",
+    "rule": "grasp + 7-joint arm"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base fixed"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "catch: grasp + 7-joint arm"
+   },
+   "constrained_rotation": {
+    "status": "yes",
+    "rule": "grasp + 7-joint arm (orientation control)"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "yes",
+    "rule": "grasp + 7-joint arm (6-D pose)"
+   }
+  },
+  "n_yes": 7
+ },
+ {
+  "body": "franka_fr3",
+  "category": "arm",
+  "base": "fixed",
+  "support": "fixed_base",
+  "mass_kg": 18.315,
+  "nu": 7,
+  "actuator_kinds": {
+   "position": 7
+  },
+  "actuators_with_declared_limit": "7/7",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "flange": {
+    "kind": "tool",
+    "chain_actuated": 7,
+    "closing": null,
+    "fingers": null,
+    "payload_N": 110.00972898821902,
+    "reach": {
+     "r_max": 1.128,
+     "r_med": 0.777,
+     "z_range": [
+      -0.063,
+      1.118
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 7 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 7 actuated + fixed_base support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "no",
+    "rule": "no grasp effector"
+   },
+   "relocate": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base fixed"
+   },
+   "absorb_momentum": {
+    "status": "no",
+    "rule": "no landing support and no catching arm"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 2
+ },
+ {
+  "body": "google_barkour_vb",
+  "category": "quadruped",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 14.496,
+  "nu": 12,
+  "actuator_kinds": {
+   "position": 12
+  },
+  "actuators_with_declared_limit": "12/12",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 4,
+  "thrust_to_weight": null,
+  "effectors": {},
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 3 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 3 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "limited",
+    "rule": "no hand: non-prehensile only (pin/clamp between links)"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "4 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "google_robot",
+  "category": "arm",
+  "base": "fixed",
+  "support": "fixed_base",
+  "mass_kg": 152.753,
+  "nu": 9,
+  "actuator_kinds": {
+   "position": 9
+  },
+  "actuators_with_declared_limit": "9/9",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "gripper": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 7,
+    "closing": false,
+    "fingers": null,
+    "payload_N": null,
+    "reach": {
+     "r_max": 1.587,
+     "r_med": 0.885,
+     "z_range": [
+      -0.129,
+      1.584
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 7 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 7 actuated + fixed_base support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "no",
+    "rule": "no grasp effector"
+   },
+   "relocate": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base fixed"
+   },
+   "absorb_momentum": {
+    "status": "no",
+    "rule": "no landing support and no catching arm"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 2
+ },
+ {
+  "body": "hello_robot_stretch_3",
+  "category": "mobile_manipulator",
+  "base": "floating",
+  "support": "wheeled",
+  "mass_kg": 23.695,
+  "nu": 10,
+  "actuator_kinds": {
+   "velocity": 2,
+   "position": 8
+  },
+  "actuators_with_declared_limit": "4/10",
+  "gear_mismatch": 2,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "gripper": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 8,
+    "closing": true,
+    "fingers": null,
+    "payload_N": null,
+    "reach": {
+     "r_max": 1.245,
+     "r_med": 0.806,
+     "z_range": [
+      0.1,
+      1.204
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 8 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 8 actuated + wheeled support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "yes",
+    "rule": "grasp effectors ['gripper']"
+   },
+   "relocate": {
+    "status": "yes",
+    "rule": "grasp + mobile base"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "driven wheels"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "catch: grasp + 8-joint arm"
+   },
+   "constrained_rotation": {
+    "status": "yes",
+    "rule": "grasp + 8-joint arm (orientation control)"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "yes",
+    "rule": "grasp + 8-joint arm (6-D pose)"
+   }
+  },
+  "n_yes": 8
+ },
+ {
+  "body": "kinova_gen3",
+  "category": "arm",
+  "base": "fixed",
+  "support": "fixed_base",
+  "mass_kg": 8.188,
+  "nu": 7,
+  "actuator_kinds": {
+   "position": 7
+  },
+  "actuators_with_declared_limit": "7/7",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "flange": {
+    "kind": "tool",
+    "chain_actuated": 7,
+    "closing": null,
+    "fingers": null,
+    "payload_N": 243.64286008475977,
+    "reach": {
+     "r_max": 1.117,
+     "r_med": 0.72,
+     "z_range": [
+      -0.295,
+      1.11
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 7 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 7 actuated + fixed_base support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "no",
+    "rule": "no grasp effector"
+   },
+   "relocate": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base fixed"
+   },
+   "absorb_momentum": {
+    "status": "no",
+    "rule": "no landing support and no catching arm"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 2
+ },
+ {
+  "body": "kuka_iiwa_14",
+  "category": "arm",
+  "base": "fixed",
+  "support": "fixed_base",
+  "mass_kg": 30.61,
+  "nu": 7,
+  "actuator_kinds": {
+   "position": 7
+  },
+  "actuators_with_declared_limit": "0/7",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "flange": {
+    "kind": "tool",
+    "chain_actuated": 7,
+    "closing": null,
+    "fingers": null,
+    "payload_N": null,
+    "reach": {
+     "r_max": 1.254,
+     "r_med": 0.891,
+     "z_range": [
+      -0.218,
+      1.25
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 7 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 7 actuated + fixed_base support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "no",
+    "rule": "no grasp effector"
+   },
+   "relocate": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base fixed"
+   },
+   "absorb_momentum": {
+    "status": "no",
+    "rule": "no landing support and no catching arm"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 2
+ },
+ {
+  "body": "leap_hand_right",
+  "category": "hand",
+  "base": "mounted",
+  "support": "mounted",
+  "mass_kg": 0.746,
+  "nu": 16,
+  "actuator_kinds": {
+   "position": 16
+  },
+  "actuators_with_declared_limit": "0/16",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "hand": {
+    "kind": "dex_hand",
+    "chain_actuated": 0,
+    "closing": true,
+    "fingers": 4,
+    "finger_chain_max": 4
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 4 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 4 actuated + mounted support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "yes",
+    "rule": "grasp effectors ['hand']"
+   },
+   "relocate": {
+    "status": "needs_mount",
+    "rule": "hand alone: relocation needs the declared positioning base (H5b A1)"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base mounted"
+   },
+   "absorb_momentum": {
+    "status": "needs_mount",
+    "rule": "hand catch needs the positioning base"
+   },
+   "constrained_rotation": {
+    "status": "yes",
+    "rule": "dex hand (in-hand / crank turn)"
+   },
+   "transfer": {
+    "status": "limited",
+    "rule": "in-hand regrasp between fingers"
+   },
+   "join_separate": {
+    "status": "needs_mount",
+    "rule": "dex hand: insertion needs the positioning base"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "pal_talos",
+  "category": "humanoid",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 94.003,
+  "nu": 32,
+  "actuator_kinds": {
+   "torque": 32
+  },
+  "actuators_with_declared_limit": "32/32",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 2,
+  "thrust_to_weight": null,
+  "effectors": {
+   "left_hand": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 10,
+    "closing": true,
+    "fingers": null,
+    "payload_N": 194.20533981872714,
+    "reach": {
+     "r_max": 1.116,
+     "r_med": 0.743,
+     "z_range": [
+      -0.368,
+      0.933
+     ]
+    }
+   },
+   "right_hand": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 10,
+    "closing": true,
+    "fingers": null,
+    "payload_N": 194.20533981872714,
+    "reach": {
+     "r_max": 1.104,
+     "r_med": 0.747,
+     "z_range": [
+      -0.339,
+      1.003
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 10 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 10 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "yes",
+    "rule": "grasp effectors ['left_hand', 'right_hand']"
+   },
+   "relocate": {
+    "status": "yes",
+    "rule": "grasp + mobile base"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "2 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet + catch"
+   },
+   "constrained_rotation": {
+    "status": "yes",
+    "rule": "grasp + 10-joint arm (orientation control)"
+   },
+   "transfer": {
+    "status": "yes",
+    "rule": "2 grasp effectors (handover)"
+   },
+   "join_separate": {
+    "status": "yes",
+    "rule": "grasp + 10-joint arm (6-D pose)"
+   }
+  },
+  "n_yes": 9
+ },
+ {
+  "body": "pal_tiago",
+  "category": "mobile_manipulator",
+  "base": "floating",
+  "support": "wheeled",
+  "mass_kg": 73.315,
+  "nu": 14,
+  "actuator_kinds": {
+   "position": 12,
+   "velocity": 2
+  },
+  "actuators_with_declared_limit": "14/14",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "gripper": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 8,
+    "closing": true,
+    "fingers": null,
+    "payload_N": 61.412281121110055,
+    "reach": {
+     "r_max": 1.635,
+     "r_med": 0.986,
+     "z_range": [
+      0.115,
+      1.556
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 8 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 8 actuated + wheeled support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "yes",
+    "rule": "grasp effectors ['gripper']"
+   },
+   "relocate": {
+    "status": "yes",
+    "rule": "grasp + mobile base"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "driven wheels"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "catch: grasp + 8-joint arm"
+   },
+   "constrained_rotation": {
+    "status": "yes",
+    "rule": "grasp + 8-joint arm (orientation control)"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "yes",
+    "rule": "grasp + 8-joint arm (6-D pose)"
+   }
+  },
+  "n_yes": 8
+ },
+ {
+  "body": "pal_tiago_dual",
+  "category": "mobile_manipulator",
+  "base": "floating",
+  "support": "wheeled",
+  "mass_kg": 91.404,
+  "nu": 25,
+  "actuator_kinds": {
+   "velocity": 4,
+   "position": 21
+  },
+  "actuators_with_declared_limit": "25/25",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "left_gripper": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 8,
+    "closing": true,
+    "fingers": null,
+    "payload_N": 23.28998448816045,
+    "reach": {
+     "r_max": 1.606,
+     "r_med": 1.07,
+     "z_range": [
+      0.115,
+      1.511
+     ]
+    }
+   },
+   "right_gripper": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 8,
+    "closing": true,
+    "fingers": null,
+    "payload_N": 29.798868559470712,
+    "reach": {
+     "r_max": 1.641,
+     "r_med": 1.06,
+     "z_range": [
+      0.093,
+      1.547
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 8 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 8 actuated + wheeled support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "yes",
+    "rule": "grasp effectors ['left_gripper', 'right_gripper']"
+   },
+   "relocate": {
+    "status": "yes",
+    "rule": "grasp + mobile base"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "driven wheels"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "catch: grasp + 8-joint arm"
+   },
+   "constrained_rotation": {
+    "status": "yes",
+    "rule": "grasp + 8-joint arm (orientation control)"
+   },
+   "transfer": {
+    "status": "yes",
+    "rule": "2 grasp effectors (handover)"
+   },
+   "join_separate": {
+    "status": "yes",
+    "rule": "grasp + 8-joint arm (6-D pose)"
+   }
+  },
+  "n_yes": 9
+ },
+ {
+  "body": "rainbow_robotics_rby1",
+  "category": "mobile_manipulator",
+  "base": "floating",
+  "support": "wheeled",
+  "mass_kg": 128.725,
+  "nu": 26,
+  "actuator_kinds": {
+   "velocity": 2,
+   "position": 24
+  },
+  "actuators_with_declared_limit": "24/26",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "right_gripper": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 13,
+    "closing": true,
+    "fingers": null,
+    "payload_N": 537.1804141692899,
+    "reach": {
+     "r_max": 1.913,
+     "r_med": 1.222,
+     "z_range": [
+      -0.735,
+      1.91
+     ]
+    }
+   },
+   "left_gripper": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 13,
+    "closing": true,
+    "fingers": null,
+    "payload_N": 537.1804141692899,
+    "reach": {
+     "r_max": 1.932,
+     "r_med": 1.255,
+     "z_range": [
+      -0.827,
+      1.882
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 13 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 13 actuated + wheeled support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "yes",
+    "rule": "grasp effectors ['right_gripper', 'left_gripper']"
+   },
+   "relocate": {
+    "status": "yes",
+    "rule": "grasp + mobile base"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "driven wheels"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "catch: grasp + 13-joint arm"
+   },
+   "constrained_rotation": {
+    "status": "yes",
+    "rule": "grasp + 13-joint arm (orientation control)"
+   },
+   "transfer": {
+    "status": "yes",
+    "rule": "2 grasp effectors (handover)"
+   },
+   "join_separate": {
+    "status": "yes",
+    "rule": "grasp + 13-joint arm (6-D pose)"
+   }
+  },
+  "n_yes": 9
+ },
+ {
+  "body": "rethink_robotics_sawyer",
+  "category": "arm",
+  "base": "fixed",
+  "support": "fixed_base",
+  "mass_kg": 20.734,
+  "nu": 7,
+  "actuator_kinds": {
+   "position": 7
+  },
+  "actuators_with_declared_limit": "7/7",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "flange": {
+    "kind": "tool",
+    "chain_actuated": 7,
+    "closing": null,
+    "fingers": null,
+    "payload_N": 106.1451761254773,
+    "reach": {
+     "r_max": 1.301,
+     "r_med": 0.664,
+     "z_range": [
+      -0.569,
+      1.248
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 7 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 7 actuated + fixed_base support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "no",
+    "rule": "no grasp effector"
+   },
+   "relocate": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base fixed"
+   },
+   "absorb_momentum": {
+    "status": "no",
+    "rule": "no landing support and no catching arm"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 2
+ },
+ {
+  "body": "robot_soccer_kit",
+  "category": "wheeled",
+  "base": "floating",
+  "support": "wheeled",
+  "mass_kg": 0.666,
+  "nu": 4,
+  "actuator_kinds": {
+   "velocity": 3,
+   "position": 1
+  },
+  "actuators_with_declared_limit": "0/4",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "kicker": {
+    "kind": "tool",
+    "chain_actuated": 0,
+    "closing": null,
+    "fingers": null
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "dedicated position-servo kicker"
+   },
+   "sustained_force": {
+    "status": "no",
+    "rule": "chain 0 < 3"
+   },
+   "contact_grasp": {
+    "status": "no",
+    "rule": "no grasp effector"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "driven wheels"
+   },
+   "absorb_momentum": {
+    "status": "no",
+    "rule": "no landing support and no catching arm"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 2
+ },
+ {
+  "body": "robotiq_2f85",
+  "category": "gripper",
+  "base": "fixed",
+  "support": "fixed_base",
+  "mass_kg": 1.053,
+  "nu": 1,
+  "actuator_kinds": {
+   "position": 1
+  },
+  "actuators_with_declared_limit": "1/1",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "gripper": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 0,
+    "closing": true,
+    "fingers": null
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "no",
+    "rule": "longest actuated chain 0 < 2"
+   },
+   "sustained_force": {
+    "status": "limited",
+    "rule": "squeeze only (1-DoF closing), needs a carrier"
+   },
+   "contact_grasp": {
+    "status": "yes",
+    "rule": "grasp effectors ['gripper']"
+   },
+   "relocate": {
+    "status": "no",
+    "rule": "grasp but arm chain 0 < 4 and fixed base"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base fixed"
+   },
+   "absorb_momentum": {
+    "status": "no",
+    "rule": "no landing support and no catching arm"
+   },
+   "constrained_rotation": {
+    "status": "limited",
+    "rule": "grasp + 0-joint arm: rotation about few axes"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "limited",
+    "rule": "grasp + 0-joint arm (< 6: constrained insertion axes)"
+   }
+  },
+  "n_yes": 1
+ },
+ {
+  "body": "robotis_op3",
+  "category": "humanoid",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 3.147,
+  "nu": 20,
+  "actuator_kinds": {
+   "position": 20
+  },
+  "actuators_with_declared_limit": "20/20",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 2,
+  "thrust_to_weight": null,
+  "effectors": {
+   "left_arm": {
+    "kind": "none",
+    "chain_actuated": 3,
+    "closing": null,
+    "fingers": null
+   },
+   "right_arm": {
+    "kind": "none",
+    "chain_actuated": 3,
+    "closing": null,
+    "fingers": null
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 3 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 3 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "limited",
+    "rule": "no hand: non-prehensile only (pin/clamp between links)"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "2 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "shadow_hand_right",
+  "category": "hand",
+  "base": "mounted",
+  "support": "mounted",
+  "mass_kg": 3.794,
+  "nu": 20,
+  "actuator_kinds": {
+   "position": 20
+  },
+  "actuators_with_declared_limit": "20/20",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "hand": {
+    "kind": "dex_hand",
+    "chain_actuated": 2,
+    "closing": true,
+    "fingers": 5,
+    "payload_N": null,
+    "reach": {
+     "r_max": 0.247,
+     "r_med": 0.247,
+     "z_range": [
+      0.243,
+      0.247
+     ]
+    },
+    "finger_chain_max": 5
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 5 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 5 actuated + mounted support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "yes",
+    "rule": "grasp effectors ['hand']"
+   },
+   "relocate": {
+    "status": "needs_mount",
+    "rule": "hand alone: relocation needs the declared positioning base (H5b A1)"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base mounted"
+   },
+   "absorb_momentum": {
+    "status": "needs_mount",
+    "rule": "hand catch needs the positioning base"
+   },
+   "constrained_rotation": {
+    "status": "yes",
+    "rule": "dex hand (in-hand / crank turn)"
+   },
+   "transfer": {
+    "status": "limited",
+    "rule": "in-hand regrasp between fingers"
+   },
+   "join_separate": {
+    "status": "needs_mount",
+    "rule": "dex hand: insertion needs the positioning base"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "skydio_x2",
+  "category": "aerial",
+  "base": "floating",
+  "support": "floating",
+  "mass_kg": 1.325,
+  "nu": 4,
+  "actuator_kinds": {
+   "thrust": 4
+  },
+  "actuators_with_declared_limit": "4/4",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": 4.001,
+  "effectors": {},
+  "families": {
+   "impulse": {
+    "status": "no",
+    "rule": "no actuated limb; body ramming is not a controlled impulse"
+   },
+   "sustained_force": {
+    "status": "limited",
+    "rule": "thrust-to-weight 4.00 (surplus pushes only along thrust)"
+   },
+   "contact_grasp": {
+    "status": "no",
+    "rule": "no grasp effector"
+   },
+   "relocate": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "flight (thrust)"
+   },
+   "absorb_momentum": {
+    "status": "no",
+    "rule": "no landing support and no catching arm"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 1
+ },
+ {
+  "body": "stanford_tidybot",
+  "category": "mobile_manipulator",
+  "base": "planar",
+  "support": "planar",
+  "mass_kg": 69.091,
+  "nu": 11,
+  "actuator_kinds": {
+   "position": 11
+  },
+  "actuators_with_declared_limit": "8/11",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "gripper": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 7,
+    "closing": true,
+    "fingers": null,
+    "payload_N": 201.1554021820079,
+    "reach": {
+     "r_max": 1.51,
+     "r_med": 0.979,
+     "z_range": [
+      -0.017,
+      1.504
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 7 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 7 actuated + planar support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "yes",
+    "rule": "grasp effectors ['gripper']"
+   },
+   "relocate": {
+    "status": "yes",
+    "rule": "grasp + mobile base"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "planar base joints"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "catch: grasp + 7-joint arm"
+   },
+   "constrained_rotation": {
+    "status": "yes",
+    "rule": "grasp + 7-joint arm (orientation control)"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "yes",
+    "rule": "grasp + 7-joint arm (6-D pose)"
+   }
+  },
+  "n_yes": 8
+ },
+ {
+  "body": "toddlerbot_2xc",
+  "category": "humanoid",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 3.454,
+  "nu": 30,
+  "actuator_kinds": {
+   "torque": 30
+  },
+  "actuators_with_declared_limit": "0/30",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 2,
+  "thrust_to_weight": null,
+  "effectors": {
+   "left_hand": {
+    "kind": "none",
+    "chain_actuated": 4,
+    "closing": null,
+    "fingers": null
+   },
+   "right_hand": {
+    "kind": "none",
+    "chain_actuated": 4,
+    "closing": null,
+    "fingers": null
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 4 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 4 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "limited",
+    "rule": "no hand: non-prehensile only (pin/clamp between links)"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "2 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "trossen_vx300s",
+  "category": "arm",
+  "base": "fixed",
+  "support": "fixed_base",
+  "mass_kg": 3.742,
+  "nu": 7,
+  "actuator_kinds": {
+   "position": 7
+  },
+  "actuators_with_declared_limit": "7/7",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "gripper": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 6,
+    "closing": true,
+    "fingers": null,
+    "payload_N": 60.4081823497956,
+    "reach": {
+     "r_max": 0.8,
+     "r_med": 0.55,
+     "z_range": [
+      -0.148,
+      0.8
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 6 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 6 actuated + fixed_base support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "yes",
+    "rule": "grasp effectors ['gripper']"
+   },
+   "relocate": {
+    "status": "yes",
+    "rule": "grasp + 6-joint arm"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base fixed"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "catch: grasp + 6-joint arm"
+   },
+   "constrained_rotation": {
+    "status": "yes",
+    "rule": "grasp + 6-joint arm (orientation control)"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "yes",
+    "rule": "grasp + 6-joint arm (6-D pose)"
+   }
+  },
+  "n_yes": 7
+ },
+ {
+  "body": "ufactory_lite6",
+  "category": "arm",
+  "base": "fixed",
+  "support": "fixed_base",
+  "mass_kg": 7.576,
+  "nu": 6,
+  "actuator_kinds": {
+   "position": 6
+  },
+  "actuators_with_declared_limit": "6/6",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "flange": {
+    "kind": "tool",
+    "chain_actuated": 6,
+    "closing": null,
+    "fingers": null,
+    "payload_N": 121.81958947400813,
+    "reach": {
+     "r_max": 0.729,
+     "r_med": 0.456,
+     "z_range": [
+      -0.18,
+      0.7
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 6 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 6 actuated + fixed_base support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "no",
+    "rule": "no grasp effector"
+   },
+   "relocate": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base fixed"
+   },
+   "absorb_momentum": {
+    "status": "no",
+    "rule": "no landing support and no catching arm"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 2
+ },
+ {
+  "body": "ufactory_xarm7",
+  "category": "arm",
+  "base": "fixed",
+  "support": "fixed_base",
+  "mass_kg": 12.068,
+  "nu": 8,
+  "actuator_kinds": {
+   "position": 8
+  },
+  "actuators_with_declared_limit": "8/8",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "gripper": {
+    "kind": "parallel_jaw",
+    "chain_actuated": 7,
+    "closing": true,
+    "fingers": null,
+    "payload_N": 34.33551435932102,
+    "reach": {
+     "r_max": 1.026,
+     "r_med": 0.673,
+     "z_range": [
+      -0.286,
+      1.025
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 7 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 7 actuated + fixed_base support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "yes",
+    "rule": "grasp effectors ['gripper']"
+   },
+   "relocate": {
+    "status": "yes",
+    "rule": "grasp + 7-joint arm"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base fixed"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "catch: grasp + 7-joint arm"
+   },
+   "constrained_rotation": {
+    "status": "yes",
+    "rule": "grasp + 7-joint arm (orientation control)"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "yes",
+    "rule": "grasp + 7-joint arm (6-D pose)"
+   }
+  },
+  "n_yes": 7
+ },
+ {
+  "body": "unitree_a1",
+  "category": "quadruped",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 12.453,
+  "nu": 12,
+  "actuator_kinds": {
+   "position": 12
+  },
+  "actuators_with_declared_limit": "12/12",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 4,
+  "thrust_to_weight": null,
+  "effectors": {},
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 3 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 3 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "limited",
+    "rule": "no hand: non-prehensile only (pin/clamp between links)"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "4 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "unitree_g1",
+  "category": "humanoid",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 33.341,
+  "nu": 29,
+  "actuator_kinds": {
+   "position": 29
+  },
+  "actuators_with_declared_limit": "29/29",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 2,
+  "thrust_to_weight": null,
+  "effectors": {
+   "left_wrist": {
+    "kind": "none",
+    "chain_actuated": 10,
+    "closing": null,
+    "fingers": null
+   },
+   "right_wrist": {
+    "kind": "none",
+    "chain_actuated": 10,
+    "closing": null,
+    "fingers": null
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 10 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 10 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "limited",
+    "rule": "no hand: non-prehensile only (pin/clamp between links)"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "2 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "unitree_g1_hands",
+  "category": "humanoid",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 34.394,
+  "nu": 43,
+  "actuator_kinds": {
+   "position": 43
+  },
+  "actuators_with_declared_limit": "43/43",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 2,
+  "thrust_to_weight": null,
+  "effectors": {
+   "left_hand": {
+    "kind": "dex_hand",
+    "chain_actuated": 10,
+    "closing": true,
+    "fingers": null,
+    "payload_N": 82.19445817899188,
+    "reach": {
+     "r_max": 0.707,
+     "r_med": 0.413,
+     "z_range": [
+      -0.118,
+      0.691
+     ]
+    }
+   },
+   "right_hand": {
+    "kind": "dex_hand",
+    "chain_actuated": 10,
+    "closing": true,
+    "fingers": null,
+    "payload_N": 82.19445817899188,
+    "reach": {
+     "r_max": 0.675,
+     "r_med": 0.426,
+     "z_range": [
+      -0.071,
+      0.664
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 10 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 10 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "yes",
+    "rule": "grasp effectors ['left_hand', 'right_hand']"
+   },
+   "relocate": {
+    "status": "yes",
+    "rule": "grasp + mobile base"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "2 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet + catch"
+   },
+   "constrained_rotation": {
+    "status": "yes",
+    "rule": "dex hand (in-hand / crank turn)"
+   },
+   "transfer": {
+    "status": "yes",
+    "rule": "2 grasp effectors (handover)"
+   },
+   "join_separate": {
+    "status": "yes",
+    "rule": "grasp + 10-joint arm (6-D pose)"
+   }
+  },
+  "n_yes": 9
+ },
+ {
+  "body": "unitree_go1",
+  "category": "quadruped",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 12.743,
+  "nu": 12,
+  "actuator_kinds": {
+   "position": 12
+  },
+  "actuators_with_declared_limit": "12/12",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 4,
+  "thrust_to_weight": null,
+  "effectors": {
+   "FL_foot": {
+    "kind": "foot",
+    "chain_actuated": 3,
+    "closing": null,
+    "fingers": null
+   },
+   "FR_foot": {
+    "kind": "foot",
+    "chain_actuated": 3,
+    "closing": null,
+    "fingers": null
+   },
+   "RL_foot": {
+    "kind": "foot",
+    "chain_actuated": 3,
+    "closing": null,
+    "fingers": null
+   },
+   "RR_foot": {
+    "kind": "foot",
+    "chain_actuated": 3,
+    "closing": null,
+    "fingers": null
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 3 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 3 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "limited",
+    "rule": "no hand: non-prehensile only (pin/clamp between links)"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "4 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "unitree_go2",
+  "category": "quadruped",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 15.206,
+  "nu": 12,
+  "actuator_kinds": {
+   "torque": 12
+  },
+  "actuators_with_declared_limit": "12/12",
+  "gear_mismatch": 0,
+  "rated_speed_cited": true,
+  "legs": 4,
+  "thrust_to_weight": null,
+  "effectors": {
+   "FL_foot": {
+    "kind": "foot",
+    "chain_actuated": 3,
+    "closing": null,
+    "fingers": null
+   },
+   "FR_foot": {
+    "kind": "foot",
+    "chain_actuated": 3,
+    "closing": null,
+    "fingers": null
+   },
+   "RL_foot": {
+    "kind": "foot",
+    "chain_actuated": 3,
+    "closing": null,
+    "fingers": null
+   },
+   "RR_foot": {
+    "kind": "foot",
+    "chain_actuated": 3,
+    "closing": null,
+    "fingers": null
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 3 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 3 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "limited",
+    "rule": "no hand: non-prehensile only (pin/clamp between links)"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "4 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "unitree_h1",
+  "category": "humanoid",
+  "base": "floating",
+  "support": "legged",
+  "mass_kg": 51.437,
+  "nu": 19,
+  "actuator_kinds": {
+   "torque": 19
+  },
+  "actuators_with_declared_limit": "19/19",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": 2,
+  "thrust_to_weight": null,
+  "effectors": {
+   "left_arm": {
+    "kind": "none",
+    "chain_actuated": 5,
+    "closing": null,
+    "fingers": null
+   },
+   "right_arm": {
+    "kind": "none",
+    "chain_actuated": 5,
+    "closing": null,
+    "fingers": null
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 5 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 5 actuated + legged support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "limited",
+    "rule": "no hand: non-prehensile only (pin/clamp between links)"
+   },
+   "relocate": {
+    "status": "limited",
+    "rule": "push/carry-on-body only (no grasp)"
+   },
+   "support_change": {
+    "status": "yes",
+    "rule": "2 declared feet"
+   },
+   "absorb_momentum": {
+    "status": "yes",
+    "rule": "landing on declared feet"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 4
+ },
+ {
+  "body": "unitree_z1",
+  "category": "arm",
+  "base": "fixed",
+  "support": "fixed_base",
+  "mass_kg": 4.419,
+  "nu": 6,
+  "actuator_kinds": {
+   "position": 6
+  },
+  "actuators_with_declared_limit": "6/6",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "flange": {
+    "kind": "tool",
+    "chain_actuated": 6,
+    "closing": null,
+    "fingers": null,
+    "payload_N": 75.54440580066381,
+    "reach": {
+     "r_max": 0.784,
+     "r_med": 0.526,
+     "z_range": [
+      -0.127,
+      0.753
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 6 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 6 actuated + fixed_base support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "no",
+    "rule": "no grasp effector"
+   },
+   "relocate": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base fixed"
+   },
+   "absorb_momentum": {
+    "status": "no",
+    "rule": "no landing support and no catching arm"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 2
+ },
+ {
+  "body": "universal_robots_ur10e",
+  "category": "arm",
+  "base": "fixed",
+  "support": "fixed_base",
+  "mass_kg": 32.7,
+  "nu": 6,
+  "actuator_kinds": {
+   "position": 6
+  },
+  "actuators_with_declared_limit": "6/6",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "flange": {
+    "kind": "tool",
+    "chain_actuated": 6,
+    "closing": null,
+    "fingers": null,
+    "payload_N": 164.2931213610591,
+    "reach": {
+     "r_max": 1.487,
+     "r_med": 0.876,
+     "z_range": [
+      -1.096,
+      1.474
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 6 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 6 actuated + fixed_base support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "no",
+    "rule": "no grasp effector"
+   },
+   "relocate": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base fixed"
+   },
+   "absorb_momentum": {
+    "status": "no",
+    "rule": "no landing support and no catching arm"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 2
+ },
+ {
+  "body": "universal_robots_ur5e",
+  "category": "arm",
+  "base": "fixed",
+  "support": "fixed_base",
+  "mass_kg": 20.995,
+  "nu": 6,
+  "actuator_kinds": {
+   "position": 6
+  },
+  "actuators_with_declared_limit": "6/6",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "flange": {
+    "kind": "tool",
+    "chain_actuated": 6,
+    "closing": null,
+    "fingers": null,
+    "payload_N": 266.18849574915953,
+    "reach": {
+     "r_max": 1.082,
+     "r_med": 0.607,
+     "z_range": [
+      -0.734,
+      1.072
+     ]
+    }
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 6 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 6 actuated + fixed_base support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "no",
+    "rule": "no grasp effector"
+   },
+   "relocate": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base fixed"
+   },
+   "absorb_momentum": {
+    "status": "no",
+    "rule": "no landing support and no catching arm"
+   },
+   "constrained_rotation": {
+    "status": "no",
+    "rule": "no grasp"
+   },
+   "transfer": {
+    "status": "no",
+    "rule": "fewer than 2 grasp effectors"
+   },
+   "join_separate": {
+    "status": "no",
+    "rule": "no grasp"
+   }
+  },
+  "n_yes": 2
+ },
+ {
+  "body": "wonik_allegro_right",
+  "category": "hand",
+  "base": "mounted",
+  "support": "mounted",
+  "mass_kg": 0.644,
+  "nu": 16,
+  "actuator_kinds": {
+   "position": 16
+  },
+  "actuators_with_declared_limit": "0/16",
+  "gear_mismatch": 0,
+  "rated_speed_cited": false,
+  "legs": null,
+  "thrust_to_weight": null,
+  "effectors": {
+   "hand": {
+    "kind": "dex_hand",
+    "chain_actuated": 0,
+    "closing": true,
+    "fingers": 4,
+    "finger_chain_max": 4
+   }
+  },
+  "families": {
+   "impulse": {
+    "status": "yes",
+    "rule": "actuated chain 4 joints to a contact link"
+   },
+   "sustained_force": {
+    "status": "yes",
+    "rule": "chain 4 actuated + mounted support reacts the force"
+   },
+   "contact_grasp": {
+    "status": "yes",
+    "rule": "grasp effectors ['hand']"
+   },
+   "relocate": {
+    "status": "needs_mount",
+    "rule": "hand alone: relocation needs the declared positioning base (H5b A1)"
+   },
+   "support_change": {
+    "status": "no",
+    "rule": "base mounted"
+   },
+   "absorb_momentum": {
+    "status": "needs_mount",
+    "rule": "hand catch needs the positioning base"
+   },
+   "constrained_rotation": {
+    "status": "yes",
+    "rule": "dex hand (in-hand / crank turn)"
+   },
+   "transfer": {
+    "status": "limited",
+    "rule": "in-hand regrasp between fingers"
+   },
+   "join_separate": {
+    "status": "needs_mount",
+    "rule": "dex hand: insertion needs the positioning base"
+   }
+  },
+  "n_yes": 4
+ }
+]

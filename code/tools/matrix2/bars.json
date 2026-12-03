@@ -1,0 +1,14 @@
+{
+ "version": "matrix2-bars-v1-draft",
+ "note": "Bars fixed at drafting (2026-11-26). Any change after this file's sha256 is recorded in MATRIX2_PREREG_DRAFT.md makes a new prereg version; the grader refuses a bars file whose hash differs from the one passed to it.",
+ "partial_rate": 0.70,
+ "tier": {
+  "strong": {"real_rate": 0.50, "min_forms": 4, "min_real_bodies": 25},
+  "counts": {"real_rate": 0.30, "min_forms": 3},
+  "fails": {"real_rate_below": 0.10, "toy_rate_below": 0.80}
+ },
+ "heldout": {"instance_min": 2000, "instance_max": 2999, "matrix1_used": [1000, 1007]},
+ "openloop_gate": true,
+ "full_null_screen_gate": true,
+ "repeat_equal_required": true
+}

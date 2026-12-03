@@ -1,0 +1,60 @@
+{
+ "body": "agility_cassie",
+ "category": "biped",
+ "mjcf": "models/menagerie/agility_cassie/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "numerics_only",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "torque": 10
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.38,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9890411029270065,
+   "z_start": 1.0059301,
+   "z_end": 0.9467588008747394,
+   "root_disp": 0.14722859378371753,
+   "qvel_inf": 0.6425564144777882,
+   "effort_max": 0.2400565435635195,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 10,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.36,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9890355774635691,
+   "z_start": 1.0059301,
+   "z_end": 0.946764562253933,
+   "root_disp": 0.14721778024466028,
+   "qvel_inf": 0.6422654337990112,
+   "effort_max": 0.24004830409261332,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 10,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

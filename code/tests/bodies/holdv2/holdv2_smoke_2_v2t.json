@@ -1,0 +1,242 @@
+[
+ {
+  "body": "berkeley_humanoid",
+  "hold": "v2t",
+  "T": 1.0,
+  "dt": 0.001,
+  "met": false,
+  "up": 0.084,
+  "z": [
+   0.515,
+   0.07
+  ],
+  "disp": 0.5864,
+  "qvel": 0.3081,
+  "bad": [
+   "geom17",
+   "geom2",
+   "geom5",
+   "geom7"
+  ],
+  "wall": 0.45,
+  "effort": 0.0
+ },
+ {
+  "body": "berkeley_humanoid",
+  "hold": "v2t",
+  "T": 1.0,
+  "dt": 0.0005,
+  "met": false,
+  "up": 0.093,
+  "z": [
+   0.515,
+   0.07
+  ],
+  "disp": 0.5861,
+  "qvel": 0.9102,
+  "bad": [
+   "geom17",
+   "geom2",
+   "geom5",
+   "geom7"
+  ],
+  "wall": 0.67,
+  "effort": 0.0
+ },
+ {
+  "body": "berkeley_humanoid",
+  "hold": "v2t",
+  "T": 5.0,
+  "dt": 0.001,
+  "met": false,
+  "up": 0.001,
+  "z": [
+   0.515,
+   0.07
+  ],
+  "disp": 0.5898,
+  "qvel": 0.015,
+  "bad": [
+   "geom17",
+   "geom19",
+   "geom2",
+   "geom5"
+  ],
+  "wall": 1.79,
+  "effort": 0.0
+ },
+ {
+  "body": "berkeley_humanoid",
+  "hold": "v2t",
+  "T": 5.0,
+  "dt": 0.0005,
+  "met": false,
+  "up": 0.001,
+  "z": [
+   0.515,
+   0.07
+  ],
+  "disp": 0.5899,
+  "qvel": 0.0099,
+  "bad": [
+   "geom17",
+   "geom19",
+   "geom2",
+   "geom5"
+  ],
+  "wall": 3.51,
+  "effort": 0.0
+ },
+ {
+  "body": "toddlerbot_2xc",
+  "hold": "v2t",
+  "T": 1.0,
+  "dt": 0.001,
+  "met": false,
+  "up": -0.104,
+  "z": [
+   0.31,
+   0.252
+  ],
+  "disp": 0.0633,
+  "qvel": 115.2021,
+  "bad": [
+   "left_hand_collision",
+   "left_wrist_pitch_link_collision"
+  ],
+  "wall": 1.55,
+  "effort": 0.0
+ },
+ {
+  "body": "toddlerbot_2xc",
+  "hold": "v2t",
+  "T": 1.0,
+  "dt": 0.0005,
+  "met": false,
+  "up": 0.998,
+  "z": [
+   0.31,
+   0.308
+  ],
+  "disp": 0.0149,
+  "qvel": 0.1213,
+  "bad": [],
+  "wall": 2.53,
+  "effort": 0.0
+ },
+ {
+  "body": "toddlerbot_2xc",
+  "hold": "v2t",
+  "T": 5.0,
+  "dt": 0.001,
+  "met": false,
+  "up": 0.999,
+  "z": [
+   0.31,
+   0.31
+  ],
+  "disp": 0.0025,
+  "qvel": 0.2494,
+  "bad": [
+   "left_hand_collision",
+   "left_wrist_pitch_link_collision"
+  ],
+  "wall": 5.93,
+  "effort": 0.0
+ },
+ {
+  "body": "toddlerbot_2xc",
+  "hold": "v2t",
+  "T": 5.0,
+  "dt": 0.0005,
+  "met": false,
+  "up": 0.999,
+  "z": [
+   0.31,
+   0.31
+  ],
+  "disp": 0.0021,
+  "qvel": 0.0418,
+  "bad": [],
+  "wall": 11.85,
+  "effort": 0.0
+ },
+ {
+  "body": "unitree_h1",
+  "hold": "v2t",
+  "T": 1.0,
+  "dt": 0.001,
+  "met": true,
+  "up": 1.0,
+  "z": [
+   0.98,
+   0.978
+  ],
+  "disp": 0.0129,
+  "qvel": 0.0224,
+  "bad": [],
+  "wall": 0.71,
+  "effort": 0.15177433083845324
+ },
+ {
+  "body": "unitree_h1",
+  "hold": "v2t",
+  "T": 1.0,
+  "dt": 0.0005,
+  "met": true,
+  "up": 1.0,
+  "z": [
+   0.98,
+   0.978
+  ],
+  "disp": 0.0129,
+  "qvel": 0.0224,
+  "bad": [],
+  "wall": 1.2,
+  "effort": 0.15173534793494792
+ },
+ {
+  "body": "unitree_h1",
+  "hold": "v2t",
+  "T": 5.0,
+  "dt": 0.001,
+  "met": false,
+  "up": -0.056,
+  "z": [
+   0.98,
+   0.096
+  ],
+  "disp": 1.3154,
+  "qvel": 0.0025,
+  "bad": [
+   "geom18",
+   "geom3",
+   "helmet",
+   "left_shoulder"
+  ],
+  "wall": 2.46,
+  "effort": 1.0
+ },
+ {
+  "body": "unitree_h1",
+  "hold": "v2t",
+  "T": 5.0,
+  "dt": 0.0005,
+  "met": false,
+  "up": -0.056,
+  "z": [
+   0.98,
+   0.096
+  ],
+  "disp": 1.315,
+  "qvel": 0.0022,
+  "bad": [
+   "geom18",
+   "geom3",
+   "helmet",
+   "left_shoulder"
+  ],
+  "wall": 4.62,
+  "effort": 1.0
+ }
+]

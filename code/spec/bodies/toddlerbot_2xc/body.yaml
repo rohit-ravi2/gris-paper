@@ -1,0 +1,39 @@
+# toddlerbot_2xc: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: toddlerbot_2xc
+category: humanoid
+model:
+  mjcf: ../../../models/menagerie/toddlerbot_2xc/scene.xml
+  menagerie_folder: toddlerbot_2xc
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: MIT (Copyright (c) 2023 Haochen Shi); see models/LICENSES.md
+  floor_geom: floor
+base:
+  type: floating
+  root_body: torso
+support:
+  mode: legged
+  foot_bodies:
+  - left_ankle_roll_link
+  - right_ankle_roll_link
+keyframes:
+- home
+end_effectors:
+  left_hand:
+    kind: none
+    body: left_hand
+    site: left_hand_center
+  right_hand:
+    kind: none
+    body: right_hand
+    site: right_hand_center
+smoke:
+  expect: stand
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/toddlerbot_2xc/body.yaml
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
+rated_speed_status: 'UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off'

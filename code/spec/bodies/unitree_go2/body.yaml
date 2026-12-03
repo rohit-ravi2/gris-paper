@@ -1,0 +1,109 @@
+# unitree_go2: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: unitree_go2
+category: quadruped
+model:
+  mjcf: ../../../models/menagerie/unitree_go2/scene.xml
+  menagerie_folder: unitree_go2
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'BSD-3-Clause (Copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")); see models/LICENSES.md; FLAGS: vendor trademark in name:
+    use nominatively only'
+  floor_geom: floor
+base:
+  type: floating
+  root_body: base
+support:
+  mode: legged
+  foot_geoms:
+  - FL
+  - FR
+  - RL
+  - RR
+  foot_shape: point
+keyframes:
+- home
+end_effectors:
+  FL_foot:
+    kind: foot
+    body: FL_calf
+  FR_foot:
+    kind: foot
+    body: FR_calf
+  RL_foot:
+    kind: foot
+    body: RL_calf
+  RR_foot:
+    kind: foot
+    body: RR_calf
+smoke:
+  expect: stand
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: Torque motors. Same model W3 (engine/nleg.py) used.
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/unitree_go2/body.yaml
+actuators:
+- name: FL_hip_joint
+  rated_speed:
+    value: 30.1
+    src: unitree_ros go2_description.urdf <limit velocity> (spec/go2.yaml, W3, fetched 2026-10-21)
+    tag: CITED
+- name: FL_thigh_joint
+  rated_speed:
+    value: 30.1
+    src: unitree_ros go2_description.urdf <limit velocity> (spec/go2.yaml, W3)
+    tag: CITED
+- name: FL_calf_joint
+  rated_speed:
+    value: 15.7
+    src: unitree_ros go2_description.urdf <limit velocity> (spec/go2.yaml, W3)
+    tag: CITED
+- name: FR_hip_joint
+  rated_speed:
+    value: 30.1
+    src: unitree_ros go2_description.urdf <limit velocity> (spec/go2.yaml, W3, fetched 2026-10-21)
+    tag: CITED
+- name: FR_thigh_joint
+  rated_speed:
+    value: 30.1
+    src: unitree_ros go2_description.urdf <limit velocity> (spec/go2.yaml, W3)
+    tag: CITED
+- name: FR_calf_joint
+  rated_speed:
+    value: 15.7
+    src: unitree_ros go2_description.urdf <limit velocity> (spec/go2.yaml, W3)
+    tag: CITED
+- name: RL_hip_joint
+  rated_speed:
+    value: 30.1
+    src: unitree_ros go2_description.urdf <limit velocity> (spec/go2.yaml, W3, fetched 2026-10-21)
+    tag: CITED
+- name: RL_thigh_joint
+  rated_speed:
+    value: 30.1
+    src: unitree_ros go2_description.urdf <limit velocity> (spec/go2.yaml, W3)
+    tag: CITED
+- name: RL_calf_joint
+  rated_speed:
+    value: 15.7
+    src: unitree_ros go2_description.urdf <limit velocity> (spec/go2.yaml, W3)
+    tag: CITED
+- name: RR_hip_joint
+  rated_speed:
+    value: 30.1
+    src: unitree_ros go2_description.urdf <limit velocity> (spec/go2.yaml, W3, fetched 2026-10-21)
+    tag: CITED
+- name: RR_thigh_joint
+  rated_speed:
+    value: 30.1
+    src: unitree_ros go2_description.urdf <limit velocity> (spec/go2.yaml, W3)
+    tag: CITED
+- name: RR_calf_joint
+  rated_speed:
+    value: 15.7
+    src: unitree_ros go2_description.urdf <limit velocity> (spec/go2.yaml, W3)
+    tag: CITED
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative, 12 actuator rows
+rated_speed_status: CITED 12 rows (pre-existing)

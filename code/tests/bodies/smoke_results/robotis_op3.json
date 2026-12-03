@@ -1,0 +1,60 @@
+{
+ "body": "robotis_op3",
+ "category": "humanoid",
+ "mjcf": "models/menagerie/robotis_op3/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "stand",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "position": 20
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.12,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9996714181098675,
+   "z_start": 0.28015,
+   "z_end": 0.27910714029127026,
+   "root_disp": 0.004032780782799151,
+   "qvel_inf": 0.00038234912984744945,
+   "effort_max": 0.04264822642143023,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": -0.0198,
+   "n_limited_actuators": 20,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.24,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9996714424879981,
+   "z_start": 0.28015,
+   "z_end": 0.2791071454524594,
+   "root_disp": 0.004032483706892554,
+   "qvel_inf": 0.00038195543307435417,
+   "effort_max": 0.04264376688042256,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": -0.0198,
+   "n_limited_actuators": 20,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

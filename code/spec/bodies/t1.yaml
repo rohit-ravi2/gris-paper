@@ -1,0 +1,14 @@
+schema: movement-law/body-spec/v0
+name: T1
+legacy: true
+model:
+  mjcf: <repo>/results/heldout/models/scene_t1_heldout.xml
+  license: Apache-2.0 (menagerie booster_t1/LICENSE)
+  floor_geom: floor
+ratings: <repo>/spec/t1.yaml
+base: {type: floating, root_body: pelvis, attitude_body: torso_link}   # project convention after heldout_onboard name mapping
+support:
+  mode: legged
+  foot_bodies: [left_ankle_roll_link, right_ankle_roll_link]
+  foot_sites: {left_ankle_roll_link: left_foot, right_ankle_roll_link: right_foot}
+keyframes: [home]

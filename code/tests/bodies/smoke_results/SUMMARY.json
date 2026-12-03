@@ -1,0 +1,1862 @@
+{
+ "agility_cassie": {
+  "base_matches": true,
+  "category": "biped",
+  "compile_ok": true,
+  "expect": "numerics_only",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.1472,
+    "dt": 0.001,
+    "effort": 0.24,
+    "met": true,
+    "qvel": 0.6426,
+    "up": 0.989,
+    "warn": {},
+    "z": [
+     1.006,
+     0.947
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.1472,
+    "dt": 0.0005,
+    "effort": 0.24,
+    "met": true,
+    "qvel": 0.6423,
+    "up": 0.989,
+    "warn": {},
+    "z": [
+     1.006,
+     0.947
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.4
+ },
+ "aloha": {
+  "base_matches": true,
+  "category": "dual_arm",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.0,
+    "met": true,
+    "qvel": 0.0016,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.02,
+     0.02
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.0,
+    "met": true,
+    "qvel": 0.0016,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.02,
+     0.02
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.7
+ },
+ "anybotics_anymal_b": {
+  "base_matches": true,
+  "category": "quadruped",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.021,
+    "dt": 0.001,
+    "effort": 0.073,
+    "met": true,
+    "qvel": 0.001,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.58,
+     0.559
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.021,
+    "dt": 0.0005,
+    "effort": 0.073,
+    "met": true,
+    "qvel": 0.001,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.58,
+     0.559
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 2.3
+ },
+ "anybotics_anymal_c": {
+  "base_matches": true,
+  "category": "quadruped",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0202,
+    "dt": 0.001,
+    "effort": 0.048,
+    "met": true,
+    "qvel": 0.0013,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.631,
+     0.611
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0202,
+    "dt": 0.0005,
+    "effort": 0.048,
+    "met": true,
+    "qvel": 0.0013,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.631,
+     0.611
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 2.1
+ },
+ "apptronik_apollo": {
+  "base_matches": true,
+  "category": "humanoid",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0584,
+    "dt": 0.001,
+    "effort": 0.328,
+    "met": true,
+    "qvel": 0.0233,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     1.047,
+     1.035
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0583,
+    "dt": 0.0005,
+    "effort": 0.328,
+    "met": true,
+    "qvel": 0.0234,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     1.047,
+     1.035
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 6.4
+ },
+ "berkeley_humanoid": {
+  "base_matches": true,
+  "category": "humanoid",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": false,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [
+     "geom2"
+    ],
+    "disp": 0.5386,
+    "dt": 0.001,
+    "effort": 0.129,
+    "met": false,
+    "qvel": 0.0211,
+    "up": -0.0,
+    "warn": {},
+    "z": [
+     0.515,
+     0.07
+    ]
+   },
+   {
+    "bad": [
+     "geom2"
+    ],
+    "disp": 0.5386,
+    "dt": 0.0005,
+    "effort": 0.129,
+    "met": false,
+    "qvel": 0.021,
+    "up": -0.0,
+    "warn": {},
+    "z": [
+     0.515,
+     0.07
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 2.6
+ },
+ "bitcraze_crazyflie_2": {
+  "base_matches": true,
+  "category": "aerial",
+  "compile_ok": true,
+  "expect": "hover",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.757,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.1,
+     0.1
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.757,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.1,
+     0.1
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.1
+ },
+ "booster_t1": {
+  "base_matches": true,
+  "category": "humanoid",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0383,
+    "dt": 0.001,
+    "effort": 0.357,
+    "met": true,
+    "qvel": 0.1978,
+    "up": 0.999,
+    "warn": {},
+    "z": [
+     0.665,
+     0.663
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0382,
+    "dt": 0.0005,
+    "effort": 0.357,
+    "met": true,
+    "qvel": 0.1972,
+    "up": 0.999,
+    "warn": {},
+    "z": [
+     0.665,
+     0.663
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.1
+ },
+ "boston_dynamics_spot": {
+  "base_matches": true,
+  "category": "quadruped",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0305,
+    "dt": 0.001,
+    "effort": 0.03,
+    "met": true,
+    "qvel": 0.0025,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.46,
+     0.434
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0305,
+    "dt": 0.0005,
+    "effort": 0.03,
+    "met": true,
+    "qvel": 0.0025,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.46,
+     0.434
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.5
+ },
+ "boston_dynamics_spot_arm": {
+  "base_matches": true,
+  "category": "mobile_manipulator",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0314,
+    "dt": 0.001,
+    "effort": 0.083,
+    "met": true,
+    "qvel": 0.003,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.46,
+     0.432
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0314,
+    "dt": 0.0005,
+    "effort": 0.083,
+    "met": true,
+    "qvel": 0.003,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.46,
+     0.432
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 2.0
+ },
+ "fourier_n1": {
+  "base_matches": true,
+  "category": "humanoid",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.1143,
+    "dt": 0.001,
+    "effort": 0.146,
+    "met": true,
+    "qvel": 0.7694,
+    "up": 0.976,
+    "warn": {},
+    "z": [
+     0.7,
+     0.687
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.1148,
+    "dt": 0.0005,
+    "effort": 0.138,
+    "met": true,
+    "qvel": 0.7656,
+    "up": 0.976,
+    "warn": {},
+    "z": [
+     0.7,
+     0.686
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 6.6
+ },
+ "franka_emika_panda": {
+  "base_matches": true,
+  "category": "arm",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.34,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.34,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.3
+ },
+ "franka_fr3": {
+  "base_matches": true,
+  "category": "arm",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.299,
+    "met": true,
+    "qvel": 0.0002,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.299,
+    "met": true,
+    "qvel": 0.0002,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.5
+ },
+ "google_barkour_vb": {
+  "base_matches": true,
+  "category": "quadruped",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0421,
+    "dt": 0.001,
+    "effort": 0.369,
+    "met": true,
+    "qvel": 0.1039,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.28,
+     0.248
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0421,
+    "dt": 0.0005,
+    "effort": 0.369,
+    "met": true,
+    "qvel": 0.1035,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.28,
+     0.248
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 0.8
+ },
+ "google_robot": {
+  "base_matches": true,
+  "category": "arm",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.0,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.062,
+     0.062
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.0,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.062,
+     0.062
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 0.5
+ },
+ "hello_robot_stretch_3": {
+  "base_matches": true,
+  "category": "mobile_manipulator",
+  "compile_ok": true,
+  "expect": "roll_still",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0052,
+    "dt": 0.001,
+    "effort": 0.13,
+    "met": true,
+    "qvel": 0.003,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     -0.001
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0039,
+    "dt": 0.0005,
+    "effort": 0.13,
+    "met": true,
+    "qvel": 0.0024,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     -0.001
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 3.7
+ },
+ "kinova_gen3": {
+  "base_matches": true,
+  "category": "arm",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.083,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.083,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 0.8
+ },
+ "kuka_iiwa_14": {
+  "base_matches": true,
+  "category": "arm",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.0,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.0,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 0.6
+ },
+ "leap_hand_right": {
+  "base_matches": true,
+  "category": "hand",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.0,
+    "met": true,
+    "qvel": 0.0,
+    "up": -1.0,
+    "warn": {},
+    "z": [
+     0.1,
+     0.1
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.0,
+    "met": true,
+    "qvel": 0.0,
+    "up": -1.0,
+    "warn": {},
+    "z": [
+     0.1,
+     0.1
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.3
+ },
+ "pal_talos": {
+  "base_matches": true,
+  "category": "humanoid",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0246,
+    "dt": 0.001,
+    "effort": 0.055,
+    "met": true,
+    "qvel": 0.0877,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     1.08,
+     1.081
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0246,
+    "dt": 0.0005,
+    "effort": 0.055,
+    "met": true,
+    "qvel": 0.0877,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     1.08,
+     1.081
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 2.7
+ },
+ "pal_tiago": {
+  "base_matches": true,
+  "category": "mobile_manipulator",
+  "compile_ok": true,
+  "expect": "roll_still",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0057,
+    "dt": 0.001,
+    "effort": 0.331,
+    "met": true,
+    "qvel": 0.0657,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     -0.985,
+     -0.991
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0057,
+    "dt": 0.0005,
+    "effort": 0.331,
+    "met": true,
+    "qvel": 0.0537,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     -0.985,
+     -0.991
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.2
+ },
+ "pal_tiago_dual": {
+  "base_matches": true,
+  "category": "mobile_manipulator",
+  "compile_ok": true,
+  "expect": "roll_still",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0011,
+    "dt": 0.001,
+    "effort": 0.661,
+    "met": true,
+    "qvel": 0.0002,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     -0.989,
+     -0.99
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0011,
+    "dt": 0.0005,
+    "effort": 0.661,
+    "met": true,
+    "qvel": 0.0002,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     -0.989,
+     -0.99
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.5
+ },
+ "rainbow_robotics_rby1": {
+  "base_matches": true,
+  "category": "mobile_manipulator",
+  "compile_ok": true,
+  "expect": "roll_still",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0013,
+    "dt": 0.001,
+    "effort": 0.068,
+    "met": true,
+    "qvel": 0.0002,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.001,
+     -0.0
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0013,
+    "dt": 0.0005,
+    "effort": 0.068,
+    "met": true,
+    "qvel": 0.0003,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.001,
+     -0.0
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.2
+ },
+ "rethink_robotics_sawyer": {
+  "base_matches": true,
+  "category": "arm",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.204,
+    "met": true,
+    "qvel": 0.0002,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.204,
+    "met": true,
+    "qvel": 0.0002,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.5
+ },
+ "robot_soccer_kit": {
+  "base_matches": true,
+  "category": "wheeled",
+  "compile_ok": true,
+  "expect": "roll_still",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0012,
+    "dt": 0.001,
+    "effort": 0.0,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.019,
+     0.017
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0012,
+    "dt": 0.0005,
+    "effort": 0.0,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.019,
+     0.017
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.4
+ },
+ "robotiq_2f85": {
+  "base_matches": true,
+  "category": "gripper",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.045,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.007,
+     0.007
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.045,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.007,
+     0.007
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 0.7
+ },
+ "robotis_op3": {
+  "base_matches": true,
+  "category": "humanoid",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.004,
+    "dt": 0.001,
+    "effort": 0.043,
+    "met": true,
+    "qvel": 0.0004,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.28,
+     0.279
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.004,
+    "dt": 0.0005,
+    "effort": 0.043,
+    "met": true,
+    "qvel": 0.0004,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.28,
+     0.279
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 4.4
+ },
+ "shadow_hand_right": {
+  "base_matches": true,
+  "category": "hand",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.117,
+    "met": true,
+    "qvel": 0.0063,
+    "up": 0.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.117,
+    "met": true,
+    "qvel": 0.0063,
+    "up": 0.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 0.6
+ },
+ "skydio_x2": {
+  "base_matches": true,
+  "category": "aerial",
+  "compile_ok": true,
+  "expect": "hover",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.25,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.3,
+     0.3
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.25,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.3,
+     0.3
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.2
+ },
+ "stanford_tidybot": {
+  "base_matches": true,
+  "category": "mobile_manipulator",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.126,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.126,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.0
+ },
+ "toddlerbot_2xc": {
+  "base_matches": true,
+  "category": "humanoid",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": false,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [
+     "head_collision",
+     "left_hand_collision",
+     "torso_collision_0"
+    ],
+    "disp": 0.3723,
+    "dt": 0.001,
+    "effort": 0.0,
+    "met": false,
+    "qvel": 0.2119,
+    "up": -0.247,
+    "warn": {},
+    "z": [
+     0.31,
+     0.058
+    ]
+   },
+   {
+    "bad": [
+     "head_collision",
+     "left_hand_collision",
+     "torso_collision_0"
+    ],
+    "disp": 0.372,
+    "dt": 0.0005,
+    "effort": 0.0,
+    "met": false,
+    "qvel": 0.2163,
+    "up": -0.247,
+    "warn": {},
+    "z": [
+     0.31,
+     0.058
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 6.8
+ },
+ "trossen_vx300s": {
+  "base_matches": true,
+  "category": "arm",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.091,
+    "met": true,
+    "qvel": 0.0075,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.091,
+    "met": true,
+    "qvel": 0.0075,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 0.4
+ },
+ "ufactory_lite6": {
+  "base_matches": true,
+  "category": "arm",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.134,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.134,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 0.6
+ },
+ "ufactory_xarm7": {
+  "base_matches": true,
+  "category": "arm",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.501,
+    "met": true,
+    "qvel": 0.0007,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.12,
+     0.12
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.501,
+    "met": true,
+    "qvel": 0.0007,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.12,
+     0.12
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 0.7
+ },
+ "unitree_a1": {
+  "base_matches": true,
+  "category": "quadruped",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0206,
+    "dt": 0.001,
+    "effort": 0.155,
+    "met": true,
+    "qvel": 0.0005,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.27,
+     0.251
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0206,
+    "dt": 0.0005,
+    "effort": 0.155,
+    "met": true,
+    "qvel": 0.0005,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.27,
+     0.251
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.0
+ },
+ "unitree_g1": {
+  "base_matches": true,
+  "category": "humanoid",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0016,
+    "dt": 0.001,
+    "effort": 0.055,
+    "met": true,
+    "qvel": 0.0006,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.834,
+     0.836
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0016,
+    "dt": 0.0005,
+    "effort": 0.055,
+    "met": true,
+    "qvel": 0.0006,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.834,
+     0.836
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 2.6
+ },
+ "unitree_g1_hands": {
+  "base_matches": true,
+  "category": "humanoid",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0214,
+    "dt": 0.001,
+    "effort": 0.267,
+    "met": true,
+    "qvel": 0.0903,
+    "up": 0.998,
+    "warn": {},
+    "z": [
+     0.837,
+     0.835
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0214,
+    "dt": 0.0005,
+    "effort": 0.268,
+    "met": true,
+    "qvel": 0.0904,
+    "up": 0.998,
+    "warn": {},
+    "z": [
+     0.837,
+     0.835
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 4.1
+ },
+ "unitree_go1": {
+  "base_matches": true,
+  "category": "quadruped",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0111,
+    "dt": 0.001,
+    "effort": 0.156,
+    "met": true,
+    "qvel": 0.0018,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.27,
+     0.265
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0111,
+    "dt": 0.0005,
+    "effort": 0.156,
+    "met": true,
+    "qvel": 0.0018,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.27,
+     0.265
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.2
+ },
+ "unitree_go2": {
+  "base_matches": true,
+  "category": "quadruped",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0076,
+    "dt": 0.001,
+    "effort": 0.259,
+    "met": true,
+    "qvel": 0.0018,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.27,
+     0.278
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0076,
+    "dt": 0.0005,
+    "effort": 0.259,
+    "met": true,
+    "qvel": 0.0017,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.27,
+     0.278
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 2.1
+ },
+ "unitree_h1": {
+  "base_matches": true,
+  "category": "humanoid",
+  "compile_ok": true,
+  "expect": "stand",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.1264,
+    "dt": 0.001,
+    "effort": 0.158,
+    "met": true,
+    "qvel": 0.6239,
+    "up": 0.98,
+    "warn": {},
+    "z": [
+     0.98,
+     0.949
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.1265,
+    "dt": 0.0005,
+    "effort": 0.158,
+    "met": true,
+    "qvel": 0.6241,
+    "up": 0.98,
+    "warn": {},
+    "z": [
+     0.98,
+     0.949
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 2.2
+ },
+ "unitree_z1": {
+  "base_matches": true,
+  "category": "arm",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.153,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.153,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 0.9
+ },
+ "universal_robots_ur10e": {
+  "base_matches": true,
+  "category": "arm",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.243,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.243,
+    "met": true,
+    "qvel": 0.0,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.2
+ },
+ "universal_robots_ur5e": {
+  "base_matches": true,
+  "category": "arm",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.108,
+    "met": true,
+    "qvel": 0.0003,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.108,
+    "met": true,
+    "qvel": 0.0003,
+    "up": 1.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 1.1
+ },
+ "wonik_allegro_right": {
+  "base_matches": true,
+  "category": "hand",
+  "compile_ok": true,
+  "expect": "hold",
+  "expect_met": true,
+  "names_missing": [],
+  "numerics_ok": true,
+  "pass_": true,
+  "per_dt": [
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.001,
+    "effort": 0.0,
+    "met": true,
+    "qvel": 0.0,
+    "up": 0.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "bad": [],
+    "disp": 0.0,
+    "dt": 0.0005,
+    "effort": 0.0,
+    "met": true,
+    "qvel": 0.0,
+    "up": 0.0,
+    "warn": {},
+    "z": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "two_dt_agree": true,
+  "wall_s": 0.4
+ }
+}

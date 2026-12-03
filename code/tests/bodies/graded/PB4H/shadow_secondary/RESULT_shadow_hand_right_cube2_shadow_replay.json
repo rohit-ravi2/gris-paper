@@ -1,0 +1,59 @@
+{
+ "summary": {
+  "valid_nominal": "3/3",
+  "P_pooled": "10/12",
+  "V_pooled": "7/9",
+  "robust": true,
+  "per_seed": {
+   "s0": {
+    "nominal": true,
+    "P": 3,
+    "V": 3
+   },
+   "s1": {
+    "nominal": true,
+    "P": 3,
+    "V": 2
+   },
+   "s2": {
+    "nominal": true,
+    "P": 4,
+    "V": 2
+   }
+  }
+ },
+ "recorded_summary": {
+  "valid_nominal": "3/3",
+  "P_pooled": "10/12",
+  "V_pooled": "7/9",
+  "robust": true,
+  "per_seed": {
+   "s0": {
+    "nominal": true,
+    "P": 3,
+    "V": 3
+   },
+   "s1": {
+    "nominal": true,
+    "P": 3,
+    "V": 2
+   },
+   "s2": {
+    "nominal": true,
+    "P": 4,
+    "V": 2
+   }
+  }
+ },
+ "ok_equal_rows": "48/48",
+ "differing": [],
+ "hand": "shadow_hand_right",
+ "obj": "cube2",
+ "stage": "shadow_replay",
+ "wall_s": 83.3,
+ "env": {
+  "H2_SEED": "0",
+  "H5_CLOSE": "h2",
+  "H5_COUPLE": "equal"
+ }
+}

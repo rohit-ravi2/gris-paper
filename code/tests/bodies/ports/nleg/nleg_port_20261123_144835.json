@@ -1,0 +1,279 @@
+{
+ "made": "2026-11-23 14:48 EST",
+ "identity": {},
+ "bodies": {
+  "unitree_go1": {
+   "unmet_strict": [
+    "FL_hip_joint: no rated speed in spec",
+    "FL_thigh_joint: no rated speed in spec",
+    "FL_calf_joint: no rated speed in spec",
+    "FR_hip_joint: no rated speed in spec",
+    "FR_thigh_joint: no rated speed in spec",
+    "FR_calf_joint: no rated speed in spec",
+    "RL_hip_joint: no rated speed in spec",
+    "RL_thigh_joint: no rated speed in spec",
+    "RL_calf_joint: no rated speed in spec",
+    "RR_hip_joint: no rated speed in spec",
+    "RR_thigh_joint: no rated speed in spec",
+    "RR_calf_joint: no rated speed in spec"
+   ],
+   "unmet_relaxed": [],
+   "converted": [
+    "FL_hip",
+    "FL_thigh",
+    "FL_calf",
+    "FR_hip",
+    "FR_thigh",
+    "FR_calf",
+    "RL_hip",
+    "RL_thigh",
+    "RL_calf",
+    "RR_hip",
+    "RR_thigh",
+    "RR_calf"
+   ],
+   "no_rated_speed": [
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint"
+   ],
+   "disclosed": "OVERSPEED gate off: no CITED rated speed (om = inf)",
+   "vmax_predicted": 1.875,
+   "predicted_0.5": [
+    "transverse_4beat",
+    0.0
+   ],
+   "rollouts": {
+    "0.001": {
+     "valid": false,
+     "reasons": [
+      "SPEED",
+      "SCHEDULE"
+     ],
+     "v_meas": 0.0,
+     "cot": 0.0,
+     "periodic_run": 11,
+     "label_measured": [
+      "pronk",
+      0.0
+     ],
+     "phase_measured": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "flight_frac": 0.0,
+     "duty_measured": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "overspeed": 0.0,
+     "slip_max": 0.0,
+     "wall_s": 16.8
+    },
+    "0.0005": {
+     "valid": false,
+     "reasons": [
+      "SPEED",
+      "SCHEDULE"
+     ],
+     "v_meas": 0.0,
+     "cot": 0.0,
+     "periodic_run": 11,
+     "label_measured": [
+      "pronk",
+      0.0
+     ],
+     "phase_measured": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "flight_frac": 0.0,
+     "duty_measured": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "overspeed": 0.0,
+     "slip_max": 0.0,
+     "wall_s": 33.7
+    }
+   },
+   "status": "ported (prior gait, single episodes)"
+  },
+  "unitree_a1": {
+   "unmet_strict": [
+    "FL_hip_joint: no rated speed in spec",
+    "FL_thigh_joint: no rated speed in spec",
+    "FL_calf_joint: no rated speed in spec",
+    "FR_hip_joint: no rated speed in spec",
+    "FR_thigh_joint: no rated speed in spec",
+    "FR_calf_joint: no rated speed in spec",
+    "RL_hip_joint: no rated speed in spec",
+    "RL_thigh_joint: no rated speed in spec",
+    "RL_calf_joint: no rated speed in spec",
+    "RR_hip_joint: no rated speed in spec",
+    "RR_thigh_joint: no rated speed in spec",
+    "RR_calf_joint: no rated speed in spec"
+   ],
+   "unmet_relaxed": [],
+   "converted": [
+    "FL_hip",
+    "FL_thigh",
+    "FL_calf",
+    "FR_hip",
+    "FR_thigh",
+    "FR_calf",
+    "RL_hip",
+    "RL_thigh",
+    "RL_calf",
+    "RR_hip",
+    "RR_thigh",
+    "RR_calf"
+   ],
+   "no_rated_speed": [
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint"
+   ],
+   "disclosed": "OVERSPEED gate off: no CITED rated speed (om = inf)",
+   "status": "error: KeyError: 'FL_calf'"
+  },
+  "boston_dynamics_spot": {
+   "unmet_strict": [
+    "fl_hx: no rated speed in spec",
+    "fl_hy: no rated speed in spec",
+    "fl_kn: no rated speed in spec",
+    "fr_hx: no rated speed in spec",
+    "fr_hy: no rated speed in spec",
+    "fr_kn: no rated speed in spec",
+    "hl_hx: no rated speed in spec",
+    "hl_hy: no rated speed in spec",
+    "hl_kn: no rated speed in spec",
+    "hr_hx: no rated speed in spec",
+    "hr_hy: no rated speed in spec",
+    "hr_kn: no rated speed in spec"
+   ],
+   "unmet_relaxed": [],
+   "converted": [
+    "fl_hx",
+    "fl_hy",
+    "fl_kn",
+    "fr_hx",
+    "fr_hy",
+    "fr_kn",
+    "hl_hx",
+    "hl_hy",
+    "hl_kn",
+    "hr_hx",
+    "hr_hy",
+    "hr_kn"
+   ],
+   "no_rated_speed": [
+    "fl_hx",
+    "fl_hy",
+    "fl_kn",
+    "fr_hx",
+    "fr_hy",
+    "fr_kn",
+    "hl_hx",
+    "hl_hy",
+    "hl_kn",
+    "hr_hx",
+    "hr_hy",
+    "hr_kn"
+   ],
+   "disclosed": "OVERSPEED gate off: no CITED rated speed (om = inf)",
+   "status": "error: KeyError: 'fl_lleg'"
+  },
+  "anybotics_anymal_c": {
+   "unmet_strict": [
+    "no keyframe (None): W3 starts and builds the planar spec at a keyframe",
+    "LF_HAA: no rated speed in spec",
+    "LF_HFE: no rated speed in spec",
+    "LF_KFE: no rated speed in spec",
+    "foot LF_SHANK: 0 sagittal (local-y) hinges, W3 needs 2",
+    "RF_HAA: no rated speed in spec",
+    "RF_HFE: no rated speed in spec",
+    "RF_KFE: no rated speed in spec",
+    "foot RF_SHANK: 0 sagittal (local-y) hinges, W3 needs 2",
+    "LH_HAA: no rated speed in spec",
+    "LH_HFE: no rated speed in spec",
+    "LH_KFE: no rated speed in spec",
+    "foot LH_SHANK: 0 sagittal (local-y) hinges, W3 needs 2",
+    "RH_HAA: no rated speed in spec",
+    "RH_HFE: no rated speed in spec",
+    "RH_KFE: no rated speed in spec",
+    "foot RH_SHANK: 0 sagittal (local-y) hinges, W3 needs 2"
+   ],
+   "unmet_relaxed": [
+    "no keyframe (None): W3 starts and builds the planar spec at a keyframe",
+    "foot LF_SHANK: 0 sagittal (local-y) hinges, W3 needs 2",
+    "foot RF_SHANK: 0 sagittal (local-y) hinges, W3 needs 2",
+    "foot LH_SHANK: 0 sagittal (local-y) hinges, W3 needs 2",
+    "foot RH_SHANK: 0 sagittal (local-y) hinges, W3 needs 2"
+   ],
+   "status": "not portable to W3 as is"
+  },
+  "anybotics_anymal_b": {
+   "unmet_strict": [
+    "no keyframe (None): W3 starts and builds the planar spec at a keyframe",
+    "LF_HAA: no rated speed in spec",
+    "LF_HFE: no rated speed in spec",
+    "LF_KFE: no rated speed in spec",
+    "RF_HAA: no rated speed in spec",
+    "RF_HFE: no rated speed in spec",
+    "RF_KFE: no rated speed in spec",
+    "LH_HAA: no rated speed in spec",
+    "LH_HFE: no rated speed in spec",
+    "LH_KFE: no rated speed in spec",
+    "RH_HAA: no rated speed in spec",
+    "RH_HFE: no rated speed in spec",
+    "RH_KFE: no rated speed in spec"
+   ],
+   "unmet_relaxed": [
+    "no keyframe (None): W3 starts and builds the planar spec at a keyframe"
+   ],
+   "status": "not portable to W3 as is"
+  },
+  "google_barkour_vb": {
+   "unmet_strict": [
+    "foot lower_leg_front_left: no (sphere) contact geom",
+    "foot lower_leg_2: no (sphere) contact geom",
+    "foot lower_leg_3: no (sphere) contact geom",
+    "foot lower_leg_4: no (sphere) contact geom"
+   ],
+   "unmet_relaxed": [
+    "foot lower_leg_front_left: no (sphere) contact geom",
+    "foot lower_leg_2: no (sphere) contact geom",
+    "foot lower_leg_3: no (sphere) contact geom",
+    "foot lower_leg_4: no (sphere) contact geom"
+   ],
+   "status": "not portable to W3 as is"
+  }
+ }
+}

@@ -1,0 +1,30 @@
+# berkeley_humanoid: body spec (v0 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v0
+ext: movement-law/body-spec-ext/v1-draft
+name: berkeley_humanoid
+category: humanoid
+model:
+  mjcf: <vendored>/berkeley_humanoid/scene.xml
+  menagerie_folder: berkeley_humanoid
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: BSD-3-Clause (Copyright (c) 2024 Hybrid Robotics); see models/LICENSES.md
+  floor_geom: floor
+base:
+  type: floating
+  root_body: torso
+support:
+  mode: legged
+  foot_bodies:
+  - ll_faa
+  - lr_faa
+keyframes:
+- home
+end_effectors: {}
+rated_speed: {}
+smoke:
+  expect: stand
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: Legs only (12 DoF, no arms).
+tuned: {}

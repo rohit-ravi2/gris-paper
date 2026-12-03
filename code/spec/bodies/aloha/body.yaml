@@ -1,0 +1,131 @@
+# aloha: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: aloha
+category: dual_arm
+model:
+  mjcf: ../../../models/menagerie/aloha/scene.xml
+  menagerie_folder: aloha
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: BSD-3-Clause (Copyright (c) 2023, Trossen Robotics); see models/LICENSES.md
+  floor_geom: floor
+base:
+  type: fixed
+  root_body: left/base_link
+support:
+  mode: fixed_base
+keyframes:
+- neutral_pose
+end_effectors:
+  left_gripper:
+    kind: parallel_jaw
+    body: left/gripper_link
+    pads:
+      left: left/left_finger_link
+      right: left/right_finger_link
+    closing_actuators:
+    - left/gripper
+  right_gripper:
+    kind: parallel_jaw
+    body: right/gripper_link
+    pads:
+      left: right/left_finger_link
+      right: right/right_finger_link
+    closing_actuators:
+    - right/gripper
+smoke:
+  expect: hold
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: 'TWO world-welded roots (left/base_link, right/base_link): schema v0 has one root_body; the second arm is reached through end_effectors (multi-root gap, see
+  log).'
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/aloha/body.yaml
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
+actuators:
+- name: left/elbow
+  rated_speed:
+    value: 3.141593
+    tag: CITED
+    src: 'Interbotix/interbotix_ros_manipulators@0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9:interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300s.urdf.xacro
+      joint ''elbow'' <limit velocity=${pi}> (uniform pi on every joint: vendor nominal); file sha256 a599b6da772a3a5d; fetched 2026-11-23'
+- name: left/forearm_roll
+  rated_speed:
+    value: 3.141593
+    tag: CITED
+    src: 'Interbotix/interbotix_ros_manipulators@0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9:interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300s.urdf.xacro
+      joint ''forearm_roll'' <limit velocity=${pi}> (uniform pi on every joint: vendor nominal); file sha256 a599b6da772a3a5d; fetched 2026-11-23'
+- name: left/left_finger
+  rated_speed:
+    value: 1.0
+    tag: CITED
+    src: 'Interbotix/interbotix_ros_manipulators@0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9:interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300s.urdf.xacro
+      joint ''left_finger'' <limit velocity=${pi}> (uniform pi on every joint: vendor nominal); file sha256 a599b6da772a3a5d; fetched 2026-11-23'
+- name: left/shoulder
+  rated_speed:
+    value: 3.141593
+    tag: CITED
+    src: 'Interbotix/interbotix_ros_manipulators@0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9:interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300s.urdf.xacro
+      joint ''shoulder'' <limit velocity=${pi}> (uniform pi on every joint: vendor nominal); file sha256 a599b6da772a3a5d; fetched 2026-11-23'
+- name: left/waist
+  rated_speed:
+    value: 3.141593
+    tag: CITED
+    src: 'Interbotix/interbotix_ros_manipulators@0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9:interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300s.urdf.xacro
+      joint ''waist'' <limit velocity=${pi}> (uniform pi on every joint: vendor nominal); file sha256 a599b6da772a3a5d; fetched 2026-11-23'
+- name: left/wrist_angle
+  rated_speed:
+    value: 3.141593
+    tag: CITED
+    src: 'Interbotix/interbotix_ros_manipulators@0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9:interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300s.urdf.xacro
+      joint ''wrist_angle'' <limit velocity=${pi}> (uniform pi on every joint: vendor nominal); file sha256 a599b6da772a3a5d; fetched 2026-11-23'
+- name: left/wrist_rotate
+  rated_speed:
+    value: 3.141593
+    tag: CITED
+    src: 'Interbotix/interbotix_ros_manipulators@0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9:interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300s.urdf.xacro
+      joint ''wrist_rotate'' <limit velocity=${pi}> (uniform pi on every joint: vendor nominal); file sha256 a599b6da772a3a5d; fetched 2026-11-23'
+- name: right/elbow
+  rated_speed:
+    value: 3.141593
+    tag: CITED
+    src: 'Interbotix/interbotix_ros_manipulators@0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9:interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300s.urdf.xacro
+      joint ''elbow'' <limit velocity=${pi}> (uniform pi on every joint: vendor nominal); file sha256 a599b6da772a3a5d; fetched 2026-11-23'
+- name: right/forearm_roll
+  rated_speed:
+    value: 3.141593
+    tag: CITED
+    src: 'Interbotix/interbotix_ros_manipulators@0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9:interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300s.urdf.xacro
+      joint ''forearm_roll'' <limit velocity=${pi}> (uniform pi on every joint: vendor nominal); file sha256 a599b6da772a3a5d; fetched 2026-11-23'
+- name: right/left_finger
+  rated_speed:
+    value: 1.0
+    tag: CITED
+    src: 'Interbotix/interbotix_ros_manipulators@0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9:interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300s.urdf.xacro
+      joint ''left_finger'' <limit velocity=${pi}> (uniform pi on every joint: vendor nominal); file sha256 a599b6da772a3a5d; fetched 2026-11-23'
+- name: right/shoulder
+  rated_speed:
+    value: 3.141593
+    tag: CITED
+    src: 'Interbotix/interbotix_ros_manipulators@0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9:interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300s.urdf.xacro
+      joint ''shoulder'' <limit velocity=${pi}> (uniform pi on every joint: vendor nominal); file sha256 a599b6da772a3a5d; fetched 2026-11-23'
+- name: right/waist
+  rated_speed:
+    value: 3.141593
+    tag: CITED
+    src: 'Interbotix/interbotix_ros_manipulators@0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9:interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300s.urdf.xacro
+      joint ''waist'' <limit velocity=${pi}> (uniform pi on every joint: vendor nominal); file sha256 a599b6da772a3a5d; fetched 2026-11-23'
+- name: right/wrist_angle
+  rated_speed:
+    value: 3.141593
+    tag: CITED
+    src: 'Interbotix/interbotix_ros_manipulators@0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9:interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300s.urdf.xacro
+      joint ''wrist_angle'' <limit velocity=${pi}> (uniform pi on every joint: vendor nominal); file sha256 a599b6da772a3a5d; fetched 2026-11-23'
+- name: right/wrist_rotate
+  rated_speed:
+    value: 3.141593
+    tag: CITED
+    src: 'Interbotix/interbotix_ros_manipulators@0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9:interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300s.urdf.xacro
+      joint ''wrist_rotate'' <limit velocity=${pi}> (uniform pi on every joint: vendor nominal); file sha256 a599b6da772a3a5d; fetched 2026-11-23'
+rated_speed_status: CITED 14/14 actuated joints (Interbotix/interbotix_ros_manipulators)

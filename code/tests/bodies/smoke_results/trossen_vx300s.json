@@ -1,0 +1,60 @@
+{
+ "body": "trossen_vx300s",
+ "category": "arm",
+ "mjcf": "models/menagerie/trossen_vx300s/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "hold",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "fixed",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "position": 7
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.01,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 1.0,
+   "z_start": 0.0,
+   "z_end": 0.0,
+   "root_disp": 0.0,
+   "qvel_inf": 0.0074558673660515135,
+   "effort_max": 0.0910335039299207,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 7,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.03,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 1.0,
+   "z_start": 0.0,
+   "z_end": 0.0,
+   "root_disp": 0.0,
+   "qvel_inf": 0.007450300026505674,
+   "effort_max": 0.09106267181539579,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 7,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

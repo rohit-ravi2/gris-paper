@@ -1,0 +1,46 @@
+# unitree_go1: body spec (v0 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v0
+ext: movement-law/body-spec-ext/v1-draft
+name: unitree_go1
+category: quadruped
+model:
+  mjcf: <vendored>/unitree_go1/scene.xml
+  menagerie_folder: unitree_go1
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'BSD-3-Clause (Copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")); see models/LICENSES.md; FLAGS: vendor
+    trademark in name: use nominatively only'
+  floor_geom: floor
+base:
+  type: floating
+  root_body: trunk
+support:
+  mode: legged
+  foot_geoms:
+  - FL
+  - FR
+  - RL
+  - RR
+  foot_shape: point
+keyframes:
+- home
+end_effectors:
+  FL_foot:
+    kind: foot
+    body: FL_calf
+  FR_foot:
+    kind: foot
+    body: FR_calf
+  RL_foot:
+    kind: foot
+    body: RL_calf
+  RR_foot:
+    kind: foot
+    body: RR_calf
+rated_speed: {}
+smoke:
+  expect: stand
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: Position servos.
+tuned: {}

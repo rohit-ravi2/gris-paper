@@ -1,0 +1,60 @@
+{
+ "body": "fourier_n1",
+ "category": "humanoid",
+ "mjcf": "models/menagerie/fourier_n1/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "stand",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "torque": 23
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.49,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9758044141162027,
+   "z_start": 0.7,
+   "z_end": 0.6872461666608832,
+   "root_disp": 0.1143031094783787,
+   "qvel_inf": 0.7694489748585467,
+   "effort_max": 0.14595844320579773,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 23,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.6,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9756551002829833,
+   "z_start": 0.7,
+   "z_end": 0.6864590285584781,
+   "root_disp": 0.1147770549781313,
+   "qvel_inf": 0.7656487554686886,
+   "effort_max": 0.13817210535018448,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 23,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

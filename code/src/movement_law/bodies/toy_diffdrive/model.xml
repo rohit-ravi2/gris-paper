@@ -1,0 +1,31 @@
+<mujoco model="toy_diffdrive">
+  <!-- Differential-drive base: two velocity-servo wheels and a passive ball caster. Apache-2.0, own work. -->
+  <compiler angle="radian"/>
+  <option timestep="0.001" integrator="implicitfast"/>
+  <default><geom contype="1" conaffinity="1" friction="1.0 0.02 0.001" solref="0.004 1"/></default>
+  <worldbody>
+    <light pos="0 0 4" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="8 8 0.1" rgba=".85 .85 .85 1"/>
+    <body name="chassis" pos="0 0 0.06">
+      <freejoint name="root"/>
+      <geom type="box" size="0.15 0.1 0.03" pos="0 0 0.02" mass="3.0" rgba=".25 .45 .3 1"/>
+      <site name="imu" pos="0 0 0" size="0.01"/>
+      <body name="wheel_l" pos="0.03 0.125 0">
+        <joint name="wheel_l" type="hinge" axis="0 1 0" damping="0.01"/>
+        <geom type="cylinder" size="0.06 0.012" euler="1.5708 0 0" mass="0.2" friction="1.2 0.02 0.001" rgba=".1 .1 .1 1"/>
+      </body>
+      <body name="wheel_r" pos="0.03 -0.125 0">
+        <joint name="wheel_r" type="hinge" axis="0 1 0" damping="0.01"/>
+        <geom type="cylinder" size="0.06 0.012" euler="1.5708 0 0" mass="0.2" friction="1.2 0.02 0.001" rgba=".1 .1 .1 1"/>
+      </body>
+      <body name="caster" pos="-0.12 0 -0.035">
+        <joint name="caster" type="ball" damping="0.0001"/>
+        <geom type="sphere" size="0.025" mass="0.05" friction="0.01 0.001 0.0001" rgba=".5 .5 .5 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="wheel_l" joint="wheel_l" kv="2.0" ctrlrange="-25 25" forcerange="-3 3"/>
+    <velocity name="wheel_r" joint="wheel_r" kv="2.0" ctrlrange="-25 25" forcerange="-3 3"/>
+  </actuator>
+</mujoco>

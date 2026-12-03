@@ -1,0 +1,60 @@
+{
+ "search": {
+  "cost": 1.7307833333333333,
+  "z": [
+   1.0444549729057704,
+   -0.01689718323658264,
+   0.10604217639465527,
+   -0.14546753741424362,
+   0.25589453493904896,
+   -0.3298730419428048,
+   -0.1176245192704237
+  ],
+  "ok": false
+ },
+ "validation_summary": {
+  "valid_nominal": "1/3",
+  "P_pooled": "0/12",
+  "V_pooled": "0/9",
+  "robust": false,
+  "per_seed": {
+   "s0": {
+    "nominal": true,
+    "P": 0,
+    "V": 0
+   },
+   "s1": {
+    "nominal": false,
+    "P": 0,
+    "V": 0
+   },
+   "s2": {
+    "nominal": false,
+    "P": 0,
+    "V": 0
+   }
+  }
+ },
+ "port1_H_certificate_rows": {
+  "s0/nominal@1ms": true,
+  "s0/nominal@0.5ms": true,
+  "s0/P1@1ms": false,
+  "s0/P1@0.5ms": true,
+  "s0/P2@1ms": false,
+  "s0/P2@0.5ms": true,
+  "s0/P3@1ms": false,
+  "s0/P3@0.5ms": true,
+  "s0/P4@1ms": false,
+  "s0/P4@0.5ms": true
+ },
+ "port1_H_passes": "6/10",
+ "hand": "wonik_allegro_right",
+ "obj": "cube2",
+ "stage": "search_validate",
+ "wall_s": 1095.2,
+ "env": {
+  "H2_SEED": "0",
+  "H5_CLOSE": "h2",
+  "H5_COUPLE": "equal"
+ }
+}

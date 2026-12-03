@@ -1,0 +1,124 @@
+{
+ "made": "2026-11-23 14:46 EST",
+ "identity": {
+  "plant_equal": true,
+  "body_spec_equal": true,
+  "predict_equal_legacy": true,
+  "predict_equal_committed_W3": true,
+  "replay_s6": {
+   "0.001": {
+    "equal": true,
+    "got": {
+     "valid": true,
+     "reasons": [],
+     "v_meas": 0.4795,
+     "cot": 1.6858,
+     "periodic_run": 11,
+     "label_measured": [
+      "trot",
+      0.061
+     ],
+     "phase_measured": [
+      0.0,
+      0.507,
+      0.586,
+      0.111
+     ],
+     "flight_frac": 0.0,
+     "duty_measured": [
+      0.659,
+      0.665,
+      0.68,
+      0.67
+     ],
+     "overspeed": 0.583,
+     "slip_max": 0.0182
+    },
+    "recorded": {
+     "valid": true,
+     "reasons": [],
+     "v_meas": 0.4795,
+     "cot": 1.6858,
+     "periodic_run": 11,
+     "label_measured": [
+      "trot",
+      0.061
+     ],
+     "phase_measured": [
+      0.0,
+      0.507,
+      0.586,
+      0.111
+     ],
+     "flight_frac": 0.0,
+     "duty_measured": [
+      0.659,
+      0.665,
+      0.68,
+      0.67
+     ],
+     "overspeed": 0.583,
+     "slip_max": 0.0182
+    },
+    "wall_s": 3.9
+   },
+   "0.0005": {
+    "equal": true,
+    "got": {
+     "valid": true,
+     "reasons": [],
+     "v_meas": 0.4795,
+     "cot": 1.6711,
+     "periodic_run": 11,
+     "label_measured": [
+      "trot",
+      0.06
+     ],
+     "phase_measured": [
+      0.0,
+      0.507,
+      0.586,
+      0.11
+     ],
+     "flight_frac": 0.0,
+     "duty_measured": [
+      0.659,
+      0.664,
+      0.68,
+      0.67
+     ],
+     "overspeed": 0.582,
+     "slip_max": 0.0167
+    },
+    "recorded": {
+     "valid": true,
+     "reasons": [],
+     "v_meas": 0.4795,
+     "cot": 1.6711,
+     "periodic_run": 11,
+     "label_measured": [
+      "trot",
+      0.06
+     ],
+     "phase_measured": [
+      0.0,
+      0.507,
+      0.586,
+      0.11
+     ],
+     "flight_frac": 0.0,
+     "duty_measured": [
+      0.659,
+      0.664,
+      0.68,
+      0.67
+     ],
+     "overspeed": 0.582,
+     "slip_max": 0.0167
+    },
+    "wall_s": 7.4
+   }
+  }
+ },
+ "bodies": {}
+}

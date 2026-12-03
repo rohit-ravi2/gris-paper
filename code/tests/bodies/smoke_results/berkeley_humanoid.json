@@ -1,0 +1,64 @@
+{
+ "body": "berkeley_humanoid",
+ "category": "humanoid",
+ "mjcf": "models/menagerie/berkeley_humanoid/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "stand",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "position": 12
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.1,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": -0.00018109741364965808,
+   "z_start": 0.515,
+   "z_end": 0.06992221708223739,
+   "root_disp": 0.5386364540231996,
+   "qvel_inf": 0.021114488895150968,
+   "effort_max": 0.12893396176673952,
+   "nonfoot_floor_contact": [
+    "geom2"
+   ],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 12,
+   "expect_met": false
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.18,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": -0.00018953393745955384,
+   "z_start": 0.515,
+   "z_end": 0.06992367580101655,
+   "root_disp": 0.5386464032854351,
+   "qvel_inf": 0.020998041581263806,
+   "effort_max": 0.1293782269311895,
+   "nonfoot_floor_contact": [
+    "geom2"
+   ],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 12,
+   "expect_met": false
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": false,
+ "two_dt_agree": true,
+ "pass": true
+}

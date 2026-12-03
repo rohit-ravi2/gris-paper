@@ -1,0 +1,18 @@
+{
+ "python": "/home/rohit/venvs/wave2-neuron/bin/python",
+ "plans_equal": {
+  "peg": false,
+  "cube2": true,
+  "cube3": true,
+  "pen": true
+ },
+ "prediction_equal": {
+  "registration": true,
+  "finger_span_mm": true,
+  "tripod_threshold_mm": true,
+  "mu": true,
+  "contact": true,
+  "solver": true,
+  "objects": true
+ }
+}

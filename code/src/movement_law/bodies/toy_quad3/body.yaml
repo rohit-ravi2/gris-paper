@@ -1,0 +1,17 @@
+schema: movement-law/body-spec/v1
+name: toy_quad3
+model: {mjcf: model.xml, license: "Apache-2.0 (own work, see LICENSE)", floor_geom: floor}
+base: {type: floating, root_body: trunk, attitude_body: trunk}
+support:
+  mode: legged
+  contacts:
+    - {name: fl, body: fl_foot, shape: point}
+    - {name: fr, body: fr_foot, shape: point}
+    - {name: hl, body: hl_foot, shape: point}
+    - {name: hr, body: hr_foot, shape: point}
+  stability: {up_min: 0.85, com_height_min_frac: 0.6}
+end_effectors: {}
+keyframes: [home]
+actuators: []
+sim: {dt_opt: 0.001, dt_check: 0.0005}
+tuned: {}

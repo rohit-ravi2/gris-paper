@@ -1,0 +1,26 @@
+{
+ "made": "2026-11-23 15:07 EST",
+ "python": "/home/rohit/venvs/wave2-neuron/bin/python",
+ "versions": {
+  "numpy": "2.3.5",
+  "scipy": "1.17.1",
+  "mujoco": "3.2.7"
+ },
+ "scene_identical_to_legacy_cached": [
+  "scene_h5b_a693325a19.xml"
+ ],
+ "replay_committed_plans": {
+  "s0/nominal@1ms": {
+   "equal": true,
+   "diff": [],
+   "ok": true,
+   "recorded_ok": true
+  },
+  "s0/nominal@0.5ms": {
+   "equal": true,
+   "diff": [],
+   "ok": true,
+   "recorded_ok": true
+  }
+ }
+}

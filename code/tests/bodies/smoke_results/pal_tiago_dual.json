@@ -1,0 +1,61 @@
+{
+ "body": "pal_tiago_dual",
+ "category": "mobile_manipulator",
+ "mjcf": "models/menagerie/pal_tiago_dual/scene_position.xml",
+ "mujoco": "3.2.7",
+ "expect": "roll_still",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "velocity": 4,
+  "position": 21
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.11,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9999999999063774,
+   "z_start": -0.989,
+   "z_end": -0.9900589047949845,
+   "root_disp": 0.0010589908930251479,
+   "qvel_inf": 0.00017267223169268906,
+   "effort_max": 0.6610479422859321,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": -0.989,
+   "n_limited_actuators": 25,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.22,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9999999999064588,
+   "z_start": -0.989,
+   "z_end": -0.9900589048321451,
+   "root_disp": 0.0010590055258473284,
+   "qvel_inf": 0.0001751503101376505,
+   "effort_max": 0.6610241612355493,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": -0.989,
+   "n_limited_actuators": 25,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

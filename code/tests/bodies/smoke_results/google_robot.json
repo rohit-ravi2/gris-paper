@@ -1,0 +1,60 @@
+{
+ "body": "google_robot",
+ "category": "arm",
+ "mjcf": "models/menagerie/google_robot/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "hold",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "fixed",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "position": 9
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.02,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 1.0,
+   "z_start": 0.06205,
+   "z_end": 0.06205,
+   "root_disp": 0.0,
+   "qvel_inf": 3.068905158203882e-08,
+   "effort_max": 4.4793379272434206e-08,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 9,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.04,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 1.0,
+   "z_start": 0.06205,
+   "z_end": 0.06205,
+   "root_disp": 0.0,
+   "qvel_inf": 2.9204148726834713e-08,
+   "effort_max": 4.306438005641233e-08,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 9,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

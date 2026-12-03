@@ -1,0 +1,40 @@
+# stanford_tidybot: body spec (v0 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v0
+ext: movement-law/body-spec-ext/v1-draft
+name: stanford_tidybot
+category: mobile_manipulator
+model:
+  mjcf: <vendored>/stanford_tidybot/scene.xml
+  menagerie_folder: stanford_tidybot
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: MIT (Copyright (c) 2024 Stanford Interactive Perception and Robot Learning Lab); see models/LICENSES.md
+  floor_geom: floor
+base:
+  type: planar
+  root_body: base_link
+  planar_joints:
+  - joint_x
+  - joint_y
+  - joint_th
+support:
+  mode: planar
+keyframes:
+- home
+end_effectors:
+  gripper:
+    kind: parallel_jaw
+    body: base
+    site: pinch_site
+    pads:
+      left: left_pad
+      right: right_pad
+    closing_actuators:
+    - fingers_actuator
+rated_speed: {}
+smoke:
+  expect: hold
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: Holonomic base modelled as x/y/theta position-servoed joints (planar base, no wheel contact) + Kinova Gen3 + Robotiq 2F-85.
+tuned: {}

@@ -1,0 +1,418 @@
+{
+ "hand": "leap_hand_right",
+ "registration": {
+  "palm": "palm",
+  "chains": {
+   "thumb": [
+    "th_cmc",
+    "th_axl",
+    "th_mcp",
+    "th_ipl"
+   ],
+   "index": [
+    "if_mcp",
+    "if_rot",
+    "if_pip",
+    "if_dip"
+   ],
+   "middle": [
+    "mf_mcp",
+    "mf_rot",
+    "mf_pip",
+    "mf_dip"
+   ]
+  },
+  "coupled": {},
+  "finger_joints": [
+   "if_mcp",
+   "if_rot",
+   "if_pip",
+   "if_dip",
+   "mf_mcp",
+   "mf_rot",
+   "mf_pip",
+   "mf_dip",
+   "rf_mcp",
+   "rf_rot",
+   "rf_pip",
+   "rf_dip",
+   "th_cmc",
+   "th_axl",
+   "th_mcp",
+   "th_ipl"
+  ],
+  "wrist_joints": [],
+  "ratings_Nm": {
+   "if_mcp_act": 0.28325,
+   "if_rot_act": 0.28325,
+   "if_pip_act": 0.28325,
+   "if_dip_act": 0.28325,
+   "mf_mcp_act": 0.28325,
+   "mf_rot_act": 0.28325,
+   "mf_pip_act": 0.28325,
+   "mf_dip_act": 0.28325,
+   "rf_mcp_act": 0.28325,
+   "rf_rot_act": 0.28325,
+   "rf_pip_act": 0.28325,
+   "rf_dip_act": 0.28325,
+   "th_cmc_act": 0.28325,
+   "th_axl_act": 0.28325,
+   "th_mcp_act": 0.28325,
+   "th_ipl_act": 0.28325
+  },
+  "stock_kp": {
+   "if_mcp_act": 3.0,
+   "if_rot_act": 3.0,
+   "if_pip_act": 3.0,
+   "if_dip_act": 3.0,
+   "mf_mcp_act": 3.0,
+   "mf_rot_act": 3.0,
+   "mf_pip_act": 3.0,
+   "mf_dip_act": 3.0,
+   "rf_mcp_act": 3.0,
+   "rf_rot_act": 3.0,
+   "rf_pip_act": 3.0,
+   "rf_dip_act": 3.0,
+   "th_cmc_act": 3.0,
+   "th_axl_act": 3.0,
+   "th_mcp_act": 3.0,
+   "th_ipl_act": 3.0
+  }
+ },
+ "finger_span_mm": 45.4,
+ "tripod_threshold_mm": 65.4,
+ "mu": 0.8,
+ "contact": {
+  "condim": 4,
+  "friction": [
+   0.8,
+   0.003,
+   0.0001
+  ],
+  "solref": [
+   0.004,
+   1.0
+  ],
+  "solimp": [
+   0.99,
+   0.999,
+   0.001,
+   0.5,
+   2.0
+  ],
+  "priority": 2
+ },
+ "solver": {
+  "cone": 0,
+  "impratio": 1.0,
+  "integrator": 3
+ },
+ "objects": {
+  "cube2": {
+   "gtype": "pinch",
+   "feasible": true,
+   "pad_e_mm": 1.5,
+   "synth_cost": 0.0,
+   "q": {
+    "if_mcp": 0.637,
+    "if_rot": 0.422,
+    "if_pip": 0.844,
+    "if_dip": 0.736,
+    "mf_mcp": 1.976,
+    "mf_rot": 0.0,
+    "mf_pip": 1.646,
+    "mf_dip": 1.801,
+    "rf_mcp": 1.976,
+    "rf_rot": 0.0,
+    "rf_pip": 1.646,
+    "rf_dip": 1.801,
+    "th_cmc": 1.347,
+    "th_axl": 0.3,
+    "th_mcp": 1.281,
+    "th_ipl": -1.116
+   },
+   "aperture_mm": 20.0,
+   "N_thumb_max": 3.5,
+   "thumb_limiting": "th_mcp_act",
+   "N_index_max": 2.91,
+   "index_limiting": "if_mcp_act",
+   "N_middle_max": null,
+   "N_grip_max": 2.91,
+   "r_shake_m": 0.0,
+   "a_design": 9.8,
+   "N_req": 0.159,
+   "slip_margin_rated": 18.2,
+   "N_servo_squeeze_z0": 0.18,
+   "squeeze_by_side": {
+    "thumb": 0.18,
+    "index": 1.18
+   },
+   "slip_margin_servo": 1.13,
+   "coupled_distal_load_Nm_per_N": {},
+   "phi_deg": 0.0,
+   "contact_h_mm": 10.0,
+   "tip_below_contact_mm": 7.0,
+   "other_links_above_contact_mm": 19.7,
+   "scan": [
+    {
+     "phi_deg": 0,
+     "e_mm": 1.5,
+     "feasible": true,
+     "tip_below_mm": 7.0,
+     "h_c_mm": 10.0,
+     "others_above_mm": 19.7,
+     "opp_cost": 0.0
+    }
+   ]
+  },
+  "cube3": {
+   "gtype": "pinch",
+   "feasible": true,
+   "pad_e_mm": 1.5,
+   "synth_cost": 0.0,
+   "q": {
+    "if_mcp": 1.169,
+    "if_rot": -0.475,
+    "if_pip": -0.005,
+    "if_dip": 0.788,
+    "mf_mcp": 1.976,
+    "mf_rot": 0.0,
+    "mf_pip": 1.646,
+    "mf_dip": 1.801,
+    "rf_mcp": 1.976,
+    "rf_rot": 0.0,
+    "rf_pip": 1.646,
+    "rf_dip": 1.801,
+    "th_cmc": 1.282,
+    "th_axl": -0.135,
+    "th_mcp": 0.48,
+    "th_ipl": -0.182
+   },
+   "aperture_mm": 30.0,
+   "N_thumb_max": 2.66,
+   "thumb_limiting": "th_mcp_act",
+   "N_index_max": 2.73,
+   "index_limiting": "if_mcp_act",
+   "N_middle_max": null,
+   "N_grip_max": 2.66,
+   "r_shake_m": 0.0,
+   "a_design": 9.8,
+   "N_req": 0.478,
+   "slip_margin_rated": 5.6,
+   "N_servo_squeeze_z0": 0.05,
+   "squeeze_by_side": {
+    "thumb": 1.6,
+    "index": 0.05
+   },
+   "slip_margin_servo": 0.1,
+   "coupled_distal_load_Nm_per_N": {},
+   "phi_deg": 0.0,
+   "contact_h_mm": 15.0,
+   "tip_below_contact_mm": 9.2,
+   "other_links_above_contact_mm": 19.5,
+   "scan": [
+    {
+     "phi_deg": 0,
+     "e_mm": 1.5,
+     "feasible": true,
+     "tip_below_mm": 9.2,
+     "h_c_mm": 15.0,
+     "others_above_mm": 19.5,
+     "opp_cost": 0.0
+    }
+   ]
+  },
+  "pen": {
+   "gtype": "tripod",
+   "feasible": false,
+   "pad_e_mm": 3.0,
+   "synth_cost": 8.6e-05,
+   "q": {
+    "if_mcp": 1.968,
+    "if_rot": -0.394,
+    "if_pip": 1.436,
+    "if_dip": 1.239,
+    "mf_mcp": 1.968,
+    "mf_rot": -0.394,
+    "mf_pip": 1.436,
+    "mf_dip": 1.239,
+    "rf_mcp": 1.976,
+    "rf_rot": 0.0,
+    "rf_pip": 1.646,
+    "rf_dip": 1.801,
+    "th_cmc": 0.023,
+    "th_axl": 0.013,
+    "th_mcp": 1.189,
+    "th_ipl": 1.863
+   },
+   "aperture_mm": 10.0,
+   "N_thumb_max": 4.72,
+   "thumb_limiting": "th_ipl_act",
+   "N_index_max": 5.0,
+   "index_limiting": "if_pip_act",
+   "N_middle_max": 5.0,
+   "N_grip_max": 4.72,
+   "r_shake_m": 0.0,
+   "a_design": 9.8,
+   "N_req": 0.12,
+   "slip_margin_rated": 39.5,
+   "N_servo_squeeze_z0": 0.07,
+   "squeeze_by_side": {
+    "thumb": 0.07,
+    "index": 1.47
+   },
+   "slip_margin_servo": 0.59,
+   "coupled_distal_load_Nm_per_N": {},
+   "phi_deg": 0.0,
+   "contact_h_mm": 5.0,
+   "tip_below_contact_mm": 0.4,
+   "other_links_above_contact_mm": -19.8,
+   "scan": [
+    {
+     "phi_deg": 0,
+     "e_mm": 1.5,
+     "feasible": false,
+     "tip_below_mm": 10.2,
+     "h_c_mm": 5.0,
+     "others_above_mm": -25.6,
+     "opp_cost": 0.00065
+    },
+    {
+     "phi_deg": 0,
+     "e_mm": 3.0,
+     "feasible": false,
+     "tip_below_mm": 0.4,
+     "h_c_mm": 5.0,
+     "others_above_mm": -19.8,
+     "opp_cost": 9e-05
+    },
+    {
+     "phi_deg": 0,
+     "e_mm": 5.0,
+     "feasible": false,
+     "tip_below_mm": 1.5,
+     "h_c_mm": 5.0,
+     "others_above_mm": -53.3,
+     "opp_cost": 1e-05
+    },
+    {
+     "phi_deg": 0,
+     "e_mm": 8.0,
+     "feasible": false,
+     "tip_below_mm": 4.6,
+     "h_c_mm": 5.0,
+     "others_above_mm": -20.3,
+     "opp_cost": 2e-05
+    },
+    {
+     "phi_deg": 10,
+     "e_mm": 1.5,
+     "feasible": false,
+     "tip_below_mm": 35.0,
+     "h_c_mm": 5.9,
+     "others_above_mm": -84.2,
+     "opp_cost": 0.00098
+    },
+    {
+     "phi_deg": 10,
+     "e_mm": 3.0,
+     "feasible": false,
+     "tip_below_mm": 22.7,
+     "h_c_mm": 5.9,
+     "others_above_mm": -17.6,
+     "opp_cost": 0.00079
+    },
+    {
+     "phi_deg": 10,
+     "e_mm": 5.0,
+     "feasible": false,
+     "tip_below_mm": 18.9,
+     "h_c_mm": 5.9,
+     "others_above_mm": -68.8,
+     "opp_cost": 0.0
+    },
+    {
+     "phi_deg": 10,
+     "e_mm": 8.0,
+     "feasible": false,
+     "tip_below_mm": 24.8,
+     "h_c_mm": 5.9,
+     "others_above_mm": -27.9,
+     "opp_cost": 0.00068
+    },
+    {
+     "phi_deg": 20,
+     "e_mm": 1.5,
+     "feasible": false,
+     "tip_below_mm": 26.1,
+     "h_c_mm": 6.7,
+     "others_above_mm": -45.8,
+     "opp_cost": 0.00077
+    },
+    {
+     "phi_deg": 20,
+     "e_mm": 3.0,
+     "feasible": false,
+     "tip_below_mm": 7.5,
+     "h_c_mm": 6.7,
+     "others_above_mm": -58.7,
+     "opp_cost": 0.0
+    },
+    {
+     "phi_deg": 20,
+     "e_mm": 5.0,
+     "feasible": false,
+     "tip_below_mm": 21.3,
+     "h_c_mm": 6.7,
+     "others_above_mm": -77.0,
+     "opp_cost": 0.0
+    },
+    {
+     "phi_deg": 20,
+     "e_mm": 8.0,
+     "feasible": false,
+     "tip_below_mm": 11.8,
+     "h_c_mm": 6.7,
+     "others_above_mm": -63.7,
+     "opp_cost": 0.0
+    },
+    {
+     "phi_deg": 30,
+     "e_mm": 1.5,
+     "feasible": false,
+     "tip_below_mm": -5.1,
+     "h_c_mm": 7.5,
+     "others_above_mm": -23.4,
+     "opp_cost": 0.00084
+    },
+    {
+     "phi_deg": 30,
+     "e_mm": 3.0,
+     "feasible": false,
+     "tip_below_mm": 2.6,
+     "h_c_mm": 7.5,
+     "others_above_mm": -59.0,
+     "opp_cost": 0.0
+    },
+    {
+     "phi_deg": 30,
+     "e_mm": 5.0,
+     "feasible": false,
+     "tip_below_mm": 32.2,
+     "h_c_mm": 7.5,
+     "others_above_mm": -83.2,
+     "opp_cost": 0.0
+    },
+    {
+     "phi_deg": 30,
+     "e_mm": 8.0,
+     "feasible": false,
+     "tip_below_mm": 7.8,
+     "h_c_mm": 7.5,
+     "others_above_mm": -60.4,
+     "opp_cost": 0.0
+    }
+   ]
+  }
+ }
+}

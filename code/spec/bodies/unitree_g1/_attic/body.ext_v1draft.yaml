@@ -1,0 +1,39 @@
+# unitree_g1: body spec (v0 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v0
+ext: movement-law/body-spec-ext/v1-draft
+name: unitree_g1
+category: humanoid
+model:
+  mjcf: <vendored>/unitree_g1/scene.xml
+  menagerie_folder: unitree_g1
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'BSD-3-Clause (Copyright (c) 2016-2023 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")); see models/LICENSES.md; FLAGS: vendor
+    trademark in name: use nominatively only'
+  floor_geom: floor
+base:
+  type: floating
+  root_body: pelvis
+  attitude_body: torso_link
+support:
+  mode: legged
+  foot_bodies:
+  - left_ankle_roll_link
+  - right_ankle_roll_link
+keyframes:
+- stand
+end_effectors:
+  left_wrist:
+    kind: none
+    body: left_wrist_yaw_link
+  right_wrist:
+    kind: none
+    body: right_wrist_yaw_link
+rated_speed: {}
+smoke:
+  expect: stand
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: Stock Menagerie G1 (29 DoF, no hands). The legacy engine's G1/G1H use the project copy in <models>/mujoco_menagerie plus spec/g1.yaml;
+  this entry is the cross-check that the adapter derives the same ratings from the stock model.
+tuned: {}

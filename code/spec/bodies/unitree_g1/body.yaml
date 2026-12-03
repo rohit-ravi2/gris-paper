@@ -1,0 +1,245 @@
+# unitree_g1: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: unitree_g1
+category: humanoid
+model:
+  mjcf: ../../../models/menagerie/unitree_g1/scene.xml
+  menagerie_folder: unitree_g1
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'BSD-3-Clause (Copyright (c) 2016-2023 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")); see models/LICENSES.md; FLAGS: vendor trademark in name:
+    use nominatively only'
+  floor_geom: floor
+base:
+  type: floating
+  root_body: pelvis
+  attitude_body: torso_link
+support:
+  mode: legged
+  foot_bodies:
+  - left_ankle_roll_link
+  - right_ankle_roll_link
+keyframes:
+- stand
+end_effectors:
+  left_wrist:
+    kind: none
+    body: left_wrist_yaw_link
+  right_wrist:
+    kind: none
+    body: right_wrist_yaw_link
+smoke:
+  expect: stand
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: Stock Menagerie G1 (29 DoF, no hands). The legacy engine's G1/G1H use the project copy in <models>/mujoco_menagerie plus spec/g1.yaml; this entry is the cross-check
+  that the adapter derives the same ratings from the stock model.
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/unitree_g1/body.yaml
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
+actuators:
+- name: left_ankle_pitch_joint
+  rated_speed:
+    value: 30.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''left_ankle_pitch_joint'' <limit
+      velocity> (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor
+      files disagree); file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: left_ankle_roll_joint
+  rated_speed:
+    value: 30.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''left_ankle_roll_joint'' <limit
+      velocity> (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor
+      files disagree); file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: left_elbow_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''left_elbow_joint'' <limit velocity>
+      (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor files disagree);
+      file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: left_hip_pitch_joint
+  rated_speed:
+    value: 32.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''left_hip_pitch_joint'' <limit velocity>
+      (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor files disagree);
+      file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: left_hip_roll_joint
+  rated_speed:
+    value: 20.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''left_hip_roll_joint'' <limit velocity>
+      (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor files disagree);
+      file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: left_hip_yaw_joint
+  rated_speed:
+    value: 32.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''left_hip_yaw_joint'' <limit velocity>
+      (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor files disagree);
+      file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: left_knee_joint
+  rated_speed:
+    value: 20.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''left_knee_joint'' <limit velocity>
+      (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor files disagree);
+      file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: left_shoulder_pitch_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''left_shoulder_pitch_joint'' <limit
+      velocity> (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor
+      files disagree); file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: left_shoulder_roll_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''left_shoulder_roll_joint'' <limit
+      velocity> (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor
+      files disagree); file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: left_shoulder_yaw_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''left_shoulder_yaw_joint'' <limit
+      velocity> (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor
+      files disagree); file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: left_wrist_pitch_joint
+  rated_speed:
+    value: 22.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''left_wrist_pitch_joint'' <limit
+      velocity> (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor
+      files disagree); file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: left_wrist_roll_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''left_wrist_roll_joint'' <limit
+      velocity> (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor
+      files disagree); file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: left_wrist_yaw_joint
+  rated_speed:
+    value: 22.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''left_wrist_yaw_joint'' <limit velocity>
+      (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor files disagree);
+      file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: right_ankle_pitch_joint
+  rated_speed:
+    value: 30.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''right_ankle_pitch_joint'' <limit
+      velocity> (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor
+      files disagree); file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: right_ankle_roll_joint
+  rated_speed:
+    value: 30.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''right_ankle_roll_joint'' <limit
+      velocity> (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor
+      files disagree); file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: right_elbow_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''right_elbow_joint'' <limit velocity>
+      (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor files disagree);
+      file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: right_hip_pitch_joint
+  rated_speed:
+    value: 32.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''right_hip_pitch_joint'' <limit
+      velocity> (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor
+      files disagree); file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: right_hip_roll_joint
+  rated_speed:
+    value: 20.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''right_hip_roll_joint'' <limit velocity>
+      (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor files disagree);
+      file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: right_hip_yaw_joint
+  rated_speed:
+    value: 32.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''right_hip_yaw_joint'' <limit velocity>
+      (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor files disagree);
+      file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: right_knee_joint
+  rated_speed:
+    value: 20.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''right_knee_joint'' <limit velocity>
+      (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor files disagree);
+      file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: right_shoulder_pitch_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''right_shoulder_pitch_joint'' <limit
+      velocity> (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor
+      files disagree); file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: right_shoulder_roll_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''right_shoulder_roll_joint'' <limit
+      velocity> (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor
+      files disagree); file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: right_shoulder_yaw_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''right_shoulder_yaw_joint'' <limit
+      velocity> (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor
+      files disagree); file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: right_wrist_pitch_joint
+  rated_speed:
+    value: 22.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''right_wrist_pitch_joint'' <limit
+      velocity> (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor
+      files disagree); file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: right_wrist_roll_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''right_wrist_roll_joint'' <limit
+      velocity> (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor
+      files disagree); file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: right_wrist_yaw_joint
+  rated_speed:
+    value: 22.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''right_wrist_yaw_joint'' <limit
+      velocity> (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor
+      files disagree); file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: waist_pitch_joint
+  rated_speed:
+    value: 30.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''waist_pitch_joint'' <limit velocity>
+      (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor files disagree);
+      file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: waist_roll_joint
+  rated_speed:
+    value: 30.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''waist_roll_joint'' <limit velocity>
+      (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor files disagree);
+      file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+- name: waist_yaw_joint
+  rated_speed:
+    value: 32.0
+    tag: CITED
+    src: 'unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_rev_1_0.urdf joint ''waist_yaw_joint'' <limit velocity>
+      (the Menagerie README names g1_29dof_rev_1_0 as its source; unitree_rl_gym@276801e4 g1_29dof_rev_1_0.urdf gives 37 not 30 rad/s on 6 joints: vendor files disagree);
+      file sha256 c0ae739c640c3e2c; fetched 2026-11-23'
+rated_speed_status: CITED 29/29 actuated joints (unitreerobotics/unitree_ros)

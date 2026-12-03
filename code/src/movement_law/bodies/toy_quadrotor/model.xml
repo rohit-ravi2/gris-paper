@@ -1,0 +1,27 @@
+<mujoco model="toy_quadrotor">
+  <!-- X-configuration quadrotor: 4 rotor thrust actuators (site transmission, yaw drag moment in the gear). Apache-2.0, own work. -->
+  <compiler angle="radian"/>
+  <option timestep="0.001" integrator="implicitfast" density="1.225" viscosity="1.8e-5"/>
+  <worldbody>
+    <light pos="0 0 4" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="5 5 0.1" rgba=".85 .85 .85 1"/>
+    <body name="frame" pos="0 0 0.05">
+      <freejoint name="root"/>
+      <geom type="box" size="0.05 0.05 0.015" mass="0.40" rgba=".2 .2 .25 1"/>
+      <geom type="capsule" fromto="-0.11 -0.11 0 0.11 0.11 0" size="0.008" mass="0.03" rgba=".4 .4 .4 1"/>
+      <geom type="capsule" fromto="-0.11 0.11 0 0.11 -0.11 0" size="0.008" mass="0.03" rgba=".4 .4 .4 1"/>
+      <geom name="leg" type="box" size="0.03 0.03 0.03" pos="0 0 -0.03" mass="0.01" rgba=".3 .3 .3 1"/>
+      <site name="r1" pos="0.11 0.11 0.01" size="0.04 0.002" type="cylinder" rgba=".8 .2 .2 .6"/>
+      <site name="r2" pos="-0.11 0.11 0.01" size="0.04 0.002" type="cylinder" rgba=".2 .8 .2 .6"/>
+      <site name="r3" pos="-0.11 -0.11 0.01" size="0.04 0.002" type="cylinder" rgba=".8 .2 .2 .6"/>
+      <site name="r4" pos="0.11 -0.11 0.01" size="0.04 0.002" type="cylinder" rgba=".2 .8 .2 .6"/>
+      <site name="imu" pos="0 0 0" size="0.01"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="rotor1" site="r1" gear="0 0 1 0 0 -0.016" ctrlrange="0 3.0"/>
+    <motor name="rotor2" site="r2" gear="0 0 1 0 0 0.016" ctrlrange="0 3.0"/>
+    <motor name="rotor3" site="r3" gear="0 0 1 0 0 -0.016" ctrlrange="0 3.0"/>
+    <motor name="rotor4" site="r4" gear="0 0 1 0 0 0.016" ctrlrange="0 3.0"/>
+  </actuator>
+</mujoco>

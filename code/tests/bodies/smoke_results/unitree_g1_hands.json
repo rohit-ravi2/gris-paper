@@ -1,0 +1,60 @@
+{
+ "body": "unitree_g1_hands",
+ "category": "humanoid",
+ "mjcf": "models/menagerie/unitree_g1/scene_with_hands.xml",
+ "mujoco": "3.2.7",
+ "expect": "stand",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "position": 43
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.15,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9978879846972302,
+   "z_start": 0.8368637524221748,
+   "z_end": 0.8354519217687659,
+   "root_disp": 0.021395336179468278,
+   "qvel_inf": 0.09027082504682464,
+   "effort_max": 0.2674333637400362,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": -0.0001,
+   "n_limited_actuators": 43,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.31,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9978865843391413,
+   "z_start": 0.8368637524221748,
+   "z_end": 0.8354517380424898,
+   "root_disp": 0.02139965432491595,
+   "qvel_inf": 0.09035452779705312,
+   "effort_max": 0.2675753103872147,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": -0.0001,
+   "n_limited_actuators": 43,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

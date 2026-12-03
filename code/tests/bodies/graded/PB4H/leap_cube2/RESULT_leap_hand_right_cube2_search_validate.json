@@ -1,0 +1,60 @@
+{
+ "search": {
+  "cost": 2.0013833333333335,
+  "z": [
+   0.9799018527757624,
+   -0.5533709806835828,
+   0.46253635361093215,
+   -0.38761403945597783,
+   0.8848046021290271,
+   -0.03134115943245437,
+   0.018820229069509288
+  ],
+  "ok": false
+ },
+ "validation_summary": {
+  "valid_nominal": "0/3",
+  "P_pooled": "0/12",
+  "V_pooled": "0/9",
+  "robust": false,
+  "per_seed": {
+   "s0": {
+    "nominal": false,
+    "P": 0,
+    "V": 0
+   },
+   "s1": {
+    "nominal": false,
+    "P": 0,
+    "V": 0
+   },
+   "s2": {
+    "nominal": false,
+    "P": 0,
+    "V": 0
+   }
+  }
+ },
+ "port1_H_certificate_rows": {
+  "s0/nominal@1ms": false,
+  "s0/nominal@0.5ms": false,
+  "s0/P1@1ms": false,
+  "s0/P1@0.5ms": false,
+  "s0/P2@1ms": false,
+  "s0/P2@0.5ms": false,
+  "s0/P3@1ms": false,
+  "s0/P3@0.5ms": false,
+  "s0/P4@1ms": false,
+  "s0/P4@0.5ms": false
+ },
+ "port1_H_passes": "0/10",
+ "hand": "leap_hand_right",
+ "obj": "cube2",
+ "stage": "search_validate",
+ "wall_s": 1373.7,
+ "env": {
+  "H2_SEED": "0",
+  "H5_CLOSE": "h2",
+  "H5_COUPLE": "equal"
+ }
+}

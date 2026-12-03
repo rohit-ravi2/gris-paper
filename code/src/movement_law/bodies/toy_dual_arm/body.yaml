@@ -1,0 +1,27 @@
+schema: movement-law/body-spec/v1
+name: toy_dual_arm
+model:
+  mjcf: model.xml
+  license: Apache-2.0 (own work, see LICENSE)
+  floor_geom: floor
+base: {type: fixed, root_body: l_base, attitude_body: l_base}
+support: {mode: fixed_base, contacts: []}
+end_effectors:
+  left:
+    kind: parallel_jaw
+    body: l_palm
+    site: l_grip
+    closing_actuators: [l_finger_l, l_finger_r]
+    open: {l_finger_l: 0.012, l_finger_r: 0.012}
+    close: {l_finger_l: -0.028, l_finger_r: -0.028}
+  right:
+    kind: parallel_jaw
+    body: r_palm
+    site: r_grip
+    closing_actuators: [r_finger_l, r_finger_r]
+    open: {r_finger_l: 0.012, r_finger_r: 0.012}
+    close: {r_finger_l: -0.028, r_finger_r: -0.028}
+keyframes: [home]
+actuators: []          # every limit is derived from the MJCF (forcerange); nothing cited, nothing tuned
+sim: {dt_opt: 0.001, dt_check: 0.0005}
+tuned: {}

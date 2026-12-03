@@ -1,0 +1,75 @@
+<mujoco model="toy_quad">
+  <!-- 8-DoF point-foot quadruped (hip/knee pitch per leg), torque motors. Written for movement_law (Apache-2.0). -->
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.001" integrator="implicitfast"/>
+  <default>
+    <joint damping="0.2" armature="0.01"/>
+    <geom contype="1" conaffinity="1" friction="1.0 0.02 0.001" solref="0.004 1"/>
+  </default>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="5 5 0.1" rgba=".85 .85 .85 1"/>
+    <body name="trunk" pos="0 0 0.2696">
+      <freejoint name="root"/>
+      <geom type="box" size="0.22 0.1 0.04" mass="5.0" rgba=".3 .35 .5 1"/>
+      <site name="imu" pos="0 0 0" size="0.01"/>
+      <body name="fl_thigh" pos="0.18 0.12 0">
+        <joint name="fl_hip" axis="0 1 0" range="-1.6 1.6"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.02" mass="0.4" rgba=".6 .3 .2 1"/>
+        <body name="fl_shank" pos="0 0 -0.15">
+          <joint name="fl_knee" axis="0 1 0" range="-2.6 0.0"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.016" mass="0.2" rgba=".7 .5 .3 1"/>
+          <body name="fl_foot" pos="0 0 -0.15">
+            <geom name="fl_foot" type="sphere" size="0.02" mass="0.05" friction="1.0 0.02 0.001" rgba=".1 .1 .1 1"/>
+          </body>
+        </body>
+      </body>
+      <body name="fr_thigh" pos="0.18 -0.12 0">
+        <joint name="fr_hip" axis="0 1 0" range="-1.6 1.6"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.02" mass="0.4" rgba=".6 .3 .2 1"/>
+        <body name="fr_shank" pos="0 0 -0.15">
+          <joint name="fr_knee" axis="0 1 0" range="-2.6 0.0"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.016" mass="0.2" rgba=".7 .5 .3 1"/>
+          <body name="fr_foot" pos="0 0 -0.15">
+            <geom name="fr_foot" type="sphere" size="0.02" mass="0.05" friction="1.0 0.02 0.001" rgba=".1 .1 .1 1"/>
+          </body>
+        </body>
+      </body>
+      <body name="hl_thigh" pos="-0.18 0.12 0">
+        <joint name="hl_hip" axis="0 1 0" range="-1.6 1.6"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.02" mass="0.4" rgba=".6 .3 .2 1"/>
+        <body name="hl_shank" pos="0 0 -0.15">
+          <joint name="hl_knee" axis="0 1 0" range="-2.6 0.0"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.016" mass="0.2" rgba=".7 .5 .3 1"/>
+          <body name="hl_foot" pos="0 0 -0.15">
+            <geom name="hl_foot" type="sphere" size="0.02" mass="0.05" friction="1.0 0.02 0.001" rgba=".1 .1 .1 1"/>
+          </body>
+        </body>
+      </body>
+      <body name="hr_thigh" pos="-0.18 -0.12 0">
+        <joint name="hr_hip" axis="0 1 0" range="-1.6 1.6"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.02" mass="0.4" rgba=".6 .3 .2 1"/>
+        <body name="hr_shank" pos="0 0 -0.15">
+          <joint name="hr_knee" axis="0 1 0" range="-2.6 0.0"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.016" mass="0.2" rgba=".7 .5 .3 1"/>
+          <body name="hr_foot" pos="0 0 -0.15">
+            <geom name="hr_foot" type="sphere" size="0.02" mass="0.05" friction="1.0 0.02 0.001" rgba=".1 .1 .1 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="fl_hip" joint="fl_hip" ctrlrange="-18 18"/>
+    <motor name="fl_knee" joint="fl_knee" ctrlrange="-24 24"/>
+    <motor name="fr_hip" joint="fr_hip" ctrlrange="-18 18"/>
+    <motor name="fr_knee" joint="fr_knee" ctrlrange="-24 24"/>
+    <motor name="hl_hip" joint="hl_hip" ctrlrange="-18 18"/>
+    <motor name="hl_knee" joint="hl_knee" ctrlrange="-24 24"/>
+    <motor name="hr_hip" joint="hr_hip" ctrlrange="-18 18"/>
+    <motor name="hr_knee" joint="hr_knee" ctrlrange="-24 24"/>
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0 0 0.2696 1 0 0 0 0.6 -1.2 0.6 -1.2 0.6 -1.2 0.6 -1.2"/>
+  </keyframe>
+</mujoco>

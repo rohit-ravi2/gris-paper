@@ -1,0 +1,51 @@
+# pal_tiago_dual: body spec (v0 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v0
+ext: movement-law/body-spec-ext/v1-draft
+name: pal_tiago_dual
+category: mobile_manipulator
+model:
+  mjcf: <vendored>/pal_tiago_dual/scene_position.xml
+  menagerie_folder: pal_tiago_dual
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: Apache-2.0 (This model is released under an Apache-2.0 License.); see models/LICENSES.md
+  floor_geom: floor
+base:
+  type: floating
+  root_body: base_link
+support:
+  mode: wheeled
+  wheels:
+  - wheel_front_right_joint
+  - wheel_front_left_joint
+  - wheel_rear_right_joint
+  - wheel_rear_left_joint
+  passive_contacts: root_low
+keyframes: []
+end_effectors:
+  left_gripper:
+    kind: parallel_jaw
+    body: arm_left_7_link
+    closing_actuators:
+    - gripper_left_left_finger_joint_position
+    - gripper_left_right_finger_joint_position
+    pads:
+      left: gripper_left_left_finger_link
+      right: gripper_left_right_finger_link
+  right_gripper:
+    kind: parallel_jaw
+    body: arm_right_7_link
+    closing_actuators:
+    - gripper_right_left_finger_joint_position
+    - gripper_right_right_finger_joint_position
+    pads:
+      left: gripper_right_left_finger_link
+      right: gripper_right_right_finger_link
+rated_speed: {}
+smoke:
+  expect: roll_still
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: 'Omni base (4 driven wheels), two arms. No keyframe. AMENDED 2026-11-23 after smoke run 1: base-mounted skid/caster geoms declared as passive
+  support (support.passive_contacts: root_low); run 1 counted them as non-support floor contact.'
+tuned: {}

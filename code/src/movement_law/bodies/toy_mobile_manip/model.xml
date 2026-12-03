@@ -1,0 +1,68 @@
+<mujoco model="toy_mobile_manip">
+  <!-- Mobile manipulator: holonomic base modelled as planar joints (x, y slides + yaw hinge, position-servoed) carrying the toy_arm
+       4-DoF arm and parallel jaw. As in toy_planar the skid sits 1 mm above the floor (a base without a z DOF must not rest on it).
+       Apache-2.0, own work. -->
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.001" integrator="implicitfast"/>
+  <default>
+    <joint damping="0.5" armature="0.01"/>
+    <geom contype="1" conaffinity="1" friction="1.0 0.02 0.001" solref="0.004 1"/>
+    <position kp="120" kv="6"/>
+  </default>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="6 6 0.1" rgba=".85 .85 .85 1"/>
+    <body name="base" pos="0 0 0.06">
+      <joint name="base_x" type="slide" axis="1 0 0" damping="5"/>
+      <joint name="base_y" type="slide" axis="0 1 0" damping="5"/>
+      <joint name="base_yaw" type="hinge" axis="0 0 1" damping="2"/>
+      <geom name="chassis" type="box" size="0.2 0.16 0.05" mass="25" contype="0" conaffinity="0" rgba=".3 .35 .4 1"/>
+      <geom name="skid" type="sphere" size="0.01" pos="0.15 0 -0.049" mass="0.1" friction="0.02 0.005 0.0001" priority="1"/>
+      <body name="arm_base" pos="0.12 0 0.05">
+        <geom type="cylinder" size="0.06 0.02" pos="0 0 0.02" rgba=".3 .3 .35 1" mass="1" contype="0" conaffinity="0"/>
+        <body name="turret" pos="0 0 0.06">
+          <joint name="yaw" axis="0 0 1" range="-2.8 2.8"/>
+          <geom type="cylinder" size="0.05 0.015" rgba=".5 .5 .6 1" mass="1.0"/>
+          <body name="upper" pos="0 0 0.06">
+            <joint name="shoulder" axis="0 1 0" range="-1.7 1.7"/>
+            <geom type="capsule" fromto="0 0 0 0 0 0.3" size="0.035" rgba=".7 .4 .2 1" mass="1.2"/>
+            <body name="fore" pos="0 0 0.3">
+              <joint name="elbow" axis="0 1 0" range="-2.6 2.6"/>
+              <geom type="capsule" fromto="0 0 0 0 0 0.26" size="0.03" rgba=".7 .5 .2 1" mass="0.8"/>
+              <body name="wrist" pos="0 0 0.26">
+                <joint name="wrist" axis="0 1 0" range="-2.0 2.0"/>
+                <geom type="capsule" fromto="0 0 0 0 0 0.05" size="0.025" rgba=".4 .4 .4 1" mass="0.25"/>
+                <body name="palm" pos="0 0 0.07">
+                  <geom type="box" size="0.045 0.012 0.012" rgba=".2 .2 .2 1" mass="0.15"/>
+                  <site name="grip" pos="0 0 0.055" size="0.008" rgba="1 0 0 1"/>
+                  <body name="finger_l" pos="0.03 0 0.012">
+                    <joint name="finger_l" type="slide" axis="1 0 0" range="-0.028 0.012" damping="2"/>
+                    <geom type="box" size="0.006 0.012 0.035" pos="0 0 0.035" rgba=".25 .25 .25 1" mass="0.03" friction="1.5 0.02 0.001" condim="4"/>
+                  </body>
+                  <body name="finger_r" pos="-0.03 0 0.012">
+                    <joint name="finger_r" type="slide" axis="-1 0 0" range="-0.028 0.012" damping="2"/>
+                    <geom type="box" size="0.006 0.012 0.035" pos="0 0 0.035" rgba=".25 .25 .25 1" mass="0.03" friction="1.5 0.02 0.001" condim="4"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="base_x" joint="base_x" kp="3000" kv="600" forcerange="-600 600"/>
+    <position name="base_y" joint="base_y" kp="3000" kv="600" forcerange="-600 600"/>
+    <position name="base_yaw" joint="base_yaw" kp="800" kv="120" forcerange="-250 250"/>
+    <position name="yaw" joint="yaw" ctrlrange="-2.8 2.8" forcerange="-25 25"/>
+    <position name="shoulder" joint="shoulder" ctrlrange="-1.7 1.7" forcerange="-40 40" kp="300" kv="15"/>
+    <position name="elbow" joint="elbow" ctrlrange="-2.6 2.6" forcerange="-25 25" kp="200" kv="10"/>
+    <position name="wrist" joint="wrist" ctrlrange="-2.0 2.0" forcerange="-8 8" kp="60" kv="3"/>
+    <position name="finger_l" joint="finger_l" ctrlrange="-0.028 0.012" forcerange="-6 6" kp="400" kv="15"/>
+    <position name="finger_r" joint="finger_r" ctrlrange="-0.028 0.012" forcerange="-6 6" kp="400" kv="15"/>
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0 0 0 0 0.3 0.9 0.6 0.012 0.012" ctrl="0 0 0 0 0.3 0.9 0.6 0.012 0.012"/>
+  </keyframe>
+</mujoco>

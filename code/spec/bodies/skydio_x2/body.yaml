@@ -1,0 +1,33 @@
+# skydio_x2: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: skydio_x2
+category: aerial
+model:
+  mjcf: ../../../models/menagerie/skydio_x2/scene.xml
+  menagerie_folder: skydio_x2
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'Apache-2.0 (Copyright 2022 Shadow Robot Company Ltd); see models/LICENSES.md; FLAGS: UNCLEAR attribution: LICENSE copyright line names Shadow Robot Company
+    Ltd for a Skydio X2 model (upstream copy-paste?); license itself is Apache-2.0. Confirm holder before redistributing.; vendor trademark in name: use nominatively
+    only'
+  floor_geom: floor
+base:
+  type: floating
+  root_body: x2
+support:
+  mode: aerial
+  thrust: auto
+keyframes:
+- hover
+end_effectors: {}
+smoke:
+  expect: hover
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+capability_hints: null
+notes: Four rotor thrust sites; gear carries the reaction yaw moment (+-0.0201).
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/skydio_x2/body.yaml
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative, support aerial
+rated_speed_status: 'UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off'

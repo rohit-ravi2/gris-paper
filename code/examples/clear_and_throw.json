@@ -1,0 +1,64 @@
+{
+ "name": "clear_and_throw",
+ "scene": {
+  "objects": [
+   {
+    "id": "A",
+    "kind": "cube",
+    "xy": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "C",
+    "kind": "cube",
+    "xy": [
+     0,
+     -0.06
+    ]
+   },
+   {
+    "id": "bin",
+    "kind": "bin",
+    "xy": [
+     0.035,
+     0.14
+    ]
+   },
+   {
+    "id": "ball",
+    "kind": "ball",
+    "xy": [
+     0.05,
+     -0.12
+    ]
+   },
+   {
+    "id": "t",
+    "kind": "target",
+    "xy": [
+     5.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ "goal": [
+  [
+   "in",
+   "A",
+   "bin"
+  ],
+  [
+   "in",
+   "C",
+   "bin"
+  ],
+  [
+   "hit",
+   "ball",
+   "t"
+  ]
+ ]
+}

@@ -1,0 +1,35 @@
+# robot_soccer_kit: body spec (v0 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v0
+ext: movement-law/body-spec-ext/v1-draft
+name: robot_soccer_kit
+category: wheeled
+model:
+  mjcf: <vendored>/robot_soccer_kit/scene.xml
+  menagerie_folder: robot_soccer_kit
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: MIT (Copyright 2019-2099 Rhoban Team <Grégoire Passault>); see models/LICENSES.md
+  floor_geom: floor
+base:
+  type: floating
+  root_body: base
+support:
+  mode: wheeled
+  wheels:
+  - wheel1_speed
+  - wheel2_speed
+  - wheel3_speed
+keyframes: []
+end_effectors:
+  kicker:
+    kind: tool
+    body: base
+    closing_actuators:
+    - kicker
+rated_speed: {}
+smoke:
+  expect: roll_still
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: 3-wheel omni robot (omni rollers are passive joints) with a position-servoed kicker. No keyframe.
+tuned: {}

@@ -1,0 +1,50 @@
+{
+ "unitree_go2": {
+  "valid": false,
+  "reasons": [
+   "FALL",
+   "NONFOOT",
+   "NOT_PERIODIC",
+   "SPEED",
+   "SCHEDULE"
+  ],
+  "v_meas": 0.0,
+  "cot": null,
+  "periodic_run": 0,
+  "label_measured": null,
+  "phase_measured": [],
+  "flight_frac": 0.0,
+  "duty_measured": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "overspeed": 0.58,
+  "slip_max": 0.0192
+ },
+ "unitree_go1": {
+  "valid": false,
+  "reasons": [
+   "FALL",
+   "SLIP",
+   "NOT_PERIODIC",
+   "SPEED",
+   "SCHEDULE"
+  ],
+  "v_meas": 0.0,
+  "cot": null,
+  "periodic_run": 0,
+  "label_measured": null,
+  "phase_measured": [],
+  "flight_frac": 0.0,
+  "duty_measured": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "overspeed": 0.0,
+  "slip_max": 0.0223
+ }
+}

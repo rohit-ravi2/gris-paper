@@ -1,0 +1,13 @@
+schema: movement-law/body-spec/v1
+name: toy_diffdrive
+model: {mjcf: model.xml, license: "Apache-2.0 (own work, see LICENSE)", floor_geom: floor}
+base: {type: floating, root_body: chassis, attitude_body: chassis}
+support:
+  mode: wheeled
+  wheels: [wheel_l, wheel_r]
+  contacts: [{name: wheel_l, body: wheel_l, shape: line}, {name: wheel_r, body: wheel_r, shape: line}, {name: caster, body: caster, shape: point}]
+  stability: {up_min: 0.85}
+end_effectors: {}
+actuators: []
+sim: {dt_opt: 0.001, dt_check: 0.0005}
+tuned: {}

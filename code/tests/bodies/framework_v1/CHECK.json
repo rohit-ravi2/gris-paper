@@ -1,0 +1,1239 @@
+{
+ "framework": "/home/rohit/work/robot-framework/v101/src",
+ "framework_head": "25a22cd6",
+ "made": "2026-11-23 15:16 EST",
+ "bodies": {
+  "agility_cassie": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:torque",
+    "base:floating",
+    "legged",
+    "legs:2",
+    "support:legged"
+   ],
+   "skills": [],
+   "n_skills": 0,
+   "actuator_types": [
+    "torque"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "aloha": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "arm",
+    "base:fixed",
+    "effector",
+    "fixed_support",
+    "grasp",
+    "grasp:parallel_jaw",
+    "stable_base",
+    "support:fixed_base"
+   ],
+   "skills": [
+    "lift_hold",
+    "pick_place",
+    "press",
+    "push_object",
+    "reach",
+    "slide_rail",
+    "stack",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 12,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "anybotics_anymal_b": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "base:floating",
+    "legged",
+    "legs:4",
+    "statically_stable_stance",
+    "support:legged"
+   ],
+   "skills": [
+    "body_tilt",
+    "crouch",
+    "stand_push"
+   ],
+   "n_skills": 3,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "anybotics_anymal_c": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "base:floating",
+    "legged",
+    "legs:4",
+    "statically_stable_stance",
+    "support:legged"
+   ],
+   "skills": [
+    "body_tilt",
+    "crouch",
+    "stand_push"
+   ],
+   "n_skills": 3,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "apptronik_apollo": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "base:floating",
+    "legged",
+    "legs:2",
+    "support:legged"
+   ],
+   "skills": [],
+   "n_skills": 0,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "berkeley_humanoid": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "base:floating",
+    "legged",
+    "legs:2",
+    "support:legged"
+   ],
+   "skills": [],
+   "n_skills": 0,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "bitcraze_crazyflie_2": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:moment",
+    "actuator:thrust",
+    "aerial",
+    "base:floating",
+    "support:aerial",
+    "thrust"
+   ],
+   "skills": [
+    "fly_to",
+    "hover",
+    "land",
+    "waypoints",
+    "yaw_turn"
+   ],
+   "n_skills": 5,
+   "actuator_types": [
+    "moment",
+    "thrust"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "booster_t1": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "base:floating",
+    "legged",
+    "legs:2",
+    "support:legged"
+   ],
+   "skills": [],
+   "n_skills": 0,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "boston_dynamics_spot": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "base:floating",
+    "legged",
+    "legs:4",
+    "statically_stable_stance",
+    "support:legged"
+   ],
+   "skills": [
+    "body_tilt",
+    "crouch",
+    "stand_push"
+   ],
+   "n_skills": 3,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "boston_dynamics_spot_arm": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "arm",
+    "base:floating",
+    "effector",
+    "grasp",
+    "grasp:parallel_jaw",
+    "legged",
+    "legs:4",
+    "statically_stable_stance",
+    "support:legged"
+   ],
+   "skills": [
+    "body_tilt",
+    "crouch",
+    "stand_push"
+   ],
+   "n_skills": 3,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "fourier_n1": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:torque",
+    "base:floating",
+    "legged",
+    "legs:2",
+    "support:legged"
+   ],
+   "skills": [],
+   "n_skills": 0,
+   "actuator_types": [
+    "torque"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "franka_emika_panda": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "arm",
+    "base:fixed",
+    "effector",
+    "fixed_support",
+    "grasp",
+    "grasp:parallel_jaw",
+    "stable_base",
+    "support:fixed_base"
+   ],
+   "skills": [
+    "lift_hold",
+    "pick_place",
+    "press",
+    "push_object",
+    "reach",
+    "slide_rail",
+    "stack",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 12,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "franka_fr3": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "arm",
+    "base:fixed",
+    "effector",
+    "fixed_support",
+    "stable_base",
+    "support:fixed_base"
+   ],
+   "skills": [
+    "press",
+    "push_object",
+    "reach",
+    "slide_rail",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 9,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "google_barkour_vb": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "base:floating",
+    "legged",
+    "legs:4",
+    "statically_stable_stance",
+    "support:legged"
+   ],
+   "skills": [
+    "body_tilt",
+    "crouch",
+    "stand_push"
+   ],
+   "n_skills": 3,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "google_robot": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "arm",
+    "base:fixed",
+    "effector",
+    "fixed_support",
+    "grasp",
+    "grasp:parallel_jaw",
+    "stable_base",
+    "support:fixed_base"
+   ],
+   "skills": [
+    "lift_hold",
+    "pick_place",
+    "press",
+    "push_object",
+    "reach",
+    "slide_rail",
+    "stack",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 12,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "hello_robot_stretch_3": {
+   "schema_errors": [],
+   "check": [
+    "initial self-contact geom9 / geom87 (penetration 48.3 mm)",
+    "initial self-contact geom9 / geom87 (penetration 48.3 mm)",
+    "initial self-contact geom9 / geom87 (penetration 48.3 mm)",
+    "initial self-contact geom9 / geom87 (penetration 48.3 mm)",
+    "initial self-contact geom9 / geom87 (penetration 48.3 mm)",
+    "initial self-contact geom9 / geom89 (penetration 13.9 mm)",
+    "initial self-contact geom9 / geom89 (penetration 13.9 mm)",
+    "initial self-contact geom9 / geom89 (penetration 13.9 mm)",
+    "initial self-contact geom9 / geom89 (penetration 13.9 mm)",
+    "initial self-contact geom27 / geom87 (penetration 2.3 mm)"
+   ],
+   "caps": [
+    "actuator:position",
+    "actuator:velocity",
+    "arm",
+    "base:floating",
+    "effector",
+    "grasp",
+    "grasp:parallel_jaw",
+    "stable_base",
+    "support:wheeled",
+    "wheeled",
+    "wheels"
+   ],
+   "skills": [
+    "drive_path",
+    "drive_to",
+    "lift_hold",
+    "pick_place",
+    "press",
+    "push_object",
+    "push_with_base",
+    "reach",
+    "slide_rail",
+    "stack",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_in_place",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 16,
+   "actuator_types": [
+    "position",
+    "velocity"
+   ],
+   "rated_src": [
+    "",
+    "DERIVED"
+   ]
+  },
+  "kinova_gen3": {
+   "schema_errors": [],
+   "check": [
+    "initial self-contact geom2 / geom4 (penetration 12.0 mm)"
+   ],
+   "caps": [
+    "actuator:position",
+    "arm",
+    "base:fixed",
+    "effector",
+    "fixed_support",
+    "stable_base",
+    "support:fixed_base"
+   ],
+   "skills": [
+    "press",
+    "push_object",
+    "reach",
+    "slide_rail",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 9,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "kuka_iiwa_14": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "arm",
+    "base:fixed",
+    "effector",
+    "fixed_support",
+    "stable_base",
+    "support:fixed_base"
+   ],
+   "skills": [
+    "press",
+    "push_object",
+    "reach",
+    "slide_rail",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 9,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    ""
+   ]
+  },
+  "leap_hand_right": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "base:mounted",
+    "fixed_support",
+    "grasp",
+    "grasp:dex_hand",
+    "stable_base",
+    "support:mounted"
+   ],
+   "skills": [],
+   "n_skills": 0,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "CITED"
+   ]
+  },
+  "pal_talos": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:torque",
+    "arm",
+    "base:floating",
+    "effector",
+    "grasp",
+    "grasp:parallel_jaw",
+    "legged",
+    "legs:2",
+    "support:legged"
+   ],
+   "skills": [],
+   "n_skills": 0,
+   "actuator_types": [
+    "torque"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "pal_tiago": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "actuator:velocity",
+    "arm",
+    "base:floating",
+    "effector",
+    "grasp",
+    "grasp:parallel_jaw",
+    "stable_base",
+    "support:wheeled",
+    "wheeled",
+    "wheels"
+   ],
+   "skills": [
+    "drive_path",
+    "drive_to",
+    "lift_hold",
+    "pick_place",
+    "press",
+    "push_object",
+    "push_with_base",
+    "reach",
+    "slide_rail",
+    "stack",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_in_place",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 16,
+   "actuator_types": [
+    "position",
+    "velocity"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "pal_tiago_dual": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "actuator:velocity",
+    "arm",
+    "base:floating",
+    "effector",
+    "grasp",
+    "grasp:parallel_jaw",
+    "stable_base",
+    "support:wheeled",
+    "wheeled",
+    "wheels"
+   ],
+   "skills": [
+    "drive_path",
+    "drive_to",
+    "lift_hold",
+    "pick_place",
+    "press",
+    "push_object",
+    "push_with_base",
+    "reach",
+    "slide_rail",
+    "stack",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_in_place",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 16,
+   "actuator_types": [
+    "position",
+    "velocity"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "rainbow_robotics_rby1": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "actuator:velocity",
+    "arm",
+    "base:floating",
+    "effector",
+    "grasp",
+    "grasp:parallel_jaw",
+    "stable_base",
+    "support:wheeled",
+    "wheeled",
+    "wheels"
+   ],
+   "skills": [
+    "drive_path",
+    "drive_to",
+    "lift_hold",
+    "pick_place",
+    "press",
+    "push_object",
+    "push_with_base",
+    "reach",
+    "slide_rail",
+    "stack",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_in_place",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 16,
+   "actuator_types": [
+    "position",
+    "velocity"
+   ],
+   "rated_src": [
+    "",
+    "DERIVED"
+   ]
+  },
+  "rethink_robotics_sawyer": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "arm",
+    "base:fixed",
+    "effector",
+    "fixed_support",
+    "stable_base",
+    "support:fixed_base"
+   ],
+   "skills": [
+    "press",
+    "push_object",
+    "reach",
+    "slide_rail",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 9,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "robot_soccer_kit": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "actuator:velocity",
+    "base:floating",
+    "stable_base",
+    "support:wheeled",
+    "wheeled",
+    "wheels"
+   ],
+   "skills": [
+    "drive_path",
+    "drive_to",
+    "push_with_base",
+    "turn_in_place"
+   ],
+   "n_skills": 4,
+   "actuator_types": [
+    "position",
+    "velocity"
+   ],
+   "rated_src": [
+    ""
+   ]
+  },
+  "robotiq_2f85": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "base:fixed",
+    "fixed_support",
+    "grasp",
+    "grasp:parallel_jaw",
+    "stable_base",
+    "support:fixed_base"
+   ],
+   "skills": [],
+   "n_skills": 0,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "robotis_op3": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "base:floating",
+    "legged",
+    "legs:2",
+    "support:legged"
+   ],
+   "skills": [],
+   "n_skills": 0,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "shadow_hand_right": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "base:mounted",
+    "effector",
+    "fixed_support",
+    "grasp",
+    "grasp:dex_hand",
+    "stable_base",
+    "support:mounted"
+   ],
+   "skills": [
+    "reach",
+    "trace_path"
+   ],
+   "n_skills": 2,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "skydio_x2": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:thrust",
+    "aerial",
+    "base:floating",
+    "support:aerial",
+    "thrust"
+   ],
+   "skills": [
+    "fly_to",
+    "hover",
+    "land",
+    "waypoints",
+    "yaw_turn"
+   ],
+   "n_skills": 5,
+   "actuator_types": [
+    "thrust"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "stanford_tidybot": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "arm",
+    "base:fixed",
+    "effector",
+    "fixed_support",
+    "grasp",
+    "grasp:parallel_jaw",
+    "stable_base",
+    "support:fixed_base"
+   ],
+   "skills": [
+    "lift_hold",
+    "pick_place",
+    "press",
+    "push_object",
+    "reach",
+    "slide_rail",
+    "stack",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 12,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "",
+    "DERIVED"
+   ]
+  },
+  "toddlerbot_2xc": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:torque",
+    "base:floating",
+    "legged",
+    "legs:2",
+    "support:legged"
+   ],
+   "skills": [],
+   "n_skills": 0,
+   "actuator_types": [
+    "torque"
+   ],
+   "rated_src": [
+    ""
+   ]
+  },
+  "trossen_vx300s": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "arm",
+    "base:fixed",
+    "effector",
+    "fixed_support",
+    "grasp",
+    "grasp:parallel_jaw",
+    "stable_base",
+    "support:fixed_base"
+   ],
+   "skills": [
+    "lift_hold",
+    "pick_place",
+    "press",
+    "push_object",
+    "reach",
+    "slide_rail",
+    "stack",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 12,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "ufactory_lite6": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "arm",
+    "base:fixed",
+    "effector",
+    "fixed_support",
+    "stable_base",
+    "support:fixed_base"
+   ],
+   "skills": [
+    "press",
+    "push_object",
+    "reach",
+    "slide_rail",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 9,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "ufactory_xarm7": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "arm",
+    "base:fixed",
+    "effector",
+    "fixed_support",
+    "grasp",
+    "grasp:parallel_jaw",
+    "stable_base",
+    "support:fixed_base"
+   ],
+   "skills": [
+    "lift_hold",
+    "pick_place",
+    "press",
+    "push_object",
+    "reach",
+    "slide_rail",
+    "stack",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 12,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "unitree_a1": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "base:floating",
+    "legged",
+    "legs:4",
+    "statically_stable_stance",
+    "support:legged"
+   ],
+   "skills": [
+    "body_tilt",
+    "crouch",
+    "stand_push"
+   ],
+   "n_skills": 3,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "unitree_g1": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "base:floating",
+    "legged",
+    "legs:2",
+    "support:legged"
+   ],
+   "skills": [],
+   "n_skills": 0,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "unitree_g1_hands": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "arm",
+    "base:floating",
+    "effector",
+    "grasp",
+    "grasp:dex_hand",
+    "legged",
+    "legs:2",
+    "support:legged"
+   ],
+   "skills": [],
+   "n_skills": 0,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "unitree_go1": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "base:floating",
+    "legged",
+    "legs:4",
+    "statically_stable_stance",
+    "support:legged"
+   ],
+   "skills": [
+    "body_tilt",
+    "crouch",
+    "stand_push"
+   ],
+   "n_skills": 3,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "unitree_go2": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:torque",
+    "base:floating",
+    "legged",
+    "legs:4",
+    "statically_stable_stance",
+    "support:legged"
+   ],
+   "skills": [
+    "body_tilt",
+    "crouch",
+    "stand_push"
+   ],
+   "n_skills": 3,
+   "actuator_types": [
+    "torque"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "unitree_h1": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:torque",
+    "base:floating",
+    "legged",
+    "legs:2",
+    "support:legged"
+   ],
+   "skills": [],
+   "n_skills": 0,
+   "actuator_types": [
+    "torque"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "unitree_z1": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "arm",
+    "base:fixed",
+    "effector",
+    "fixed_support",
+    "stable_base",
+    "support:fixed_base"
+   ],
+   "skills": [
+    "press",
+    "push_object",
+    "reach",
+    "slide_rail",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 9,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "universal_robots_ur10e": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "arm",
+    "base:fixed",
+    "effector",
+    "fixed_support",
+    "stable_base",
+    "support:fixed_base"
+   ],
+   "skills": [
+    "press",
+    "push_object",
+    "reach",
+    "slide_rail",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 9,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "universal_robots_ur5e": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "arm",
+    "base:fixed",
+    "effector",
+    "fixed_support",
+    "stable_base",
+    "support:fixed_base"
+   ],
+   "skills": [
+    "press",
+    "push_object",
+    "reach",
+    "slide_rail",
+    "strike",
+    "topple",
+    "trace_path",
+    "turn_lever",
+    "wipe"
+   ],
+   "n_skills": 9,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DERIVED"
+   ]
+  },
+  "wonik_allegro_right": {
+   "schema_errors": [],
+   "check": [],
+   "caps": [
+    "actuator:position",
+    "base:mounted",
+    "fixed_support",
+    "grasp",
+    "grasp:dex_hand",
+    "stable_base",
+    "support:mounted"
+   ],
+   "skills": [],
+   "n_skills": 0,
+   "actuator_types": [
+    "position"
+   ],
+   "rated_src": [
+    "DECLARED"
+   ]
+  }
+ }
+}

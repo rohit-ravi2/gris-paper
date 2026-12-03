@@ -1,0 +1,36 @@
+# fourier_n1: body spec (v0 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v0
+ext: movement-law/body-spec-ext/v1-draft
+name: fourier_n1
+category: humanoid
+model:
+  mjcf: <vendored>/fourier_n1/scene.xml
+  menagerie_folder: fourier_n1
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'Apache-2.0 (This model is released under an Apache-2.0 License.); see models/LICENSES.md; FLAGS: vendor trademark in name: use nominatively
+    only'
+  floor_geom: floor
+base:
+  type: floating
+  root_body: base_link
+support:
+  mode: legged
+  foot_bodies:
+  - left_foot_pitch_link
+  - right_foot_pitch_link
+keyframes:
+- home
+end_effectors:
+  left_hand:
+    kind: none
+    body: left_end_effector_link
+  right_hand:
+    kind: none
+    body: right_end_effector_link
+rated_speed: {}
+smoke:
+  expect: stand
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+tuned: {}

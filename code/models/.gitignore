@@ -1,0 +1,5 @@
+# Vendored upstream model trees are NOT committed (2.5 GB, third-party). Reproduce them exactly with models/fetch_menagerie.sh;
+# the pin is models/MENAGERIE_PIN and per-folder licenses are in models/LICENSES.md.
+menagerie/
+menagerie_pinned/
+_derived/

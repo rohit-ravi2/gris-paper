@@ -1,0 +1,304 @@
+# unitree_g1_dex3: Unitree G1 (29 DoF) + Dex3 three-finger hands, standing. Authored 2026-11-27 (g1-ports) for the arm/manipulation
+# library on the humanoid. Model: the project copy of Menagerie g1_with_hands + one site (right_palm, 8 cm out of the wrist yaw link);
+# keyframe "pregrasp" from that scene (right arm forward at the centre of its reach; legacy G1H pinch start). Everything else (tree, ranges, actuators, masses) is derived from the MJCF. Rated speeds: as unitree_g1_hands.
+schema: movement-law/body-spec/v1
+name: unitree_g1_dex3
+category: humanoid
+model:
+  mjcf: <models>/mujoco_menagerie/unitree_g1/scene_hands_palm.xml
+  menagerie_folder: unitree_g1
+  license: 'BSD-3-Clause (Copyright (c) 2016-2023 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")); see models/LICENSES.md; FLAGS: vendor trademark in name:
+    use nominatively only'
+  floor_geom: floor
+base:
+  type: floating
+  root_body: pelvis
+  attitude_body: torso_link
+support:
+  mode: legged
+  foot_bodies:
+  - left_ankle_roll_link
+  - right_ankle_roll_link
+keyframes:
+- pregrasp
+end_effectors:
+  right_hand:
+    kind: parallel_jaw
+    body: right_wrist_yaw_link
+    site: right_palm
+    chain_root: torso_link        # the arm chain starts at the torso; the waist stays with the stance (balance), not the arm
+    close_strategy: max           # MEASURED (g1_notes/grip/batch.log, free-floating rig, real limits): the declared legacy pinch holds
+                                  # 0.63 N / 0.03 N m on a 16 mm handle (below the inertia floor); full strength (finger commands at their
+                                  # range ends, saturating at the hand's own actuatorfrcrange) holds 7-19 N on a box. No limit is raised.
+    pads:
+      thumb: right_hand_thumb_2_link
+      index: right_hand_index_1_link
+    closing_actuators: [right_hand_thumb_0_joint, right_hand_thumb_1_joint, right_hand_thumb_2_joint, right_hand_index_0_joint, right_hand_index_1_joint, right_hand_middle_0_joint, right_hand_middle_1_joint]
+    open: {right_hand_thumb_0_joint: 0.0, right_hand_thumb_1_joint: -0.3, right_hand_thumb_2_joint: 0.0, right_hand_index_0_joint: 0.0, right_hand_index_1_joint: 0.0, right_hand_middle_0_joint: 0.0, right_hand_middle_1_joint: 0.0}
+    close: {right_hand_thumb_0_joint: 0.0, right_hand_thumb_1_joint: -0.3, right_hand_thumb_2_joint: -1.0, right_hand_index_0_joint: 1.2, right_hand_index_1_joint: 1.3, right_hand_middle_0_joint: 1.2, right_hand_middle_1_joint: 1.3}
+  left_hand:
+    kind: dex_hand
+    body: left_wrist_yaw_link
+notes: 'Open/close finger targets and pads are the legacy G1H precision-pinch values (spec/bodies/g1h.yaml, world.FINGER_JOINTS), declared, not tuned per skill.
+  The right hand is declared parallel_jaw (thumb against index+middle) so the generic grasp skills use it.'
+tuned: {}
+actuators:
+- name: left_ankle_pitch_joint
+  rated_speed:
+    value: 30.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_ankle_pitch_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_ankle_roll_joint
+  rated_speed:
+    value: 30.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_ankle_roll_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_elbow_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_elbow_joint' <limit
+      velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_hand_index_0_joint
+  rated_speed:
+    value: 12.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_hand_index_0_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_hand_index_1_joint
+  rated_speed:
+    value: 12.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_hand_index_1_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_hand_middle_0_joint
+  rated_speed:
+    value: 12.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_hand_middle_0_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_hand_middle_1_joint
+  rated_speed:
+    value: 12.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_hand_middle_1_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_hand_thumb_0_joint
+  rated_speed:
+    value: 3.14
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_hand_thumb_0_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_hand_thumb_1_joint
+  rated_speed:
+    value: 12.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_hand_thumb_1_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_hand_thumb_2_joint
+  rated_speed:
+    value: 12.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_hand_thumb_2_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_hip_pitch_joint
+  rated_speed:
+    value: 32.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_hip_pitch_joint' <limit
+      velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_hip_roll_joint
+  rated_speed:
+    value: 20.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_hip_roll_joint' <limit
+      velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_hip_yaw_joint
+  rated_speed:
+    value: 32.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_hip_yaw_joint' <limit
+      velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_knee_joint
+  rated_speed:
+    value: 20.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_knee_joint' <limit
+      velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_shoulder_pitch_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_shoulder_pitch_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_shoulder_roll_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_shoulder_roll_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_shoulder_yaw_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_shoulder_yaw_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_wrist_pitch_joint
+  rated_speed:
+    value: 22.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_wrist_pitch_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_wrist_roll_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_wrist_roll_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: left_wrist_yaw_joint
+  rated_speed:
+    value: 22.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'left_wrist_yaw_joint' <limit
+      velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_ankle_pitch_joint
+  rated_speed:
+    value: 30.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_ankle_pitch_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_ankle_roll_joint
+  rated_speed:
+    value: 30.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_ankle_roll_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_elbow_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_elbow_joint' <limit
+      velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_hand_index_0_joint
+  rated_speed:
+    value: 12.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_hand_index_0_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_hand_index_1_joint
+  rated_speed:
+    value: 12.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_hand_index_1_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_hand_middle_0_joint
+  rated_speed:
+    value: 12.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_hand_middle_0_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_hand_middle_1_joint
+  rated_speed:
+    value: 12.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_hand_middle_1_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_hand_thumb_0_joint
+  rated_speed:
+    value: 3.14
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_hand_thumb_0_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_hand_thumb_1_joint
+  rated_speed:
+    value: 12.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_hand_thumb_1_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_hand_thumb_2_joint
+  rated_speed:
+    value: 12.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_hand_thumb_2_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_hip_pitch_joint
+  rated_speed:
+    value: 32.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_hip_pitch_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_hip_roll_joint
+  rated_speed:
+    value: 20.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_hip_roll_joint' <limit
+      velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_hip_yaw_joint
+  rated_speed:
+    value: 32.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_hip_yaw_joint' <limit
+      velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_knee_joint
+  rated_speed:
+    value: 20.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_knee_joint' <limit
+      velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_shoulder_pitch_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_shoulder_pitch_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_shoulder_roll_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_shoulder_roll_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_shoulder_yaw_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_shoulder_yaw_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_wrist_pitch_joint
+  rated_speed:
+    value: 22.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_wrist_pitch_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_wrist_roll_joint
+  rated_speed:
+    value: 37.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_wrist_roll_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: right_wrist_yaw_joint
+  rated_speed:
+    value: 22.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'right_wrist_yaw_joint'
+      <limit velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: waist_pitch_joint
+  rated_speed:
+    value: 30.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'waist_pitch_joint' <limit
+      velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: waist_roll_joint
+  rated_speed:
+    value: 30.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'waist_roll_joint' <limit
+      velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+- name: waist_yaw_joint
+  rated_speed:
+    value: 32.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf joint 'waist_yaw_joint' <limit
+      velocity> (Menagerie CHANGELOG source for the hands model); file sha256 97da67732d067c31; fetched 2026-11-23
+rated_speed_status: CITED 43/43 actuated joints (unitreerobotics/unitree_ros)

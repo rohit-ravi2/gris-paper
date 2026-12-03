@@ -1,0 +1,68 @@
+{
+ "hand": "leap_hand_right",
+ "name": "cube2",
+ "seed": 1,
+ "it": 29,
+ "best_cost": 2.0013833333333335,
+ "z": [
+  0.9799018527757624,
+  -0.5533709806835828,
+  0.46253635361093215,
+  -0.38761403945597783,
+  0.8848046021290271,
+  -0.03134115943245437,
+  0.018820229069509288
+ ],
+ "res": {
+  "ok": false,
+  "reasons": [
+   "dropped",
+   "lift<9cm",
+   "on_table_after_lift"
+  ],
+  "cost": 2.0013833333333335,
+  "lift": -0.0001,
+  "slip": 0.0007,
+  "slip_hold": 0.0007,
+  "z_end": 0.01,
+  "contacts_close": [
+   "if_ds",
+   "th_ds"
+  ],
+  "contacts_lift": [],
+  "hand_table_fmax": 0.0,
+  "ik_err_mm": [
+   0.1,
+   0.2,
+   0.2
+  ],
+  "grip_frac": 0.954,
+  "close_rule": "h2",
+  "N_cmd": null,
+  "rise_max": 0.084,
+  "c_err_mm": 0.3,
+  "pen_min_mm": -0.87,
+  "dt": 0.001,
+  "seed": 0,
+  "train": [
+   [
+    false,
+    [
+     "dropped",
+     "lift<9cm",
+     "on_table_after_lift"
+    ],
+    0.0003
+   ],
+   [
+    false,
+    [
+     "dropped",
+     "lift<9cm",
+     "on_table_after_lift"
+    ],
+    0.0004
+   ]
+  ]
+ }
+}

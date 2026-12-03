@@ -1,0 +1,93 @@
+<mujoco model="toy_dual_arm">
+  <!-- two toy arms (left y=+0.3, right y=-0.3), each a 4-DoF fixed-base arm + 2-finger parallel jaw (one position servo per finger). Position servos with force limits. Written for movement_law (Apache-2.0). -->
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.001" integrator="implicitfast"/>
+  <default>
+    <joint damping="0.5" armature="0.01"/>
+    <geom contype="1" conaffinity="1" friction="1.0 0.02 0.001" solref="0.004 1"/>
+    <position kp="120" kv="6"/>
+  </default>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="3 3 0.1" rgba=".85 .85 .85 1"/>
+    <body name="l_base" pos="0 0.3 0">
+      <geom type="cylinder" size="0.08 0.04" pos="0 0 0.04" rgba=".3 .3 .35 1" mass="4"/>
+      <body name="l_turret" pos="0 0 0.1">
+        <joint name="l_yaw" axis="0 0 1" range="-2.8 2.8"/>
+        <geom type="cylinder" size="0.05 0.015" rgba=".5 .5 .6 1" mass="1.0"/>
+        <body name="l_upper" pos="0 0 0.06">
+          <joint name="l_shoulder" axis="0 1 0" range="-1.7 1.7"/>
+          <geom type="capsule" fromto="0 0 0 0 0 0.3" size="0.035" rgba=".7 .4 .2 1" mass="1.2"/>
+          <body name="l_fore" pos="0 0 0.3">
+            <joint name="l_elbow" axis="0 1 0" range="-2.6 2.6"/>
+            <geom type="capsule" fromto="0 0 0 0 0 0.26" size="0.03" rgba=".7 .5 .2 1" mass="0.8"/>
+            <body name="l_wrist" pos="0 0 0.26">
+              <joint name="l_wrist" axis="0 1 0" range="-2.0 2.0"/>
+              <geom type="capsule" fromto="0 0 0 0 0 0.05" size="0.025" rgba=".4 .4 .4 1" mass="0.25"/>
+              <body name="l_palm" pos="0 0 0.07">
+                <geom type="box" size="0.045 0.012 0.012" rgba=".2 .2 .2 1" mass="0.15"/>
+                <site name="l_grip" pos="0 0 0.055" size="0.008" rgba="1 0 0 1"/>
+                <body name="l_finger_l" pos="0.03 0 0.012">
+                  <joint name="l_finger_l" type="slide" axis="1 0 0" range="-0.028 0.012" damping="2"/>
+                  <geom type="box" size="0.006 0.012 0.035" pos="0 0 0.035" rgba=".25 .25 .25 1" mass="0.03" friction="1.5 0.02 0.001" condim="4"/>
+                </body>
+                <body name="l_finger_r" pos="-0.03 0 0.012">
+                  <joint name="l_finger_r" type="slide" axis="-1 0 0" range="-0.028 0.012" damping="2"/>
+                  <geom type="box" size="0.006 0.012 0.035" pos="0 0 0.035" rgba=".25 .25 .25 1" mass="0.03" friction="1.5 0.02 0.001" condim="4"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="r_base" pos="0 -0.3 0">
+      <geom type="cylinder" size="0.08 0.04" pos="0 0 0.04" rgba=".3 .3 .35 1" mass="4"/>
+      <body name="r_turret" pos="0 0 0.1">
+        <joint name="r_yaw" axis="0 0 1" range="-2.8 2.8"/>
+        <geom type="cylinder" size="0.05 0.015" rgba=".5 .5 .6 1" mass="1.0"/>
+        <body name="r_upper" pos="0 0 0.06">
+          <joint name="r_shoulder" axis="0 1 0" range="-1.7 1.7"/>
+          <geom type="capsule" fromto="0 0 0 0 0 0.3" size="0.035" rgba=".7 .4 .2 1" mass="1.2"/>
+          <body name="r_fore" pos="0 0 0.3">
+            <joint name="r_elbow" axis="0 1 0" range="-2.6 2.6"/>
+            <geom type="capsule" fromto="0 0 0 0 0 0.26" size="0.03" rgba=".7 .5 .2 1" mass="0.8"/>
+            <body name="r_wrist" pos="0 0 0.26">
+              <joint name="r_wrist" axis="0 1 0" range="-2.0 2.0"/>
+              <geom type="capsule" fromto="0 0 0 0 0 0.05" size="0.025" rgba=".4 .4 .4 1" mass="0.25"/>
+              <body name="r_palm" pos="0 0 0.07">
+                <geom type="box" size="0.045 0.012 0.012" rgba=".2 .2 .2 1" mass="0.15"/>
+                <site name="r_grip" pos="0 0 0.055" size="0.008" rgba="1 0 0 1"/>
+                <body name="r_finger_l" pos="0.03 0 0.012">
+                  <joint name="r_finger_l" type="slide" axis="1 0 0" range="-0.028 0.012" damping="2"/>
+                  <geom type="box" size="0.006 0.012 0.035" pos="0 0 0.035" rgba=".25 .25 .25 1" mass="0.03" friction="1.5 0.02 0.001" condim="4"/>
+                </body>
+                <body name="r_finger_r" pos="-0.03 0 0.012">
+                  <joint name="r_finger_r" type="slide" axis="-1 0 0" range="-0.028 0.012" damping="2"/>
+                  <geom type="box" size="0.006 0.012 0.035" pos="0 0 0.035" rgba=".25 .25 .25 1" mass="0.03" friction="1.5 0.02 0.001" condim="4"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="l_yaw" joint="l_yaw" ctrlrange="-2.8 2.8" forcerange="-25 25"/>
+    <position name="l_shoulder" joint="l_shoulder" ctrlrange="-1.7 1.7" forcerange="-40 40" kp="300" kv="15"/>
+    <position name="l_elbow" joint="l_elbow" ctrlrange="-2.6 2.6" forcerange="-25 25" kp="200" kv="10"/>
+    <position name="l_wrist" joint="l_wrist" ctrlrange="-2.0 2.0" forcerange="-8 8" kp="60" kv="3"/>
+    <position name="l_finger_l" joint="l_finger_l" ctrlrange="-0.028 0.012" forcerange="-6 6" kp="400" kv="15"/>
+    <position name="l_finger_r" joint="l_finger_r" ctrlrange="-0.028 0.012" forcerange="-6 6" kp="400" kv="15"/>
+    <position name="r_yaw" joint="r_yaw" ctrlrange="-2.8 2.8" forcerange="-25 25"/>
+    <position name="r_shoulder" joint="r_shoulder" ctrlrange="-1.7 1.7" forcerange="-40 40" kp="300" kv="15"/>
+    <position name="r_elbow" joint="r_elbow" ctrlrange="-2.6 2.6" forcerange="-25 25" kp="200" kv="10"/>
+    <position name="r_wrist" joint="r_wrist" ctrlrange="-2.0 2.0" forcerange="-8 8" kp="60" kv="3"/>
+    <position name="r_finger_l" joint="r_finger_l" ctrlrange="-0.028 0.012" forcerange="-6 6" kp="400" kv="15"/>
+    <position name="r_finger_r" joint="r_finger_r" ctrlrange="-0.028 0.012" forcerange="-6 6" kp="400" kv="15"/>
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0 0.3 0.9 0.6 0.012 0.012 0 0.3 0.9 0.6 0.012 0.012" ctrl="0 0.3 0.9 0.6 0.012 0.012 0 0.3 0.9 0.6 0.012 0.012"/>
+  </keyframe>
+</mujoco>

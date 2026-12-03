@@ -1,0 +1,44 @@
+{
+ "pilot": {
+  "ok": false,
+  "reasons": [
+   "dropped",
+   "lift<9cm",
+   "slip>=5mm",
+   "on_table_after_lift"
+  ],
+  "cost": 1.5751,
+  "lift": 0.0043,
+  "slip": 0.0076,
+  "slip_hold": 0.0076,
+  "z_end": 0.01,
+  "contacts_close": [
+   "ff_tip",
+   "th_tip"
+  ],
+  "contacts_lift": [],
+  "hand_table_fmax": 0.0,
+  "ik_err_mm": [
+   0.1,
+   0.2,
+   0.2
+  ],
+  "grip_frac": 0.6,
+  "close_rule": "h2",
+  "N_cmd": null,
+  "rise_max": 0.0824,
+  "c_err_mm": -2.0,
+  "pen_min_mm": -0.66,
+  "dt": 0.001,
+  "seed": 0
+ },
+ "hand": "wonik_allegro_right",
+ "obj": "cube2",
+ "stage": "pilot",
+ "wall_s": 331.4,
+ "env": {
+  "H2_SEED": "0",
+  "H5_CLOSE": "h2",
+  "H5_COUPLE": "equal"
+ }
+}

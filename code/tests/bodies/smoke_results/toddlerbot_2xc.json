@@ -1,0 +1,68 @@
+{
+ "body": "toddlerbot_2xc",
+ "category": "humanoid",
+ "mjcf": "models/menagerie/toddlerbot_2xc/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "stand",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "torque": 30
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.49,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": -0.2466508774368699,
+   "z_start": 0.310053,
+   "z_end": 0.05803825997021101,
+   "root_disp": 0.3723154060749946,
+   "qvel_inf": 0.2118577865741262,
+   "effort_max": 0.0,
+   "nonfoot_floor_contact": [
+    "head_collision",
+    "left_hand_collision",
+    "torso_collision_0"
+   ],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 0,
+   "expect_met": false
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.58,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": -0.24672389557900457,
+   "z_start": 0.310053,
+   "z_end": 0.0580511150236682,
+   "root_disp": 0.3720397158198207,
+   "qvel_inf": 0.2162815479690476,
+   "effort_max": 0.0,
+   "nonfoot_floor_contact": [
+    "head_collision",
+    "left_hand_collision",
+    "torso_collision_0"
+   ],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 0,
+   "expect_met": false
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": false,
+ "two_dt_agree": true,
+ "pass": true
+}

@@ -1,0 +1,60 @@
+{
+ "body": "booster_t1",
+ "category": "humanoid",
+ "mjcf": "models/menagerie/booster_t1/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "stand",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "position": 23
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.12,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9993422870948584,
+   "z_start": 0.665,
+   "z_end": 0.6626479981352956,
+   "root_disp": 0.03830299077891336,
+   "qvel_inf": 0.1978285498365612,
+   "effort_max": 0.35731939794320533,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 23,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.19,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.999350553799184,
+   "z_start": 0.665,
+   "z_end": 0.6626394903812698,
+   "root_disp": 0.03820801830576393,
+   "qvel_inf": 0.1971985629998593,
+   "effort_max": 0.3568837302130733,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 23,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

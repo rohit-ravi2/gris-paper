@@ -1,0 +1,60 @@
+{
+ "body": "franka_emika_panda",
+ "category": "arm",
+ "mjcf": "models/menagerie/franka_emika_panda/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "hold",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "fixed",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "position": 8
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.06,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 1.0,
+   "z_start": 0.0,
+   "z_end": 0.0,
+   "root_disp": 0.0,
+   "qvel_inf": 1.5336364696344068e-06,
+   "effort_max": 0.3404444890683975,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 8,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.04,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 1.0,
+   "z_start": 0.0,
+   "z_end": 0.0,
+   "root_disp": 0.0,
+   "qvel_inf": 1.5754426452106317e-06,
+   "effort_max": 0.34044409268292297,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 8,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

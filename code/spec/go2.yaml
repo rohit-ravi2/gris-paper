@@ -1,0 +1,18 @@
+# Unitree Go2 (W3, 2026-10-21): unseen non-humanoid body. Torque ratings are read from the STOCK menagerie MJCF
+# (branch_i.stock_tau: motor ctrlrange x gain 1; hip/thigh 23.7, calf 45.43 N m). The MJCF declares no joint speed, so the rated
+# speed comes from the vendor URDF the MJCF was derived from (menagerie README), unitree_ros/robots/go2_description/urdf/
+# go2_description.urdf <limit velocity=...>, fetched 2026-10-21:
+#   *_hip_joint   effort 23.7  velocity 30.1
+#   *_thigh_joint effort 23.7  velocity 30.1
+#   *_calf_joint  effort 45.43 velocity 15.70
+# URDF efforts equal the MJCF ctrlranges (cross-check). Documented robot speed (for comparison only, never used in the construction):
+# unitree.com/go2: Air 0-2.5 m/s, Pro 0-3.5 m/s, EDU 0-3.7 m/s, "max running speed approx. 5 m/s (tested in lab)".
+source_urdf: https://github.com/unitreerobotics/unitree_ros/blob/master/robots/go2_description/urdf/go2_description.urdf
+source_speed: https://www.unitree.com/go2/
+foot_geoms: [FL, FR, RL, RR]
+keyframe: home
+omega:
+  hip_joint: 30.1
+  thigh_joint: 30.1
+  calf_joint: 15.70
+documented_speed_mps: {Air: 2.5, Pro: 3.5, EDU: 3.7, lab_max: 5.0}

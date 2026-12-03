@@ -1,0 +1,29 @@
+# bitcraze_crazyflie_2: body spec (v0 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v0
+ext: movement-law/body-spec-ext/v1-draft
+name: bitcraze_crazyflie_2
+category: aerial
+model:
+  mjcf: <vendored>/bitcraze_crazyflie_2/scene.xml
+  menagerie_folder: bitcraze_crazyflie_2
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'MIT (Copyright (c) 2024 whoenig); see models/LICENSES.md; FLAGS: vendor trademark in name: use nominatively only'
+  floor_geom: floor
+base:
+  type: floating
+  root_body: cf2
+support:
+  mode: floating
+  thrust: auto
+keyframes:
+- hover
+end_effectors: {}
+rated_speed: {}
+smoke:
+  expect: hover
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+capability_hints: null
+notes: One body-z thrust + three body moments on site 'actuation' (wrench actuators, not 4 rotors).
+tuned: {}

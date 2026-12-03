@@ -1,0 +1,61 @@
+{
+ "body": "rainbow_robotics_rby1",
+ "category": "mobile_manipulator",
+ "mjcf": "models/menagerie/rainbow_robotics_rby1/scene_rby1a_1.2.xml",
+ "mujoco": "3.2.7",
+ "expect": "roll_still",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "velocity": 2,
+  "position": 24
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.14,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9999999893182782,
+   "z_start": 0.0010000001702948893,
+   "z_end": -0.00032346505758005075,
+   "root_disp": 0.00132634555112976,
+   "qvel_inf": 0.0002447816808953259,
+   "effort_max": 0.06788445611458696,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": 0.001,
+   "n_limited_actuators": 24,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.19,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9999999893102737,
+   "z_start": 0.0010000001702948893,
+   "z_end": -0.00032347317840017453,
+   "root_disp": 0.0013264824189278663,
+   "qvel_inf": 0.0002991015498017399,
+   "effort_max": 0.0678837123942402,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": 0.001,
+   "n_limited_actuators": 24,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

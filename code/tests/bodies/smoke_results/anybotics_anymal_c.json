@@ -1,0 +1,60 @@
+{
+ "body": "anybotics_anymal_c",
+ "category": "quadruped",
+ "mjcf": "models/menagerie/anybotics_anymal_c/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "stand",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "position": 12
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.07,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9999999735109976,
+   "z_start": 0.6314699029659077,
+   "z_end": 0.6112578618721471,
+   "root_disp": 0.0202158853368612,
+   "qvel_inf": 0.0012970740613296539,
+   "effort_max": 0.04760984536829196,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": 0.0115,
+   "n_limited_actuators": 12,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.14,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9999999734143923,
+   "z_start": 0.6314699029659077,
+   "z_end": 0.6112567421866651,
+   "root_disp": 0.020217021539485985,
+   "qvel_inf": 0.0012962190698640689,
+   "effort_max": 0.047615969328166675,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": 0.0115,
+   "n_limited_actuators": 12,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

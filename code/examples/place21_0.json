@@ -1,0 +1,1 @@
+{"name": "gen21_0", "shape": "stack2", "scene": {"objects": [{"id": "p0", "kind": "cube25", "xy": [0.014, -0.048]}, {"id": "base", "kind": "cube4", "xy": [0.017, 0.166]}]}, "goal": [["on", "p0", "base"]]}

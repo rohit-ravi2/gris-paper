@@ -1,0 +1,67 @@
+{
+ "name": "mixed4",
+ "scene": {
+  "objects": [
+   {
+    "id": "a",
+    "kind": "cube",
+    "xy": [
+     0,
+     -0.02
+    ]
+   },
+   {
+    "id": "base",
+    "kind": "cube4",
+    "xy": [
+     0,
+     0.1
+    ]
+   },
+   {
+    "id": "ball",
+    "kind": "ball",
+    "xy": [
+     0.6,
+     0.0
+    ]
+   },
+   {
+    "id": "broom",
+    "kind": "broom",
+    "xy": [
+     0.4,
+     -0.3
+    ]
+   },
+   {
+    "id": "t",
+    "kind": "target",
+    "xy": [
+     6.0,
+     1.0
+    ]
+   }
+  ]
+ },
+ "goal": [
+  [
+   "on",
+   "a",
+   "base"
+  ],
+  [
+   "caught",
+   "ball"
+  ],
+  [
+   "held",
+   "broom"
+  ],
+  [
+   "hit",
+   "ball",
+   "t"
+  ]
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "made": "2026-11-23 15:01 EST",
+ "predict_now_legacy_vs_ext": {
+  "registration": true,
+  "finger_span_mm": true,
+  "tripod_threshold_mm": true,
+  "mu": true,
+  "contact": true,
+  "solver": true,
+  "objects": true
+ },
+ "plans_now_equal": true,
+ "scene_identical_to_legacy_cached": [
+  "scene_h5b_a693325a19.xml"
+ ],
+ "replay_committed_plans": {
+  "s0/nominal@1ms": {
+   "equal": false,
+   "diff": [
+    "c_err_mm",
+    "cost",
+    "hand_table_fmax",
+    "lift",
+    "pen_min_mm",
+    "rise_max",
+    "slip",
+    "slip_hold"
+   ],
+   "ok": true,
+   "recorded_ok": true
+  },
+  "s0/nominal@0.5ms": {
+   "equal": false,
+   "diff": [
+    "c_err_mm",
+    "cost",
+    "hand_table_fmax",
+    "lift",
+    "rise_max"
+   ],
+   "ok": true,
+   "recorded_ok": true
+  }
+ }
+}

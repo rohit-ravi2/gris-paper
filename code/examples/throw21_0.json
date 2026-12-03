@@ -1,0 +1,1 @@
+{"name": "throw21_0", "shape": "throw", "scene": {"objects": [{"id": "ball", "kind": "ball", "xy": [0.6, 0.0]}, {"id": "t", "kind": "target", "xy": [6.76, -1.8]}]}, "goal": [["hit", "ball", "t"]]}

@@ -1,0 +1,44 @@
+# hello_robot_stretch_3: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: hello_robot_stretch_3
+category: mobile_manipulator
+model:
+  mjcf: ../../../models/menagerie_pinned/4f896189ae5b83b76c1e43a74c02e6d673018dee/hello_robot_stretch_3/scene.xml
+  menagerie_folder: hello_robot_stretch_3
+  menagerie_commit: 4f896189ae5b83b76c1e43a74c02e6d673018dee
+  license: 'Apache-2.0 (Copyright (c) 2020-2024, Hello Robot Inc.); see models/LICENSES.md; FLAGS: README needs MuJoCo >= 3.3.0 (repo pins 3.2.7); vendor trademark
+    in name: use nominatively only'
+  floor_geom: floor
+base:
+  type: floating
+  root_body: base_link
+support:
+  mode: wheeled
+  wheels:
+  - joint_left_wheel
+  - joint_right_wheel
+  passive_contacts: root_low
+keyframes:
+- home
+end_effectors:
+  gripper:
+    kind: parallel_jaw
+    body: link_SG3_gripper_body
+    pads:
+      left: rubber_tip_left
+      right: rubber_tip_right
+    closing_actuators:
+    - gripper
+smoke:
+  expect: roll_still
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: 'PINNED upstream commit 4f896189ae5b83b76c1e43a74c02e6d673018dee (2025-02-08): HEAD uses mesh inertia=''shell'' (MuJoCo >= 3.3). Scene includes a table + 2
+  objects. AMENDED 2026-11-23 after smoke run 1: base-mounted skid/caster geoms declared as passive support (support.passive_contacts: root_low); run 1 counted them
+  as non-support floor contact.'
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/hello_robot_stretch_3/body.yaml
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
+rated_speed_status: 'UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off'

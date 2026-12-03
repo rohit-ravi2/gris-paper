@@ -1,0 +1,75 @@
+<mujoco model="toy_hand">
+  <!-- 3-finger dexterous hand on a fixed palm (4 position servos per finger: abduction, MCP, PIP, DIP; torque-limited). Written for movement_law (Apache-2.0). -->
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.001" integrator="implicitfast"/>
+  <default>
+    <joint damping="0.02" armature="0.001"/>
+    <geom contype="1" conaffinity="1" friction="1.0 0.02 0.001" solref="0.004 1"/>
+  </default>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="2 2 0.1" rgba=".85 .85 .85 1"/>
+    <body name="palm" pos="0 0 0.3">
+      <geom type="box" size="0.045 0.04 0.012" rgba=".3 .3 .35 1" mass="0.3"/>
+      <body name="index_base" pos="0.045 0.018 0" quat="1 0 0 0">
+        <joint name="index_abd" axis="0 0 1" range="-0.35 0.35"/>
+        <joint name="index_mcp" axis="0 1 0" range="-0.2 1.5"/>
+        <geom type="capsule" fromto="0 0 0 0.045 0 0" size="0.009" mass="0.03" rgba=".75 .6 .45 1"/>
+        <body name="index_md" pos="0.045 0 0">
+          <joint name="index_pip" axis="0 1 0" range="0 1.6"/>
+          <geom type="capsule" fromto="0 0 0 0.032 0 0" size="0.008" mass="0.02" rgba=".75 .6 .45 1"/>
+          <body name="index_ds" pos="0.032 0 0">
+            <joint name="index_dip" axis="0 1 0" range="0 1.4"/>
+            <geom name="index_tip" type="capsule" fromto="0 0 0 0.022 0 0" size="0.0075" mass="0.01" rgba=".85 .7 .55 1"/>
+          </body>
+        </body>
+      </body>
+      <body name="middle_base" pos="0.045 -0.018 0" quat="1 0 0 0">
+        <joint name="middle_abd" axis="0 0 1" range="-0.35 0.35"/>
+        <joint name="middle_mcp" axis="0 1 0" range="-0.2 1.5"/>
+        <geom type="capsule" fromto="0 0 0 0.045 0 0" size="0.009" mass="0.03" rgba=".75 .6 .45 1"/>
+        <body name="middle_md" pos="0.045 0 0">
+          <joint name="middle_pip" axis="0 1 0" range="0 1.6"/>
+          <geom type="capsule" fromto="0 0 0 0.032 0 0" size="0.008" mass="0.02" rgba=".75 .6 .45 1"/>
+          <body name="middle_ds" pos="0.032 0 0">
+            <joint name="middle_dip" axis="0 1 0" range="0 1.4"/>
+            <geom name="middle_tip" type="capsule" fromto="0 0 0 0.022 0 0" size="0.0075" mass="0.01" rgba=".85 .7 .55 1"/>
+          </body>
+        </body>
+      </body>
+      <body name="thumb_base" pos="0.03 -0.03 -0.03" quat="1 0 0 0">
+        <joint name="thumb_abd" axis="0 0 1" range="-0.35 0.35"/>
+        <joint name="thumb_mcp" axis="0 -1 0" range="-0.2 1.5"/>
+        <geom type="capsule" fromto="0 0 0 0.045 0 0" size="0.009" mass="0.03" rgba=".75 .6 .45 1"/>
+        <body name="thumb_md" pos="0.045 0 0">
+          <joint name="thumb_pip" axis="0 -1 0" range="0 1.6"/>
+          <geom type="capsule" fromto="0 0 0 0.032 0 0" size="0.008" mass="0.02" rgba=".75 .6 .45 1"/>
+          <body name="thumb_ds" pos="0.032 0 0">
+            <joint name="thumb_dip" axis="0 -1 0" range="0 1.4"/>
+            <geom name="thumb_tip" type="capsule" fromto="0 0 0 0.022 0 0" size="0.0075" mass="0.01" rgba=".85 .7 .55 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <!-- the palm is welded to the world, so MuJoCo's parent-child filter does not apply to it -->
+    <exclude body1="palm" body2="index_base"/>
+    <exclude body1="palm" body2="middle_base"/>
+    <exclude body1="palm" body2="thumb_base"/>
+  </contact>
+  <actuator>
+    <position name="index_abd_act" joint="index_abd" kp="2.0" kv="0.05" forcerange="-0.35 0.35"/>
+    <position name="index_mcp_act" joint="index_mcp" kp="2.0" kv="0.05" forcerange="-0.35 0.35"/>
+    <position name="index_pip_act" joint="index_pip" kp="2.0" kv="0.05" forcerange="-0.35 0.35"/>
+    <position name="index_dip_act" joint="index_dip" kp="2.0" kv="0.05" forcerange="-0.35 0.35"/>
+    <position name="middle_abd_act" joint="middle_abd" kp="2.0" kv="0.05" forcerange="-0.35 0.35"/>
+    <position name="middle_mcp_act" joint="middle_mcp" kp="2.0" kv="0.05" forcerange="-0.35 0.35"/>
+    <position name="middle_pip_act" joint="middle_pip" kp="2.0" kv="0.05" forcerange="-0.35 0.35"/>
+    <position name="middle_dip_act" joint="middle_dip" kp="2.0" kv="0.05" forcerange="-0.35 0.35"/>
+    <position name="thumb_abd_act" joint="thumb_abd" kp="2.0" kv="0.05" forcerange="-0.35 0.35"/>
+    <position name="thumb_mcp_act" joint="thumb_mcp" kp="2.0" kv="0.05" forcerange="-0.35 0.35"/>
+    <position name="thumb_pip_act" joint="thumb_pip" kp="2.0" kv="0.05" forcerange="-0.35 0.35"/>
+    <position name="thumb_dip_act" joint="thumb_dip" kp="2.0" kv="0.05" forcerange="-0.35 0.35"/>
+  </actuator>
+</mujoco>

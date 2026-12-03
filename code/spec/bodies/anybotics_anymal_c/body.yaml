@@ -1,0 +1,107 @@
+# anybotics_anymal_c: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: anybotics_anymal_c
+category: quadruped
+model:
+  mjcf: ../../../models/menagerie/anybotics_anymal_c/scene.xml
+  menagerie_folder: anybotics_anymal_c
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'BSD-3-Clause (Copyright 2020, ANYbotics AG.); see models/LICENSES.md; FLAGS: vendor trademark in name: use nominatively only'
+  floor_geom: floor
+base:
+  type: floating
+  root_body: base
+support:
+  mode: legged
+  foot_bodies:
+  - LF_SHANK
+  - RF_SHANK
+  - LH_SHANK
+  - RH_SHANK
+  foot_shape: point
+keyframes: []
+end_effectors: {}
+smoke:
+  expect: stand
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: 'No keyframe: starts at qpos0.'
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/anybotics_anymal_c/body.yaml
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
+actuators:
+- name: LF_HAA
+  rated_speed:
+    value: 7.5
+    tag: CITED
+    src: anybotics/anymal_c_simple_description@87b68511622f0f17e78d9ddca7d862f150a93fb4:urdf/anymal.urdf joint 'LF_HAA' <limit velocity>; file sha256 3902c3957ac82176;
+      fetched 2026-11-23
+- name: LF_HFE
+  rated_speed:
+    value: 7.5
+    tag: CITED
+    src: anybotics/anymal_c_simple_description@87b68511622f0f17e78d9ddca7d862f150a93fb4:urdf/anymal.urdf joint 'LF_HFE' <limit velocity>; file sha256 3902c3957ac82176;
+      fetched 2026-11-23
+- name: LF_KFE
+  rated_speed:
+    value: 7.5
+    tag: CITED
+    src: anybotics/anymal_c_simple_description@87b68511622f0f17e78d9ddca7d862f150a93fb4:urdf/anymal.urdf joint 'LF_KFE' <limit velocity>; file sha256 3902c3957ac82176;
+      fetched 2026-11-23
+- name: LH_HAA
+  rated_speed:
+    value: 7.5
+    tag: CITED
+    src: anybotics/anymal_c_simple_description@87b68511622f0f17e78d9ddca7d862f150a93fb4:urdf/anymal.urdf joint 'LH_HAA' <limit velocity>; file sha256 3902c3957ac82176;
+      fetched 2026-11-23
+- name: LH_HFE
+  rated_speed:
+    value: 7.5
+    tag: CITED
+    src: anybotics/anymal_c_simple_description@87b68511622f0f17e78d9ddca7d862f150a93fb4:urdf/anymal.urdf joint 'LH_HFE' <limit velocity>; file sha256 3902c3957ac82176;
+      fetched 2026-11-23
+- name: LH_KFE
+  rated_speed:
+    value: 7.5
+    tag: CITED
+    src: anybotics/anymal_c_simple_description@87b68511622f0f17e78d9ddca7d862f150a93fb4:urdf/anymal.urdf joint 'LH_KFE' <limit velocity>; file sha256 3902c3957ac82176;
+      fetched 2026-11-23
+- name: RF_HAA
+  rated_speed:
+    value: 7.5
+    tag: CITED
+    src: anybotics/anymal_c_simple_description@87b68511622f0f17e78d9ddca7d862f150a93fb4:urdf/anymal.urdf joint 'RF_HAA' <limit velocity>; file sha256 3902c3957ac82176;
+      fetched 2026-11-23
+- name: RF_HFE
+  rated_speed:
+    value: 7.5
+    tag: CITED
+    src: anybotics/anymal_c_simple_description@87b68511622f0f17e78d9ddca7d862f150a93fb4:urdf/anymal.urdf joint 'RF_HFE' <limit velocity>; file sha256 3902c3957ac82176;
+      fetched 2026-11-23
+- name: RF_KFE
+  rated_speed:
+    value: 7.5
+    tag: CITED
+    src: anybotics/anymal_c_simple_description@87b68511622f0f17e78d9ddca7d862f150a93fb4:urdf/anymal.urdf joint 'RF_KFE' <limit velocity>; file sha256 3902c3957ac82176;
+      fetched 2026-11-23
+- name: RH_HAA
+  rated_speed:
+    value: 7.5
+    tag: CITED
+    src: anybotics/anymal_c_simple_description@87b68511622f0f17e78d9ddca7d862f150a93fb4:urdf/anymal.urdf joint 'RH_HAA' <limit velocity>; file sha256 3902c3957ac82176;
+      fetched 2026-11-23
+- name: RH_HFE
+  rated_speed:
+    value: 7.5
+    tag: CITED
+    src: anybotics/anymal_c_simple_description@87b68511622f0f17e78d9ddca7d862f150a93fb4:urdf/anymal.urdf joint 'RH_HFE' <limit velocity>; file sha256 3902c3957ac82176;
+      fetched 2026-11-23
+- name: RH_KFE
+  rated_speed:
+    value: 7.5
+    tag: CITED
+    src: anybotics/anymal_c_simple_description@87b68511622f0f17e78d9ddca7d862f150a93fb4:urdf/anymal.urdf joint 'RH_KFE' <limit velocity>; file sha256 3902c3957ac82176;
+      fetched 2026-11-23
+rated_speed_status: CITED 12/12 actuated joints (anybotics/anymal_c_simple_description)

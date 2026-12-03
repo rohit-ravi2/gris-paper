@@ -1,0 +1,3395 @@
+{
+ "meta": {
+  "by_family": {
+   "aerial": 8,
+   "balance": 8,
+   "compound": 8,
+   "force_interaction": 8,
+   "impact": 8,
+   "interception": 8,
+   "locomotion": 8,
+   "negotiation": 8,
+   "payload": 8,
+   "posture": 8,
+   "projection": 8,
+   "reaching": 8
+  },
+  "by_status": {
+   "integrated": 27,
+   "scaffolded": 5,
+   "source_implemented": 64
+  },
+  "generated": "2026-10-12",
+  "import_errors": {},
+  "n_programs": 96,
+  "n_scenarios": 862,
+  "scenario_summary": {
+   "by_family": {
+    "aerial": 42,
+    "balance": 63,
+    "compound": 69,
+    "force_interaction": 81,
+    "impact": 126,
+    "interception": 76,
+    "locomotion": 57,
+    "negotiation": 48,
+    "payload": 74,
+    "posture": 38,
+    "projection": 128,
+    "reaching": 60
+   },
+   "by_recipe": {
+    "capacity": 48,
+    "direction": 33,
+    "disturbance_force": 2,
+    "force": 2,
+    "friction": 21,
+    "impulse": 6,
+    "mass": 66,
+    "object_mass": 16,
+    "payload_asymmetry": 4,
+    "payload_side": 1,
+    "platform": 2,
+    "seed": 635,
+    "slope": 2,
+    "steps": 2,
+    "support": 20,
+    "uneven": 2
+   },
+   "by_robot": {
+    "G1": 599,
+    "G1H": 179,
+    "H1": 84
+   },
+   "by_status": {
+    "defined": 862
+   },
+   "n": 862
+  }
+ },
+ "programs": [
+  {
+   "distinct_from": "P10 asks for a given apex (accuracy), P11/P12 for horizontal travel; this is the vertical ceiling with a landing.",
+   "family": "aerial",
+   "file": "movement_discovery/tasks/aerial/p09_max_vertical.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P09_max_vertical",
+   "integration_check": "2026-10-12 one prior-only JumpTask rollout (ascent prior, zero knots, tscale 1; shared by P09-P16): flight 0.151 m (takeoff 1.72 m/s), landing controller did NOT recover (up_end 0.16, NOT_LANDED), 8 s; value 0.151 m, achieved False (NOT_LANDED).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 2,
+   "scenarios_by_robot": {
+    "G1": 1,
+    "G1H": 1
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Maximum vertical flight with a standing landing",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "P09 maximises; this penalises both under- and overshoot of a sub-maximal apex (a graded, not a ceiling, problem).",
+   "family": "aerial",
+   "file": "movement_discovery/tasks/aerial/p10_apex_targeting.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P10_apex_targeting",
+   "integration_check": "2026-10-12 one prior-only JumpTask rollout (ascent prior, zero knots, tscale 1; shared by P09-P16): flight 0.151 m (takeoff 1.72 m/s), landing controller did NOT recover (up_end 0.16, NOT_LANDED), 8 s; err 0.009 m to the sampled target, achieved False (NOT_LANDED).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Flight to a commanded apex height",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "P09/P10 are vertical; here the objective is forward range over a hole, the landing surface is at the same height, and a short flight falls in.",
+   "family": "aerial",
+   "file": "movement_discovery/tasks/aerial/p11_gap_crossing.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P11_gap_crossing",
+   "integration_check": "2026-10-12 round 2, runner.check through CORE's delegation (torque_knots+tracked_prior -> JumpTask, on the gap scene, start_z 0.30): flight, NOT_LANDED (prior alone), SHORT_OF_FAR_EDGE; 133 params; 14 s.",
+   "limitations": "Bridge: JumpTask on the flat floor (the gap is judged ballistically from the pelvis trace until world/terrain gap lands).",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Cross a floor gap in one flight",
+   "world": "world[5575da425486] terrain=gap start_dz=0.300"
+  },
+  {
+   "distinct_from": "P11 is sagittal (hip/knee/ankle pitch plane); lateral flight loads the roll joints and lands with a laterally offset capture point.",
+   "family": "aerial",
+   "file": "movement_discovery/tasks/aerial/p12_lateral_jump.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P12_lateral_jump",
+   "integration_check": "2026-10-12 one prior-only JumpTask rollout (ascent prior, zero knots, tscale 1; shared by P09-P16): flight 0.151 m (takeoff 1.72 m/s), landing controller did NOT recover (up_end 0.16, NOT_LANDED), 8 s; dy 0.005 m, err 0.18 m, FORWARD_DRIFT, NOT_LANDED.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base",
+    "hip_roll",
+    "ankle_roll"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right,ankle_roll"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Sideways flight to a commanded lateral displacement",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "Angular momentum about z at takeoff (or its in-flight exchange between trunk and legs) is the physics here, not displacement.",
+   "family": "aerial",
+   "file": "movement_discovery/tasks/aerial/p13_aerial_reorientation.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P13_aerial_reorientation",
+   "integration_check": "2026-10-12 one prior-only JumpTask rollout (ascent prior, zero knots, tscale 1; shared by P09-P16): flight 0.151 m (takeoff 1.72 m/s), landing controller did NOT recover (up_end 0.16, NOT_LANDED), 8 s; dyaw 1.7 deg (target 70 deg), NOT_LANDED.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base",
+    "waist_yaw"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Turn about the vertical during flight",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "P11/P12 ask for a minimum or a 1-D displacement; this is a 2-D accuracy problem at a sub-maximal range (both axes penalised, overshoot included).",
+   "family": "aerial",
+   "file": "movement_discovery/tasks/aerial/p14_targeted_landing.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P14_targeted_landing",
+   "integration_check": "2026-10-12 round 2, runner.check through CORE's delegation (JumpTask): landing err 0.32 m, NOT_LANDED (prior alone); 9 s.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base",
+    "hip_roll"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Land on a commanded ground point",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "P09 is one flight from rest; here each landing is the next takeoff's initial state (energy must be recycled or re-supplied under the landing load).",
+   "family": "aerial",
+   "file": "movement_discovery/tasks/aerial/p15_repeated_hopping.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P15_repeated_hopping",
+   "integration_check": "2026-10-12 one prior-only JumpTask rollout (ascent prior, zero knots, tscale 1; shared by P09-P16): flight 0.151 m (takeoff 1.72 m/s), landing controller did NOT recover (up_end 0.16, NOT_LANDED), 8 s; flights counted 1 (foot-site airborne test on the post-takeoff trace), NOT_UPRIGHT_AT_END.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 4,
+   "scenarios_by_robot": {
+    "G1": 2,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots",
+    "contact_schedule+knots"
+   ],
+   "title": "Several consecutive flights with a standing finish",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "The flight and an arm reach are coupled through angular momentum conservation in the air; P09 has no effector goal.",
+   "family": "aerial",
+   "file": "movement_discovery/tasks/aerial/p16_airborne_contact.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P16_airborne_contact",
+   "integration_check": "2026-10-12 one prior-only JumpTask rollout (ascent prior, zero knots, tscale 1; shared by P09-P16): flight 0.151 m (takeoff 1.72 m/s), landing controller did NOT recover (NOT_LANDED), 8 s; closest airborne palm distance 0.61 m.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "palm_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Touch a point above standing reach while airborne",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "P18 applies a sustained force (a quasi-static lean, no momentum step); here the whole disturbance is momentum delivered in 0.1 s.",
+   "family": "balance",
+   "file": "movement_discovery/tasks/balance/p17_impulse_recovery.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P17_impulse_recovery",
+   "integration_check": "2026-10-12 round 2, runner.check (servo_knots -> StandTask local stand loop, wrench via physics.hooks, 1 step of 20.9 N s): fell (tilt 155 deg), NOT_SETTLED; hooks delivered; 10 s.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base",
+    "ankle_roll"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right,ankle_roll"
+   },
+   "scenarios": 9,
+   "scenarios_by_robot": {
+    "G1": 7,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots"
+   ],
+   "title": "Stay upright after a horizontal impulse on the torso",
+   "world": "world[578d5bd36171] terrain=flat disturbances=impulse@0.5"
+  },
+  {
+   "distinct_from": "P17 is an impulse (momentum); here the static equilibrium itself moves (the COM must lean against the load) and the release is a second disturbance.",
+   "family": "balance",
+   "file": "movement_discovery/tasks/balance/p18_sustained_loading.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P18_sustained_loading",
+   "integration_check": "2026-10-12 round 2, runner.check (StandTask + hooks: 1500 wrench steps of the 0.5-2.0 s force): fell during the load (tilt 129 deg); 11 s.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base",
+    "ankle_roll"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right,ankle_roll"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots"
+   ],
+   "title": "Hold the stance under a sustained horizontal force",
+   "world": "world[77b438a44bfa] terrain=flat disturbances=force@0.5"
+  },
+  {
+   "distinct_from": "Same disturbance class as P17 but the tangential ground force is capped by mu*N: ankle strategies saturate and the feet move.",
+   "family": "balance",
+   "file": "movement_discovery/tasks/balance/p19_slip_recovery.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P19_slip_recovery",
+   "integration_check": "2026-10-12 one StandTask rollout (mu 0.058, J 5 N s): settled 1.97 s after the push, slide 9 mm, achieved True, 3.2 s.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base",
+    "ankle_roll"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right,ankle_roll"
+   },
+   "scenarios": 11,
+   "scenarios_by_robot": {
+    "G1": 9,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots"
+   ],
+   "title": "Recover from a push on a low-friction floor",
+   "world": "world[867027ac378a] terrain=flat disturbances=impulse@0.5 mu=0.05819470478723894"
+  },
+  {
+   "distinct_from": "The disturbance acts on a swing foot (an angular impulse about the stance foot) during travel, not on the torso of a standing robot (P17).",
+   "family": "balance",
+   "file": "movement_discovery/tasks/balance/p20_trip_recovery.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P20_trip_recovery",
+   "integration_check": "2026-10-12 world builds (barrier); not executable: needs a moving initial state and the base-level effect mode in contact_schedule+knots (AssertionError: pelvis at plant build).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "contact_schedule+knots"
+   ],
+   "title": "Stay upright when a foot is caught by a low bar while moving",
+   "world": "world[e11f9d24c5fa] terrain=flat mechanisms=barrier:barrier"
+  },
+  {
+   "distinct_from": "P17 has the full support polygon; here the lateral support width is below the foot separation, so lateral capture must come from the hips/arms or a tandem stance.",
+   "family": "balance",
+   "file": "movement_discovery/tasks/balance/p21_narrow_support.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P21_narrow_support",
+   "integration_check": "2026-10-12 one StandTask rollout on the FLAT floor (beam terrain under the start needs a terrain-aware settle: refused loudly by StandTask.plant): feet y 0.12 m vs strip half-width 0.03 -> FOOT_OFF_BEAM, as expected for the normal stance; 2.0 s.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base",
+    "hip_roll",
+    "ankle_roll"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right,ankle_roll"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots"
+   ],
+   "title": "Balance on a narrow beam under a lateral impulse",
+   "world": "world[900dd0fdc386] terrain=narrow_beam disturbances=impulse@1.0 start_dz=0.150"
+  },
+  {
+   "distinct_from": "The disturbance enters through the feet (support acceleration), continuously and predictably, not through the torso (P17/P18).",
+   "family": "balance",
+   "file": "movement_discovery/tasks/balance/p22_moving_platform.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P22_moving_platform",
+   "integration_check": "2026-10-12 round 2, runner.check (StandTask on the platform scene, start_z 0.10, mocap applied 4000/4000 steps): stayed upright, tilt max 2.0 deg; the evaluator then lacked the platform pose (NO_PLATFORM_TRACE) -> now recomputed from the WorldSpec (mocap_targets; synthetic test passes), not re-run; 15 s.",
+   "limitations": "no rollout today calls world.apply_mocap each step.",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base",
+    "ankle_roll"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right,ankle_roll"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots"
+   ],
+   "title": "Stand on a translating platform",
+   "world": "world[f4aef5aaa11d] terrain=platform disturbances=platform_motion@0.5 start_dz=0.100"
+  },
+  {
+   "distinct_from": "The equilibrium posture itself is asymmetric (COM offset by the load) before any disturbance; P17's stance is symmetric.",
+   "family": "balance",
+   "file": "movement_discovery/tasks/balance/p23_asymmetric_payload.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P23_asymmetric_payload",
+   "integration_check": "2026-10-12 one StandTask rollout (1.68 kg at the right palm, J 2-10 N s): settled 0.66 s, drift_y -3 mm, achieved True, 3.9 s.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "palm_site_right",
+    "torque_control",
+    "floating_base",
+    "hip_roll"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 9,
+   "scenarios_by_robot": {
+    "G1": 7,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots"
+   ],
+   "title": "Stand and absorb a push while holding a one-sided payload",
+   "world": "world[852b1f204628] terrain=flat disturbances=impulse@1.0"
+  },
+  {
+   "distinct_from": "The support polygon collapses to one foot without warning (no torso force, no slip): the disturbance is the removal of a constraint, not an applied load.",
+   "family": "balance",
+   "file": "movement_discovery/tasks/balance/p24_partial_support_loss.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P24_partial_support_loss",
+   "integration_check": "2026-10-12 round 2, runner.check (StandTask on WORLD's trapdoor scene, start_z 0.05, pad dropped by mocap at t0): the standing controller fell after the drop (NONFOOT_CONTACT, FELL, NOT_SETTLED); 11 s.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base",
+    "hip_roll",
+    "ankle_roll"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right,ankle_roll"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots",
+    "contact_schedule+knots"
+   ],
+   "title": "Stay upright when the floor drops under one foot",
+   "world": "world[c7e9d39e40c8] terrain=flat mechanisms=trapdoor:trapdoor start_dz=0.050"
+  },
+  {
+   "distinct_from": "P60 opens a door from a fixed stance; here the stance itself is the product of an approach and the opened door is only an intermediate state for the passage, so the open angle must leave room for the body.",
+   "family": "compound",
+   "file": "movement_discovery/tasks/compound/p89_approach_open_door_pass.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P89_approach_open_door_pass",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value 0.0882, achieved False, gates fired [s0:NOT_MOVED,SEQUENCE_NOT_OK,MISSING:locomotion:point_to_point,MISSING:locomotion:point_to_point]; door_angle=0.0882 (28 s)",
+   "limitations": "Program 89 (compound): APPROACH a door on foot, OPEN it, PASS through. | Executable today: step 2 only;",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "servo_control",
+    "torque_control",
+    "floating_base",
+    "foot_site_left",
+    "foot_site_right"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "scaffolded",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots+tracked_prior",
+    "contact_schedule+knots"
+   ],
+   "title": "Walk to a door, open it, walk through",
+   "world": "world[e0f60a8c8fb3] mechanisms=door:door"
+  },
+  {
+   "distinct_from": "P72 scores centimetre precision at the same place; here the effect is a TRANSFER across the workspace (lateral carry of 0.3-0.5 m) with a loose landing, so the carry posture and the handoffs are the physics.",
+   "family": "compound",
+   "file": "movement_discovery/tasks/compound/p90_retrieve_carry_place.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P90_retrieve_carry_place",
+   "integration_check": "2026-10-12 (Plan runner, 3 steps) \u2014 prior-only sequence, value -0.058, achieved True, reasons [] (s0 held, s1 clear, s2 placed; placement_error 0.058; reproduces the compose-path line) (92 s)",
+   "limitations": "Sub-goals with events: (1) held (weld, G1 experimental simplification);",
+   "requires": [
+    "palm_site_right",
+    "weld_grasp",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 10,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots+tracked_prior",
+    "contact_schedule+knots"
+   ],
+   "title": "Pick up an object, carry it across the body, set it down",
+   "world": "world[f4583ee1fb3e] objects=box:box surfaces=table"
+  },
+  {
+   "distinct_from": "P73 ends at the capture; here the capture state is the START of a projection, so the catch must end in a throwable posture (balanced, ball controlled) and the two effects share one continuous state.",
+   "family": "compound",
+   "file": "movement_discovery/tasks/compound/p91_intercept_redirect.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P91_intercept_redirect",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value -5.13, achieved False, gates fired [s0:NOT_CAPTURED,SEQUENCE_NOT_OK,MISSING:projection:release]; rel_speed_end=3.8 captured=False (17 s)",
+   "limitations": "Executable today: the catch step; | the redirect needs the caught ball to stay with the hand across the handoff (a weld-on-capture event) and the bare/world plant state mapping (CORE): status SCAFFOLDED, partial run.",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "weld_grasp",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 13,
+   "scenarios_by_robot": {
+    "G1": 9,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "scaffolded",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots+tracked_prior",
+    "contact_schedule+knots"
+   ],
+   "title": "Catch a ball and throw it back out",
+   "world": "world[2adfab775d60] objects=ball:ball(v0) surfaces=pedestal"
+  },
+  {
+   "distinct_from": "P58 pushes from the canonical stance; here the stance is inherited from a rise and an approach, so the push must be constructed from whatever posture those leave, and the push's bracing competes with the walk's momentum.",
+   "family": "compound",
+   "file": "movement_discovery/tasks/compound/p92_rise_move_contact.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P92_rise_move_contact",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value 0, achieved False, gates fired [s0:NOT_HIT,s0:CONTACT_TOO_BRIEF,SEQUENCE_NOT_OK,MISSING:posture:sit_to_stand,MISSING:locomotion:point_to_point]; displacement=0 f_max=0 t_contact=0 (19 s)",
+   "limitations": "Executable today: step 3 from the stance;",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "torque_control",
+    "floating_base",
+    "foot_site_left",
+    "foot_site_right"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2
+   },
+   "status": "scaffolded",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots+tracked_prior",
+    "contact_schedule+knots"
+   ],
+   "title": "Stand up, walk to a box, push it steadily",
+   "world": "world[7b7cbd892d74] objects=ball:box"
+  },
+  {
+   "distinct_from": "P16 (aerial) scores the airborne touch alone; here the landing is a required sub-goal with its own gate, so the touch must not cost the landing (angular momentum at contact is the coupling).",
+   "family": "compound",
+   "file": "movement_discovery/tasks/compound/p93_jump_interact_land.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P93_jump_interact_land",
+   "integration_check": "2026-10-12 \u2014 not executable (tasks/jump.py (bare plant) and the suspended target (world plant) differ in qpos layout: compose.run_sequence requires one qpos layout acro)",
+   "limitations": "the suspended target lives in a world plant: chaining them needs the plant state mapping (CORE) or a jump task that accepts a world scene;",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "torque_control",
+    "floating_base",
+    "foot_site_left",
+    "foot_site_right"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "scaffolded",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots+tracked_prior",
+    "contact_schedule+knots"
+   ],
+   "title": "Jump, touch a hanging target in the air, land",
+   "world": "world[a37c7ff6396e] objects=bag:suspended"
+  },
+  {
+   "distinct_from": "P58 scores the push alone and may end anywhere balanced-enough for its own gate; here the end state must hand off to a 2 s settle that reaches rest, which forbids a push that leans the body onto the box.",
+   "family": "compound",
+   "file": "movement_discovery/tasks/compound/p94_brace_push_recover.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P94_brace_push_recover",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value 0, achieved False, gates fired [s0:NOT_HIT,s0:CONTACT_TOO_BRIEF,SEQUENCE_NOT_OK]; displacement=0 f_max=0 t_contact=0 recovered=True (18 s)",
+   "limitations": "Executable today.",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 10,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots+tracked_prior",
+    "contact_schedule+knots"
+   ],
+   "title": "Push a heavy box steadily and come back to a quiet stance",
+   "world": "world[27a665c15a12] objects=ball:box"
+  },
+  {
+   "distinct_from": "P70 carries on flat ground; the obstacle forces a swing-leg clearance and a support change under load, and the held mass shifts the COM the step negotiation must manage.",
+   "family": "compound",
+   "file": "movement_discovery/tasks/compound/p95_carry_negotiate_obstacle.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P95_carry_negotiate_obstacle",
+   "integration_check": "2026-10-12 \u2014 Plan assembled (2 steps: WorldReachTask grasp -> contact_schedule+knots carry over the step terrain, P70's asset) but NOT rolled out; the carry step is listed as missing until a check runs",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "weld_grasp",
+    "torque_control",
+    "floating_base",
+    "foot_site_left",
+    "foot_site_right"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2
+   },
+   "status": "scaffolded",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots+tracked_prior",
+    "contact_schedule+knots"
+   ],
+   "title": "Carry a load over a step",
+   "world": "world[c5fd43bd7118] terrain=steps objects=payload:compound"
+  },
+  {
+   "distinct_from": "P63 presses the lever with the hand; here the contact is made through a held tool whose length extends the reach and whose pose in the hand (set by the pick) decides where the tip lands: the pick and the press are one coupled problem.",
+   "family": "compound",
+   "file": "movement_discovery/tasks/compound/p96_retrieve_and_operate_mechanism.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P96_retrieve_and_operate_mechanism",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value 1.75e-07, achieved False, gates fired [s1:STANCE_LOST,s1:NOT_MOVED,SEQUENCE_NOT_OK]; f_max=0 lever_angle=1.75e-07 (44 s)",
+   "limitations": "Sub-goals with events: (1) rod held (weld, G1 experimental simplification);",
+   "requires": [
+    "palm_site_right",
+    "weld_grasp",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots+tracked_prior",
+    "contact_schedule+knots"
+   ],
+   "title": "Pick up a rod and press a lever with it",
+   "world": "world[28c44f5dd433] objects=rod:cylinder surfaces=table mechanisms=lever:lever"
+  },
+  {
+   "distinct_from": "P58 regulates a force held over a window on a light box; here the object does not move at all until a friction threshold (mu m g) is exceeded, and the outcome is whether/when it first moves.",
+   "family": "force_interaction",
+   "file": "movement_discovery/tasks/force_interaction/p57_breakaway_static_friction.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P57_breakaway_static_friction",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value 0, achieved False, gates fired [NOT_HIT,CONTACT_TOO_BRIEF]; displacement=0 t_contact=0 dmin_obj=0.582 (24 s)",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 14,
+   "scenarios_by_robot": {
+    "G1": 10,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots",
+    "servo_knots"
+   ],
+   "title": "Break a heavy block away from static friction",
+   "world": "world[c301b96b9524] objects=ball:box"
+  },
+  {
+   "distinct_from": "P57 is a threshold problem (nothing moves until mu m g); here the box moves freely and the constraint is on the force-time profile (peak cap, duration floor, force floor).",
+   "family": "force_interaction",
+   "file": "movement_discovery/tasks/force_interaction/p58_sustained_force_application.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P58_sustained_force_application",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value 0, achieved False, gates fired [NOT_HIT,CONTACT_TOO_BRIEF,FORCE_TOO_LOW]; displacement=0 t_contact=0 dmin_obj=0.552 (33 s)",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 12,
+   "scenarios_by_robot": {
+    "G1": 8,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots",
+    "servo_knots"
+   ],
+   "title": "Move a box with a force held in a band over a window",
+   "world": "world[b1100c745bc1] objects=ball:box"
+  },
+  {
+   "distinct_from": "P61's drawer is a guided slide with a fixed dry friction at counter height; the load here is free on the floor, its resistance scales with its mass (mu m g), and the pull is toward the body through a hold.",
+   "family": "force_interaction",
+   "file": "movement_discovery/tasks/force_interaction/p59_pull_resistive_load.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P59_pull_resistive_load",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value -1.51e-06, achieved False, gates fired [s0:NOT_REACHED,s0:NOT_GRASPED,s1:NONFOOT_CONTACT,s1:STANCE_LOST,s1:NOT_REACHED,s1:END_UNBALANCED,s1:HOLD_LOST,SEQUENCE_NOT_OK]; displacement=-1.51e-06 f_max=0 t_contact=0 (68 s)",
+   "limitations": "The pull needs a HOLD on the handle: on the G1 the hold is the engine.world WELD hand<->payload body (experimental simplification, Capability.WELD_GRASP); | on the G1H the Dex3 cylindrical wrap (engine/grasps U_EQ/C_EQ) is the declared hold (Capability.FINGER_GRASP) and is NOT exercised by the bridge yet.",
+   "requires": [
+    "palm_site_right",
+    "weld_grasp",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 11,
+   "scenarios_by_robot": {
+    "G1": 7,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots+tracked_prior"
+   ],
+   "title": "Drag a friction-loaded box toward the body by its handle",
+   "world": "world[e403995d4619] objects=sled:compound"
+  },
+  {
+   "distinct_from": "P63's lever is a short bar with a hard range on a horizontal axis; the door is a tall heavy panel on a vertical hinge whose moment arm changes with the angle and whose closer resists continuously.",
+   "family": "force_interaction",
+   "file": "movement_discovery/tasks/force_interaction/p60_open_articulated_door.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P60_open_articulated_door",
+   "integration_check": "2026-10-12 (Plan runner) \u2014 prior-only rollout, value 0.153, achieved False, gates fired [NOT_MOVED,CONTACT_TOO_BRIEF]; viol 4.81 (reproduces the earlier line) (60 s)",
+   "limitations": "Program 60 (force_interaction): OPEN an articulated door by pushing its panel (no latch). | Bare push through the effector sphere collider (the MJX G1 body carries no collision bits: the hand's group-3 geoms and the sphere are enabled, labelled).",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 10,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots+tracked_prior"
+   ],
+   "title": "Open a hinged door by pushing the panel",
+   "world": "world[a68c53bade10] mechanisms=door:door"
+  },
+  {
+   "distinct_from": "P59 pulls a free-standing friction load whose resistance scales with mass; the drawer is a kinematically guided slide with a hard travel stop and a fixed friction, operated in either sense.",
+   "family": "force_interaction",
+   "file": "movement_discovery/tasks/force_interaction/p61_operate_drawer.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P61_operate_drawer",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value 0.28, achieved False, gates fired [CONTACT_TOO_BRIEF]; displacement=0.28 f_max=120 t_contact=0.222 (19 s)",
+   "limitations": "Program 61 (force_interaction): OPERATE a drawer: pull it open (hold required: G1 weld = experimental simplification, Capability.WELD_GRASP;",
+   "requires": [
+    "palm_site_right",
+    "weld_grasp",
+    "effector_collider",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 12,
+   "scenarios_by_robot": {
+    "G1": 8,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots+tracked_prior"
+   ],
+   "title": "Open or close a drawer on a guided slide",
+   "world": "world[e855a6ad5274] mechanisms=drawer:drawer"
+  },
+  {
+   "distinct_from": "P64 holds a torque in a band on a fixed-axis object through a bounded angle; the crank is unbounded continuous rotation under a constant load, where the hand must follow a circle with a changing lever arm.",
+   "family": "force_interaction",
+   "file": "movement_discovery/tasks/force_interaction/p62_rotate_crank.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P62_rotate_crank",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value 0.0607, achieved False, gates fired [s0:NOT_MOVED,s1:NOT_MOVED,s2:STANCE_LOST,s2:END_UNBALANCED,s2:NOT_MOVED,s3:START_NOT_AT_REST,s3:STANCE_LOST,s3:NOT_MOVED,s4:STANCE_LOST,s4:END_UNBALANCED,s4:NOT_MOVED,SEQUENCE_NOT_OK]; displacement=0.0607 f_max=279 t_contact=1.99 (39 s)",
+   "limitations": "The knob must be carried around the circle: the hold is the G1 weld to the knob body (experimental simplification, Capability.WELD_GRASP;",
+   "requires": [
+    "palm_site_right",
+    "weld_grasp",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "Turn a loaded crank through a given number of turns",
+   "world": "world[890c4440e3b4] mechanisms=crank:crank"
+  },
+  {
+   "distinct_from": "P60's door is a vertical-axis panel pushed through its face; the lever is a short horizontal-axis bar pushed at its tip through a hard range, so the contact point travels a sagittal arc and the required force is set by the load's weight times its arm.",
+   "family": "force_interaction",
+   "file": "movement_discovery/tasks/force_interaction/p63_actuate_lever.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P63_actuate_lever",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value 4.28e-07, achieved False, gates fired [NOT_MOVED,CONTACT_TOO_BRIEF]; displacement=4.28e-07 f_max=0 t_contact=0 (27 s)",
+   "limitations": "Bare push through the effector sphere collider (labelled).",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots+tracked_prior"
+   ],
+   "title": "Throw a resistive lever through its range",
+   "world": "world[80a38f7b02da] mechanisms=lever:lever"
+  },
+  {
+   "distinct_from": "P62 carries a knob around a circle with the whole arm under a constant load; here the hand stays on axis and the wrist supplies a BOUNDED torque through a small angle, with an upper torque limit as a validity gate.",
+   "family": "force_interaction",
+   "file": "movement_discovery/tasks/force_interaction/p64_controlled_torque_grasped.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P64_controlled_torque_grasped",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value 0.613, achieved False, gates fired [s0:NOT_GRASPED,s0:NOT_MOVED,s1:START_NOT_AT_REST,SEQUENCE_NOT_OK,OVER_TORQUE]; displacement=0.613 f_max=319 t_contact=0.22 torque_peak=12.8 (36 s)",
+   "limitations": "Hold = G1H weld to the knob (experimental simplification, Capability.WELD_GRASP); | the turn is commanded as a hand-orientation goal on the held body (needs the 3-DOF wrist).",
+   "requires": [
+    "palm_site_right",
+    "wrist_3dof",
+    "weld_grasp",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing wrist_3dof"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "Turn a valve through a bounded angle inside a torque band",
+   "world": "world[5ce0f3b06446] mechanisms=valve:crank"
+  },
+  {
+   "distinct_from": "P41/P48 move the effector with a merged mass; here momentum is transferred in a short rigid contact to a free object whose position the prior does not know.",
+   "family": "impact",
+   "file": "movement_discovery/tasks/impact/p49_stationary_object_impact.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P49_stationary_object_impact",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0): NOT_HIT, closest approach 0.30 m, effector 3.1 m/s (the prior does not know where the ball is: the search must put the effector through it); 15 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 16,
+   "scenarios_by_robot": {
+    "G1": 12,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Impact on a stationary object (ball on a tee)",
+   "world": "world[e17c19942748] objects=ball:ball surfaces=tee"
+  },
+  {
+   "distinct_from": "P49's ball waits; here the ball is only at the strike point for a few ms, so the swing must be TIMED and the relative velocity, not the effector speed, sets the outgoing speed.",
+   "family": "impact",
+   "file": "movement_discovery/tasks/impact/p50_moving_object_impact.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P50_moving_object_impact",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0): launched ball starts moving at t=0 (START_NOT_AT_REST stripped for the object only), NOT_HIT dmin 0.37, cone term swapped for the graded miss; 17 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 16,
+   "scenarios_by_robot": {
+    "G1": 12,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Impact on a moving object (launched ball)",
+   "world": "world[026e71fbebec] objects=ball:ball(v0)"
+  },
+  {
+   "distinct_from": "P49 hits with the body's own effector; here a rigid lever with its own mass extends the effector and its tip speed, and the contact point is off the hand.",
+   "family": "impact",
+   "file": "movement_discovery/tasks/impact/p51_tool_mediated_impact.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P51_tool_mediated_impact",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0): tool capsule compiled on the hand body (0.3-0.5 m), NOT_HIT dmin 0.60; 16 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "weld_grasp",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 16,
+   "scenarios_by_robot": {
+    "G1": 12,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Tool-mediated impact (rod welded in the hand)",
+   "world": "world[be64b780016b] objects=ball:ball,tool:capsule surfaces=tee"
+  },
+  {
+   "distinct_from": "P49 strikes with the arm on two feet; here the striking limb is a support limb, so the body must first move onto one foot and the ball is at floor level.",
+   "family": "impact",
+   "file": "movement_discovery/tasks/impact/p52_foot_mediated_impact.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P52_foot_mediated_impact",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0): one-foot (left support) plant and prepared reference built, NOT_HIT dmin 0.29, foot 0.02 m/s at the prior's release; 9 s.",
+   "limitations": "",
+   "requires": [
+    "foot_site_right",
+    "hip_roll",
+    "ankle_roll",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_right,ankle_roll"
+   },
+   "scenarios": 14,
+   "scenarios_by_robot": {
+    "G1": 12,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Foot-mediated impact (kick of a ball on the floor)",
+   "world": "world[fc950985f899] objects=ball:ball"
+  },
+  {
+   "distinct_from": "P50 adds speed to a moving ball along the swing; here the incoming momentum must be TURNED, so the contact normal (effector pose at impact) is the controlled quantity, not the effector speed.",
+   "family": "impact",
+   "file": "movement_discovery/tasks/impact/p53_momentum_redirection.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P53_momentum_redirection",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0): incoming ball launched, NOT_HIT dmin 0.375; 15 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 16,
+   "scenarios_by_robot": {
+    "G1": 12,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Directional redirection of an incoming object",
+   "world": "world[333f97618bf0] objects=ball:ball(v0)"
+  },
+  {
+   "distinct_from": "P49's contact is rigid (ms); here the target's compliance makes the contact dwell comparable to the swing's time scale, so follow-through, not peak speed, transfers momentum.",
+   "family": "impact",
+   "file": "movement_discovery/tasks/impact/p54_compliant_target_impact.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P54_compliant_target_impact",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0): compliant geom (solref 0.03-0.15 s) compiled, NOT_HIT dmin 0.30; 15 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 16,
+   "scenarios_by_robot": {
+    "G1": 12,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Impact on a compliant target",
+   "world": "world[70c1e2e7ca23] objects=ball:ball surfaces=tee"
+  },
+  {
+   "distinct_from": "P49's free ball leaves with whatever velocity the contact gives it; a pendulum bob is constrained to an arc, so only the impulse component along the arc counts and the outcome is energy, not a velocity vector.",
+   "family": "impact",
+   "file": "movement_discovery/tasks/impact/p55_suspended_target_impact.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P55_suspended_target_impact",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0): pendulum hinge body compiled and keyframes padded, swing energy 0 J, NOT_HIT (closest approach to the bob); 15 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 16,
+   "scenarios_by_robot": {
+    "G1": 12,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Impact on a suspended (pendulum) target",
+   "world": "ERR KeyError: 'name'"
+  },
+  {
+   "distinct_from": "P49 may end in any state (a dive after the hit is valid); here the end state must be one a standing controller can recover, which trades speed for a bounded COM state.",
+   "family": "impact",
+   "file": "movement_discovery/tasks/impact/p56_impact_then_stabilise.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P56_impact_then_stabilise",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0): recoverable gate active (cp_err 0.028, com 0.08 m/s), NOT_HIT dmin 0.30; 13 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 16,
+   "scenarios_by_robot": {
+    "G1": 12,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Impact followed by post-contact stabilisation",
+   "world": "world[b451f3fea9f0] objects=ball:ball surfaces=tee"
+  },
+  {
+   "distinct_from": "P77 intercepts a ball that would MISS the body laterally; P78 asks for deceleration of a heavy object; here the ball comes straight at the chest and the whole problem is matching the hand to a falling arc and killing the relative speed.",
+   "family": "interception",
+   "file": "movement_discovery/tasks/interception/p73_catch_ballistic_object.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P73_catch_ballistic_object",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout (results/md_build/checks_interception.json), plant built, value -7.36, achieved False, gates fired [NOT_CAPTURED]; rel_speed_end=6.48 t_contact=0 dmin_obj=0.44 captured=False (19 s)",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 10,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Catch a ball thrown at the chest",
+   "world": "world[d53f61675cbf] objects=ball:ball(v0) surfaces=pedestal"
+  },
+  {
+   "distinct_from": "P73 is an airborne catch by the hand on two feet; here the object rolls on the floor with spin and the stopping effector is a foot on one-leg support, so the support contract and the rolling contact are the physics.",
+   "family": "interception",
+   "file": "movement_discovery/tasks/interception/p74_arrest_rolling_object.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P74_arrest_rolling_object",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout (results/md_build/checks_interception.json), plant built, value -2.97, achieved False, gates fired [NOT_CAPTURED]; rel_speed_end=1.95 t_contact=0 dmin_obj=0.509 captured=False (18 s)",
+   "limitations": "",
+   "requires": [
+    "foot_site_right",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Stop a rolling ball with the foot",
+   "world": "world[44149cebc342] objects=ball:ball(v0)"
+  },
+  {
+   "distinct_from": "P73's capture is a contact-and-relative-speed condition on a sphere collider; here the hold must be a finger enclosure (two links), which bounds the ball size and demands the palm face the arrival direction.",
+   "family": "interception",
+   "file": "movement_discovery/tasks/interception/p75_one_handed_capture.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P75_one_handed_capture",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout (results/md_build/checks_interception.json), plant built, value -4.93, achieved False, gates fired [NOT_CAPTURED]; rel_speed_end=4.14 t_contact=0 dmin_obj=0.393 captured=False (42 s)",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "finger_grasp",
+    "wrist_3dof",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "missing finger_grasp",
+    "G1H": "ok",
+    "H1": "missing finger_grasp,wrist_3dof"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Capture a lobbed ball in one hand",
+   "world": "world[999ffdc70913] objects=ball:ball(v0) surfaces=pedestal"
+  },
+  {
+   "distinct_from": "P73/P75 capture with one hand; the ball here is too large for one hand and the capture condition couples both arms: two contacts at the end, which the single-arm wind-up prior cannot supply on its own.",
+   "family": "interception",
+   "file": "movement_discovery/tasks/interception/p76_two_handed_capture.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P76_two_handed_capture",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout (results/md_build/checks_interception.json), plant built, value -7.26, achieved False, gates fired [NOT_CAPTURED]; rel_speed_end=5.84 t_contact=0 dmin_obj=0.707 captured=False (22 s)",
+   "limitations": "Labelled simplification: each palm is a 4 cm sphere;",
+   "requires": [
+    "palm_site_right",
+    "palm_site_left",
+    "two_hands",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "missing palm_site_left,two_hands",
+    "H1": "missing palm_site_left,two_hands"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 6
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Catch a large ball between both hands",
+   "world": "world[17b02b5c011f] objects=ball:ball(v0) surfaces=pedestal"
+  },
+  {
+   "distinct_from": "P73's ball arrives at the chest; here it would miss the body, so the capture requires a lateral displacement of the hand and a waist/pelvis contribution rather than a frontal match.",
+   "family": "interception",
+   "file": "movement_discovery/tasks/interception/p77_lateral_interception.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P77_lateral_interception",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout (results/md_build/checks_interception.json), plant built, value -6.61, achieved False, gates fired [NOT_CAPTURED]; rel_speed_end=5.63 t_contact=0 dmin_obj=0.493 captured=False (18 s)",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "waist_yaw",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 12,
+   "scenarios_by_robot": {
+    "G1": 8,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Intercept a ball passing to the side",
+   "world": "world[6d192b5e48d6] objects=ball:ball(v0) surfaces=pedestal"
+  },
+  {
+   "distinct_from": "P73 scores the capture only; here the momentum is 10-50x larger and the objective is the PEAK FORCE of the capture, so compliance (give) over a distance, not matching, is the physics.",
+   "family": "interception",
+   "file": "movement_discovery/tasks/interception/p78_high_momentum_capture.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P78_high_momentum_capture",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout (results/md_build/checks_interception.json), plant built, value -0, achieved False, gates fired [NOT_CAPTURED]; rel_speed_end=6.98 t_contact=0 peak_force=0 dmin_obj=0.309 captured=False (25 s)",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 10,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Receive a heavy fast object with the least peak force",
+   "world": "world[51dbc9e62ce0] objects=ball:ball(v0) surfaces=pedestal"
+  },
+  {
+   "distinct_from": "P73 is the same catch on an undisturbed support; here an external wrench on the pelvis during the flight makes balance recovery and the catch one coupled problem.",
+   "family": "interception",
+   "file": "movement_discovery/tasks/interception/p79_capture_under_disturbance.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P79_capture_under_disturbance",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout (results/md_build/checks_interception.json), plant built, value -6.55, achieved False, gates fired [STANCE_LOST,NOT_CAPTURED]; rel_speed_end=5.18 t_contact=0 dmin_obj=0.683 captured=False W_ext=11.5 (24 s) Re-checked 2026-10-12 through runner.check (world.colliders + physics.disturbance.apply_power): value -6.550, gates [STANCE_LOST,NOT_CAPTURED], viol 42.51 (vs 42.",
+   "limitations": "The disturbance is applied by physics.disturbance.apply when CORE provides it, else the local fallback in _catch (xfrc_applied, accounted in the energy closure).",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 12,
+   "scenarios_by_robot": {
+    "G1": 8,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Catch a ball while being shoved",
+   "world": "world[6b52a636167e] objects=ball:ball(v0) surfaces=pedestal disturbances=force@0.053305527105705824"
+  },
+  {
+   "distinct_from": "Every other interception ends with the object at the effector; here the object must end in a REGION on its support with its speed killed, so braking friction and the stopping position are the effect.",
+   "family": "interception",
+   "file": "movement_discovery/tasks/interception/p80_receive_moving_payload.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P80_receive_moving_payload",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout (results/md_build/checks_interception.json), plant built, value -0.433, achieved False, gates fired [NOT_IN_REGION]; rel_speed_end=3.88 t_contact=0 dmin_obj=0.87 dist_to_region=0.433 captured=False (27 s)",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "effector_collider",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 12,
+   "scenarios_by_robot": {
+    "G1": 8,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Stop a sliding box inside a holding region",
+   "world": "world[7bb9fab0b68d] objects=ball:box(v0) surfaces=table"
+  },
+  {
+   "distinct_from": "P02 scores a sustained velocity, not arrival; P04 starts moving. This one starts and ends at rest with a position goal.",
+   "family": "locomotion",
+   "file": "movement_discovery/tasks/locomotion/p01_point_to_point.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P01_point_to_point",
+   "integration_check": "2026-10-12 world builds; demand = contact_schedule+knots over CORE's BaseEffectTask (sampled schedule, prior-only = standing phases); not run (one rollout per family representative: P02).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "contact_schedule+knots"
+   ],
+   "title": "Point-to-point travel of the base over flat ground",
+   "world": "world[878852c2fdd0] terrain=flat mu=0.6"
+  },
+  {
+   "distinct_from": "P01 scores where the base ends; this scores the velocity held over a window (steady state), direction included.",
+   "family": "locomotion",
+   "file": "movement_discovery/tasks/locomotion/p02_velocity_tracking.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P02_velocity_tracking",
+   "integration_check": "2026-10-12 round 2, runner.check (contact_schedule+knots over BaseEffectTask, 4 sampled phases, prior-only = standing): no violations, velocity error 1.06 m/s (stands still, as a zero-knot prior must); 766 params; 13 s.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "contact_schedule+knots"
+   ],
+   "title": "Sustained tracking of a commanded base velocity",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "P02 scores the steady state; this scores the transient (time to speed) and tolerates any steady-state error after it.",
+   "family": "locomotion",
+   "file": "movement_discovery/tasks/locomotion/p03_acceleration_to_velocity.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P03_acceleration_to_velocity",
+   "integration_check": "not executable until construction/contact_schedule lands.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "contact_schedule+knots"
+   ],
+   "title": "Minimum-time acceleration from rest to a terminal speed",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "P01/P03 start at rest; this starts with momentum and the objective is the braking distance, not a position.",
+   "family": "locomotion",
+   "file": "movement_discovery/tasks/locomotion/p04_controlled_stop.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P04_controlled_stop",
+   "integration_check": "2026-10-12 world builds; demand = contact_schedule+knots over CORE's BaseEffectTask (sampled schedule, prior-only = standing phases); not run (one rollout per family representative: P02).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "contact_schedule+knots"
+   ],
+   "title": "Deceleration from a moving state to rest in minimum distance",
+   "world": "world[28cf21464ec5] terrain=flat mu=0.5"
+  },
+  {
+   "distinct_from": "P06 constrains the whole path (an arc); this constrains only the initial and final travel directions and the speed floor.",
+   "family": "locomotion",
+   "file": "movement_discovery/tasks/locomotion/p05_heading_change.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P05_heading_change",
+   "integration_check": "not executable until construction/contact_schedule lands.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base",
+    "hip_roll"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "contact_schedule+knots"
+   ],
+   "title": "Turn the direction of travel by a commanded angle without stopping",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "P05 is free between two headings; here the lateral acceleration v^2/R is sustained along the whole path and scored continuously.",
+   "family": "locomotion",
+   "file": "movement_discovery/tasks/locomotion/p06_curved_path.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P06_curved_path",
+   "integration_check": "2026-10-12 world builds; demand = contact_schedule+knots over CORE's BaseEffectTask (sampled schedule, prior-only = standing phases); not run (one rollout per family representative: P02).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base",
+    "hip_roll"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "contact_schedule+knots"
+   ],
+   "title": "Follow a circular arc at speed with bounded cross-track error",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "P01 on the flat; here the support surface is inclined (angle, friction) and P08's support is discontinuous (steps).",
+   "family": "locomotion",
+   "file": "movement_discovery/tasks/locomotion/p07_slope_traversal.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P07_slope_traversal",
+   "integration_check": "2026-10-12 world builds; demand = contact_schedule+knots over CORE's BaseEffectTask (sampled schedule, prior-only = standing phases); not run (one rollout per family representative: P02).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base",
+    "ankle_roll"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right,ankle_roll"
+   },
+   "scenarios": 9,
+   "scenarios_by_robot": {
+    "G1": 7,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "contact_schedule+knots"
+   ],
+   "title": "Travel a set distance up or down a uniform incline",
+   "world": "world[fea984ab7eaa] terrain=slope mu=0.9"
+  },
+  {
+   "distinct_from": "P07's support is continuous; here the support height is discontinuous and foot clearance of each riser is forced by the terrain. P83 (one barrier) has no height gain.",
+   "family": "locomotion",
+   "file": "movement_discovery/tasks/locomotion/p08_step_negotiation.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P08_step_negotiation",
+   "integration_check": "2026-10-12 world builds; demand = contact_schedule+knots over CORE's BaseEffectTask (sampled schedule, prior-only = standing phases); not run (one rollout per family representative: P02).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "contact_schedule+knots"
+   ],
+   "title": "Climb a flight of steps to its landing",
+   "world": "world[4d94e2e974e7] terrain=steps"
+  },
+  {
+   "distinct_from": "The constraint is vertical (head/torso height) over a stretch of travel; P82 constrains lateral width, P83 forces foot clearance.",
+   "family": "negotiation",
+   "file": "movement_discovery/tasks/negotiation/p81_low_clearance.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P81_low_clearance",
+   "integration_check": "2026-10-12 world builds; demand = contact_schedule+knots over CORE's BaseEffectTask; not run (family representative: P83).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "contact_schedule+knots"
+   ],
+   "title": "Pass under an overhead slab lower than standing height",
+   "world": "world[cb6897f9600b] terrain=flat mechanisms=lowbar:low_clearance"
+  },
+  {
+   "distinct_from": "A lateral width constraint along the whole path (arm swing and foot placement width both limited); P81 is a height constraint, P86 a single aperture.",
+   "family": "negotiation",
+   "file": "movement_discovery/tasks/negotiation/p82_narrow_corridor.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P82_narrow_corridor",
+   "integration_check": "not executable until construction/contact_schedule+knots gets a base-level effect mode.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base",
+    "waist_yaw"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "contact_schedule+knots"
+   ],
+   "title": "Travel through a corridor narrower than the shoulders",
+   "world": "world[53af772127ad] terrain=flat mechanisms=corridor:corridor"
+  },
+  {
+   "distinct_from": "A single discrete foot-clearance event at a known place (unlike P08's repeated height gain and P84's many small footholds); the barrier is too high to ignore and too low to need a flight.",
+   "family": "negotiation",
+   "file": "movement_discovery/tasks/negotiation/p83_step_over_barrier.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P83_step_over_barrier",
+   "integration_check": "2026-10-12 round 2, runner.check (contact_schedule+knots over BaseEffectTask, prior-only): stands, NOT_PAST_OBSTACLE (short 1.19 m), no other violation; 4 phases.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base",
+    "hip_roll"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "contact_schedule+knots",
+    "torque_knots+tracked_prior"
+   ],
+   "title": "Get past a low wall across the path",
+   "world": "world[d6b7a8e50293] terrain=flat mechanisms=barrier:barrier"
+  },
+  {
+   "distinct_from": "Support height and foot tilt vary at every contact (ankle roll/pitch compliance), with no single clearance event (P83) and no regular rise (P08).",
+   "family": "negotiation",
+   "file": "movement_discovery/tasks/negotiation/p84_irregular_footholds.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P84_irregular_footholds",
+   "integration_check": "2026-10-12 world builds; demand = contact_schedule+knots over CORE's BaseEffectTask; not run (family representative: P83).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base",
+    "ankle_roll"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right,ankle_roll"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "contact_schedule+knots"
+   ],
+   "title": "Cross a field of uneven blocks",
+   "world": "world[985e8350b8a6] terrain=uneven"
+  },
+  {
+   "distinct_from": "P17 has only the feet; here a third support (the rail, at hand height, on one side) exists and the push is sized beyond the feet-only capture limit, so using it changes what is recoverable.",
+   "family": "negotiation",
+   "file": "movement_discovery/tasks/negotiation/p85_auxiliary_support.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P85_auxiliary_support",
+   "integration_check": "not executable until a representation applies disturbances (physics.disturbance.wrap) on a world plant.",
+   "limitations": "Needs hand-rail contact: EFFECTOR_COLLIDER (the G1 palms have no collision with world pieces other than through the replicated floor pairs: hand_collision IS in the base scene's floor pairs, so world pieces do carry the hands).",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "palm_site_right",
+    "palm_site_left",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "missing palm_site_left",
+    "H1": "missing foot_site_left,foot_site_right,palm_site_left"
+   },
+   "scenarios": 4,
+   "scenarios_by_robot": {
+    "G1": 4
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots",
+    "torque_knots"
+   ],
+   "title": "Recover from a push with a rail within reach",
+   "world": "world[61b684d6eb62] terrain=flat surfaces=rail,rail_post disturbances=impulse@0.5"
+  },
+  {
+   "distinct_from": "A manipulation-space constraint (the arm's path, not the body's travel): the straight-line reach is blocked, the feasible palm paths pass through a window smaller than the arm's sweep.",
+   "family": "negotiation",
+   "file": "movement_discovery/tasks/negotiation/p86_constrained_opening.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P86_constrained_opening",
+   "integration_check": "2026-10-12 one prior-only ReachTask rollout on the opening scene (servo construction, zero offsets): the straight-line ascent prior drives the arm into the wall and the robot falls (NONFOOT_CONTACT, STANCE_LOST, FELL; miss 1.71 m), 19.6 s: the constraint bites; the prior alone cannot satisfy it.",
+   "limitations": "The hole constraint is judged geometrically on the palm path (the wall pieces carry hand/forearm floor pairs: a collision also shows as a stalled reach).",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "palm_site_right",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "Reach a point behind a wall through a hole",
+   "world": "world[6816d9e26b38] terrain=flat mechanisms=opening:opening"
+  },
+  {
+   "distinct_from": "The support geometry is flat (unlike P84) but the tangential force budget changes from step to step; P19 is a single standing slip, not travel.",
+   "family": "negotiation",
+   "file": "movement_discovery/tasks/negotiation/p87_changing_friction.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P87_changing_friction",
+   "integration_check": "2026-10-12 world builds; demand = contact_schedule+knots over CORE's BaseEffectTask; not run (family representative: P83).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "contact_schedule+knots"
+   ],
+   "title": "Travel across alternating low- and high-friction patches",
+   "world": "world[28d26618b34a] terrain=flat disturbances=slip_patch@0.0,slip_patch@0.0,slip_patch@0.0,slip_patch@0.0 mu=0.9"
+  },
+  {
+   "distinct_from": "The obstacle geometry is time-varying: the feasible path exists only in time windows, so the solution's timing (not its shape) is the physics being tested; every other negotiation program is static.",
+   "family": "negotiation",
+   "file": "movement_discovery/tasks/negotiation/p88_moving_obstacles.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P88_moving_obstacles",
+   "integration_check": "not executable until a representation drives world.apply_mocap each step and contact_schedule+knots gets a base-level effect mode.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "contact_schedule+knots"
+   ],
+   "title": "Get past boxes sweeping across the path",
+   "world": "world[83a516c81141] terrain=flat mechanisms=mover0:moving_obstacle,mover1:moving_obstacle"
+  },
+  {
+   "distinct_from": "P66 starts from a table and ends on a shelf (height transfer, release); here the load starts at the floor, so the body must get its hand to 0.23 m and come back up loaded.",
+   "family": "payload",
+   "file": "movement_discovery/tasks/payload/p65_floor_level_lift.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P65_floor_level_lift",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value 0, achieved False, gates fired [s0:NOT_REACHED,s0:NOT_GRASPED,s1:NONFOOT_CONTACT,s1:STANCE_LOST,s1:FELL,s1:NOT_REACHED,s1:END_UNBALANCED,s1:HOLD_LOST,SEQUENCE_NOT_OK,DROPPED]; lift_height=0 f_max=0 (46 s)",
+   "limitations": "its handle is at ~0.23 m: the arm alone cannot reach it from the stance, so whatever lowers the body (squat, trunk bend: the reach prior squats when the target is short, the search refines) is DERIVED from the constraint, never scripted. | Hold = G1 weld at the grip site (experimental simplification).",
+   "requires": [
+    "palm_site_right",
+    "weld_grasp",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 10,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "Lift a handled load from the floor",
+   "world": "world[fd570ce3de7d] objects=payload:compound"
+  },
+  {
+   "distinct_from": "P67 holds the load overhead with no support to put it on; P72 places with centimetre precision at table height; here the effect is a HEIGHT transfer ending with the load resting on a shelf above the start.",
+   "family": "payload",
+   "file": "movement_discovery/tasks/payload/p66_lift_to_shelf_height.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P66_lift_to_shelf_height",
+   "integration_check": "2026-10-12 (Plan runner, 3 steps) \u2014 prior-only sequence, value -0.000, achieved False, gates fired [s1:ENERGY_CLOSURE,s1:NONFOOT_CONTACT,s1:STANCE_LOST,s1:FELL,s1:NOT_REACHED,s1:END_UNBALANCED,s2:START_NOT_AT_REST,s2:NONFOOT_CONTACT,s2:STANCE_LOST,s2:NOT_REACHED,s2:END_UNBALANCED,SEQUENCE_NOT_OK,NOT_PLACED]; s0 held ok, the lift step falls (reproduces the compose-path line) (120 s)",
+   "limitations": "Hold = G1 weld at the grip site (experimental simplification).",
+   "requires": [
+    "palm_site_right",
+    "weld_grasp",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 10,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "Transfer a load from a table onto a higher shelf",
+   "world": "world[24966b8bec04] objects=payload:compound surfaces=table,shelf"
+  },
+  {
+   "distinct_from": "P66 ends with the load resting on a shelf; here nothing supports the load: the hold above the head must be sustained against gravity with the arm near full extension, and the end state must still be balanced.",
+   "family": "payload",
+   "file": "movement_discovery/tasks/payload/p67_overhead_lift.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P67_overhead_lift",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value -0.727, achieved False, gates fired [s1:NONFOOT_CONTACT,s1:STANCE_LOST,s1:FELL,s1:NOT_REACHED,s1:END_UNBALANCED,SEQUENCE_NOT_OK]; lift_height=-0.727 f_max=0 (39 s)",
+   "limitations": "Hold = G1 weld (experimental simplification).",
+   "requires": [
+    "palm_site_right",
+    "weld_grasp",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 10,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "Raise a load above the head and hold it",
+   "world": "world[816376561236] objects=payload:compound surfaces=table"
+  },
+  {
+   "distinct_from": "P65/P67 lift balanced loads; here the gravity moment about the hold (mass x offset) is the physics: the load tips unless the hold supplies a moment, and the level-tilt gate makes that moment the objective's constraint.",
+   "family": "payload",
+   "file": "movement_discovery/tasks/payload/p68_asymmetric_load_lift.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P68_asymmetric_load_lift",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value 0.0996, achieved False, gates fired [s1:NOT_REACHED,SEQUENCE_NOT_OK,TILTED]; lift_height=0.0996 f_max=0 tilt=0.506 (43 s)",
+   "limitations": "Hold = G1 weld (experimental simplification: the weld transmits the moment rigidly;",
+   "requires": [
+    "palm_site_right",
+    "weld_grasp",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 12,
+   "scenarios_by_robot": {
+    "G1": 8,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "Lift a load whose mass centre is offset from its handle",
+   "world": "world[fd6255ac2d39] objects=payload:compound surfaces=table"
+  },
+  {
+   "distinct_from": "Every other lift is one-handed; here the load is wider than one arm can hold level and the second hand's placement is a validity condition that couples both arms and the trunk.",
+   "family": "payload",
+   "file": "movement_discovery/tasks/payload/p69_two_handed_lift.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P69_two_handed_lift",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value 0, achieved False, gates fired [s0:NOT_GRASPED,s1:HOLD_LOST,SEQUENCE_NOT_OK,DROPPED,TWO_HAND_LOST]; lift_height=0 f_max=0 left_palm_to_handle=0.348 (25 s)",
+   "limitations": "WELD SIMPLIFICATION, labelled: the engine.world weld exists for the RIGHT hand only, so the load hangs on one weld and the second hand's contribution is judged GEOMETRICALLY: the left palm must stay within `two_hand_tol` of the load's left handle point throughout the lift (gate TWO_HAND_LOST, checked at the end of each step from the recorded state).",
+   "requires": [
+    "palm_site_right",
+    "palm_site_left",
+    "two_hands",
+    "weld_grasp",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "missing palm_site_left,two_hands",
+    "H1": "missing palm_site_left,two_hands"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 6
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "Lift a wide load with both hands",
+   "world": "world[a49f5dbe2fa0] objects=payload:compound surfaces=table"
+  },
+  {
+   "distinct_from": "P65-P69 lift in place on two planted feet; here the support contract must change (steps) while the load is held, which couples the carry to the locomotion family's phase machinery.",
+   "family": "payload",
+   "file": "movement_discovery/tasks/payload/p70_carry_along_path.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P70_carry_along_path",
+   "integration_check": "2026-10-12 (Plan runner) \u2014 prior-only rollout of the sampled 7-phase schedule (zero knots, no prior), value 0.105 m carried, achieved False, gates fired [P0:FELL,P1:NONFOOT_CONTACT,P1:STANCE_LOST,P1:FELL,P2:NONFOOT_CONTACT,P2:STANCE_LOST,P3:NONFOOT_CONTACT,P3:STANCE_LOST,P4:NONFOOT_CONTACT,P5:NONFOOT_CONTACT,P5:STANCE_LOST,P6:NONFOOT_CONTACT]; payload held through all phases (held_after ['payload'",
+   "limitations": "Needs LOCOMOTION under load: the representation is the contact_schedule+knots of agent CORE (per-phase support contract + chained torque-knot segments) with the payload welded to the hand (G1, experimental simplification). | it does NOT write a gait.",
+   "requires": [
+    "palm_site_right",
+    "weld_grasp",
+    "torque_control",
+    "floating_base",
+    "foot_site_left",
+    "foot_site_right"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "contact_schedule+knots"
+   ],
+   "title": "Carry a held load along a path on foot",
+   "world": "world[d4f9ebce508b] objects=payload:compound"
+  },
+  {
+   "distinct_from": "Lifts move the payload's position; here its position is free and its ORIENTATION is the effect, which only the wrist and shoulder rotations can produce while the hold carries the gravity moment.",
+   "family": "payload",
+   "file": "movement_discovery/tasks/payload/p71_payload_reorientation.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P71_payload_reorientation",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value 4.17e-17, achieved False, gates fired [DROPPED,ORIENTATION_MISSED]; rotation=4.17e-17 (30 s)",
+   "limitations": "Needs the 3-DOF wrist (G1H) and a hold: the weld (experimental simplification, Capability.WELD_GRASP; | The object starts IN THE HAND (labelled abstraction of tasks/reach.py: an object declared held starts at the palm).",
+   "requires": [
+    "palm_site_right",
+    "wrist_3dof",
+    "weld_grasp",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing wrist_3dof"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "Rotate a held payload to a target orientation",
+   "world": "world[fb41663a932a] objects=payload:box"
+  },
+  {
+   "distinct_from": "P66 transfers height with a loose landing on a shelf; here the height is unchanged and the effect is the FINAL RESTING error after release and settling, so the release dynamics and the approach speed are the physics.",
+   "family": "payload",
+   "file": "movement_discovery/tasks/payload/p72_precision_placement.py",
+   "has_demand": true,
+   "has_run": true,
+   "id": "P72_precision_placement",
+   "integration_check": "2026-10-12 \u2014 prior-only rollout, plant built, value -0.0497, achieved False, gates fired [NOT_PLACED]; placement_error=0.0497 (34 s)",
+   "limitations": "Hold = G1 weld (experimental simplification).",
+   "requires": [
+    "palm_site_right",
+    "weld_grasp",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 10,
+   "scenarios_by_robot": {
+    "G1": 6,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "integrated",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "Place an object on a target within centimetres",
+   "world": "world[9ddf7ba18761] objects=cube:box surfaces=table"
+  },
+  {
+   "distinct_from": "P27 starts with the shins on the floor (no seat, knees loaded); P29 starts lying. Here the pelvis is supported at seat height and the feet are already planted.",
+   "family": "posture",
+   "file": "movement_discovery/tasks/posture/p25_sit_to_stand.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P25_sit_to_stand",
+   "integration_check": "2026-10-12 round 2, runner.check (torque_knots over BaseEffectTask from demand['initial_posture'] = the seated start on the seat scene; prior-only): stays seated, NOT_STANDING, viol 0.29; 171 params; 8 s.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots",
+    "contact_schedule+knots",
+    "servo_knots"
+   ],
+   "title": "Rise from a seat to standing",
+   "world": "world[6ef2b81e0a94] terrain=platform start_dz=0.284"
+  },
+  {
+   "distinct_from": "The reverse of P25 is not its time-reversal: the goal is a soft arrival on a support behind the feet (impact-bounded), and P31 lowers without any seat.",
+   "family": "posture",
+   "file": "movement_discovery/tasks/posture/p26_stand_to_sit.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P26_stand_to_sit",
+   "integration_check": "2026-10-12 plant build: canonical stance on the world, 0.8 s; no rollout (contact_schedule+knots needs a base-level effect mode).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots",
+    "contact_schedule+knots",
+    "servo_knots"
+   ],
+   "title": "Lower onto a seat from standing",
+   "world": "world[3ae51bb8bf4b] terrain=platform start_dz=0.284"
+  },
+  {
+   "distinct_from": "The feet are NOT under the body at the start (shins carry the load): a foot must be re-placed before the legs can lift, unlike P25.",
+   "family": "posture",
+   "file": "movement_discovery/tasks/posture/p27_kneel_to_stand.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P27_kneel_to_stand",
+   "integration_check": "2026-10-12 plant build: kneeling start settled on the world (pelvis z 0.48 m, tilt 11 deg, 2.4 s); no rollout (no representation starts from a non-standing posture yet).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 5,
+   "scenarios_by_robot": {
+    "G1": 3,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots",
+    "contact_schedule+knots",
+    "servo_knots"
+   ],
+   "title": "Rise from kneeling to standing",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "Face-down the arms can push directly against the floor and the hips are already flexion-ready; P29 (face-up) must first turn or sit up. P27 starts with the trunk already vertical.",
+   "family": "posture",
+   "file": "movement_discovery/tasks/posture/p28_prone_to_stand.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P28_prone_to_stand",
+   "integration_check": "2026-10-12 round 2, runner.check (torque_knots over BaseEffectTask from the prone initial posture; prior-only): stays prone, NOT_STANDING; 6 s.",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "palm_site_right",
+    "palm_site_left",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "missing palm_site_left",
+    "H1": "missing foot_site_left,foot_site_right,palm_site_left"
+   },
+   "scenarios": 3,
+   "scenarios_by_robot": {
+    "G1": 3
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots",
+    "contact_schedule+knots",
+    "servo_knots"
+   ],
+   "title": "Rise from lying face down to standing",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "Face-up, the first support change must come from the trunk/hips (sit-up or roll) before any limb can push the body up; P28 starts with the pushing surfaces already down.",
+   "family": "posture",
+   "file": "movement_discovery/tasks/posture/p29_supine_to_stand.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P29_supine_to_stand",
+   "integration_check": "2026-10-12 plant build: supine start settled on the world (pelvis z 0.08 m, tilt 86 deg, 1.6 s); no rollout (no representation starts from a non-standing posture yet).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "palm_site_right",
+    "palm_site_left",
+    "torque_control",
+    "floating_base",
+    "waist_pitch"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "missing palm_site_left",
+    "H1": "missing foot_site_left,foot_site_right,palm_site_left,waist_pitch"
+   },
+   "scenarios": 3,
+   "scenarios_by_robot": {
+    "G1": 3
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots",
+    "contact_schedule+knots",
+    "servo_knots"
+   ],
+   "title": "Rise from lying face up to standing",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "No rise at all: the whole-body angular momentum about the long axis must be generated against the floor by limb motion while the COM stays low (P28/P29 end standing).",
+   "family": "posture",
+   "file": "movement_discovery/tasks/posture/p30_ground_roll.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P30_ground_roll",
+   "integration_check": "2026-10-12 plant build: prone start settled on the world (pelvis z 0.15 m, tilt 87 deg, 0.4 s); no rollout (no representation starts from a non-standing posture yet).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "palm_site_right",
+    "palm_site_left",
+    "torque_control",
+    "floating_base",
+    "hip_roll"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "missing palm_site_left",
+    "H1": "missing foot_site_left,foot_site_right,palm_site_left"
+   },
+   "scenarios": 3,
+   "scenarios_by_robot": {
+    "G1": 3
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots",
+    "contact_schedule+knots",
+    "servo_knots"
+   ],
+   "title": "Roll on the ground to a commanded lying orientation",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "P26 ends on a seat (support transfers to the pelvis); here the feet stay the only support and the end state is held by the legs. P09's crouch is a means; here the low posture is the goal.",
+   "family": "posture",
+   "file": "movement_discovery/tasks/posture/p31_controlled_lowering.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P31_controlled_lowering",
+   "integration_check": "2026-10-12 plant build: canonical stance on the world, 0.0 s; no rollout (contact_schedule+knots needs a base-level effect mode).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots",
+    "contact_schedule+knots",
+    "servo_knots"
+   ],
+   "title": "Lower the body to a commanded height and hold",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "P21/P24 are reactive (external narrowing/loss of support); here the support change is voluntary and must be reversed, with no external disturbance.",
+   "family": "posture",
+   "file": "movement_discovery/tasks/posture/p32_support_transition.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P32_support_transition",
+   "integration_check": "2026-10-12 plant build: canonical stance on the world, 0.0 s; no rollout (contact_schedule+knots needs a base-level effect mode).",
+   "limitations": "",
+   "requires": [
+    "foot_site_left",
+    "foot_site_right",
+    "torque_control",
+    "floating_base",
+    "hip_roll",
+    "ankle_roll"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing foot_site_left,foot_site_right,ankle_roll"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "contact_schedule+knots",
+    "torque_knots"
+   ],
+   "title": "Both feet -> one foot (held) -> both feet",
+   "world": "world[b8aeacd21e88] terrain=flat"
+  },
+  {
+   "distinct_from": "P42 asks for a ballistic landing point (direction+speed coupled); this asks for speed inside a cone only.",
+   "family": "projection",
+   "file": "movement_discovery/tasks/projection/p41_max_release_speed.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P41_max_release_speed",
+   "integration_check": "2026-10-12 \u2014 capacity scenario (bank row recipe=capacity, tau_scale arm x0.5) through runner.check: demand carries tau_scale, EffectTask.caps = 0.5 on the 5 right-arm types (1.0 elsewhere), prior-only rollout value 0.887, achieved False, gates fired [OUT_OF_CONE] (27 s); baseline seed-0 check not run.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 18,
+   "scenarios_by_robot": {
+    "G1": 14,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Maximum feasible release speed of a held mass",
+   "world": "world[57442b75b550] bare"
+  },
+  {
+   "distinct_from": "P41 maximises speed in a cone; here speed and direction are coupled by a landing point (a slower, higher release can be the better one).",
+   "family": "projection",
+   "file": "movement_discovery/tasks/projection/p42_ballistic_target_delivery.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P42_ballistic_target_delivery",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0): release 3.0 m/s at h 0.69 m, landing error 3.55 m -> TARGET_MISSED + OUT_OF_CONE; 11 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 15,
+   "scenarios_by_robot": {
+    "G1": 11,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Ballistic delivery of a released mass to a ground target",
+   "world": "world[dfd78b68f691] surfaces=target_mark"
+  },
+  {
+   "distinct_from": "P42 scores a landing point; here a height constraint at an intermediate range binds the apex (a lob can beat a line drive that lands further).",
+   "family": "projection",
+   "file": "movement_discovery/tasks/projection/p43_projectile_clearance.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P43_projectile_clearance",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0): margin -4.3 m -> BLOCKED, LANDS_SHORT; 13 s.",
+   "limitations": "negative = blocked), achieved when the margin is >= 0 and the mass lands beyond the obstacle.",
+   "requires": [
+    "palm_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 15,
+   "scenarios_by_robot": {
+    "G1": 11,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Projectile clearance over an obstacle at a given range",
+   "world": "world[0e6c1a4fcdd4] surfaces=barrier"
+  },
+  {
+   "distinct_from": "P42's target is fixed; here the target moves during the wind-up and the flight, so release TIME and lead matter, not only the release vector.",
+   "family": "projection",
+   "file": "movement_discovery/tasks/projection/p44_moving_target_interception.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P44_moving_target_interception",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0): miss 3.4 m at t_meet 1.06 s -> TARGET_MISSED; 12 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 15,
+   "scenarios_by_robot": {
+    "G1": 11,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Interception of a moving target by a released mass",
+   "world": "world[82d018bb55a1] objects=launched_ball:ball(v0)"
+  },
+  {
+   "distinct_from": "P42 accepts any trajectory through the landing point; here the arrival velocity is constrained, which selects the high (lob) solution branch and caps speed.",
+   "family": "projection",
+   "file": "movement_discovery/tasks/projection/p45_targeted_landing_velocity.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P45_targeted_landing_velocity",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0): err 2.06 m, descent 42 deg, 6.3 m/s -> TARGET_MISSED, ARRIVAL_TOO_FLAT, ARRIVAL_TOO_FAST (+STANCE_LOST); 13 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 15,
+   "scenarios_by_robot": {
+    "G1": 11,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Landing on a target with a prescribed arrival angle and speed cap",
+   "world": "world[faa135849b2d] surfaces=target_mark"
+  },
+  {
+   "distinct_from": "P42 flies to the target; here the ball must reach the floor gently (bounce gate) and the floor's rolling resistance, not gravity, sets the range.",
+   "family": "projection",
+   "file": "movement_discovery/tasks/projection/p46_rolling_delivery.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P46_rolling_delivery",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0): impact vz -3.5 m/s -> NOT_ROLLED, err 16 m (the throw-like prior is exactly what the gate must exclude); 12 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 15,
+   "scenarios_by_robot": {
+    "G1": 11,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Rolling delivery of a ball released onto the floor",
+   "world": "world[58b9e0c4e046] surfaces=target_mark mu=0.022458411436171683"
+  },
+  {
+   "distinct_from": "P42 is a single free flight; here an inelastic rebound (restitution e) sits between release and landing, so the aim point is a reflection and speed is lost at the bounce.",
+   "family": "projection",
+   "file": "movement_discovery/tasks/projection/p47_rebound_delivery.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P47_rebound_delivery",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0, floor mode): one floor rebound modelled, landing err 1.03 m -> TARGET_MISSED; 15 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 17,
+   "scenarios_by_robot": {
+    "G1": 13,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Delivery to a target through one wall or floor rebound",
+   "world": "world[000476ae7a45] surfaces=target_mark"
+  },
+  {
+   "distinct_from": "P41 starts from the nominal stance; here the initial posture (a crouch) removes the usual leg-drive geometry, so the wind-up must be built from a different start state.",
+   "family": "projection",
+   "file": "movement_discovery/tasks/projection/p48_constrained_start_projection.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P48_constrained_start_projection",
+   "integration_check": "2026-10-12 prior-only rollout from the 'knees_bent' keyframe (seed 0): plant built (start knee 0.67 rad), reference built from the crouch, 2.2 m/s OUT_OF_CONE; 14 s.",
+   "limitations": "A seated/kneeling start is NOT offered on the MJX G1: its body geoms carry no collision, so a knee or pelvis cannot rest on anything (would need Capability.BODY_COLLISION).",
+   "requires": [
+    "palm_site_right",
+    "torque_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 18,
+   "scenarios_by_robot": {
+    "G1": 14,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "torque_knots+tracked_prior",
+    "torque_knots"
+   ],
+   "title": "Release speed in a cone from a constrained start posture",
+   "world": "world[57442b75b550] bare"
+  },
+  {
+   "distinct_from": "P36/P37 put the target where arm reach alone cannot (floor level / overhead) so legs or trunk must enter; here the target is in the arm's workspace and the question is the cheapest whole-body posture.",
+   "family": "reaching",
+   "file": "movement_discovery/tasks/reaching/p33_static_target_contact.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P33_static_target_contact",
+   "integration_check": "2026-10-12 prior-only servo rollout (bare plant, seed 0): FELL, STANCE_LOST, NOT_REACHED; gates fire. The reference ReachTask at z=0 is valid only for ~0.2 m reaches (probe: 0.2 m fwd valid, 0.3 m fwd +0.1 falls); the knot search is what it relies on. Re-checked 2026-10-12 (Plan runner, validity through physics.validity.classify): value -468.3, gates [ENERGY_CLOSURE,NONFOOT_CONTACT,STANCE_LOST,FEL",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "Static spatial target contact",
+   "world": "world[57442b75b550] bare"
+  },
+  {
+   "distinct_from": "P33's target waits; here the target position is a function of time, so arrival TIME (not only place) decides contact.",
+   "family": "reaching",
+   "file": "movement_discovery/tasks/reaching/p34_moving_target_contact.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P34_moving_target_contact",
+   "integration_check": "2026-10-12 prior-only rollout (table + rolling ball scene, seed 0): ball launched at t=0, robot FELL (reference fragility, see P33), NO_CONTACT fired with the ReachTask gates; 18 s. Re-checked 2026-10-12 after the scene moved to world.build (Plan runner): value -887.1, gates [NONFOOT_CONTACT,STANCE_LOST,FELL,NOT_REACHED,END_UNBALANCED,NO_CONTACT], 48 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "Moving target contact",
+   "world": "world[fe1d163c23c8] objects=launched_ball:ball surfaces=table"
+  },
+  {
+   "distinct_from": "P33's straight-line prior is admissible; here the direct path is blocked, so the arm must go over or around and the hold happens in a confined space.",
+   "family": "reaching",
+   "file": "movement_discovery/tasks/reaching/p35_obstacle_constrained_reach.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P35_obstacle_constrained_reach",
+   "integration_check": "2026-10-12 prior-only rollout (barrier scene, seed 0): OBSTACLE_HIT fired (geometric gate) alongside FELL/NOT_REACHED; 19 s.",
+   "limitations": "The palm, wrist and elbow must not enter the slab's inflated box at any time (OBSTACLE_HIT, graded by the deepest penetration, computed geometrically: the MJX G1 body carries no collision geoms, so the barrier cannot stop the arm physically;",
+   "requires": [
+    "palm_site_right",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "Obstacle-constrained reaching",
+   "world": "world[7206b7d2d78a] surfaces=barrier"
+  },
+  {
+   "distinct_from": "P33 stays in the arm's workspace; here the target is below the knees so the legs or trunk must lower the shoulder and the COM must stay over the feet while they do.",
+   "family": "reaching",
+   "file": "movement_discovery/tasks/reaching/p36_low_position_reach.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P36_low_position_reach",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0, target z 0.08-0.30): no fall, NOT_REACHED with dmin 0.51 m (the squat-on-demand prior stops short of floor level); 15 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "servo_control",
+    "floating_base",
+    "waist_pitch"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing waist_pitch"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "Low-position reaching (floor level)",
+   "world": "world[57442b75b550] bare"
+  },
+  {
+   "distinct_from": "P36 lowers the body; here the target is above the head, so shoulder elevation and trunk extension, not the legs, bound the reach and gravity loads the arm along its length.",
+   "family": "reaching",
+   "file": "movement_discovery/tasks/reaching/p37_high_position_reach.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P37_high_position_reach",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0, overhead target): FELL, NOT_REACHED dmin 0.11; gates fire; 20 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "servo_control",
+    "floating_base"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "High-position reaching (overhead)",
+   "world": "world[57442b75b550] bare"
+  },
+  {
+   "distinct_from": "P33 is a point goal; here the goal is a CURVE held in contact over seconds, so tracking error accumulates along the path and the stance must hold under a sustained lean.",
+   "family": "reaching",
+   "file": "movement_discovery/tasks/reaching/p38_continuous_path_tracing.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P38_continuous_path_tracing",
+   "integration_check": "2026-10-12 prior-only WipeTask rollout (stylus welded, table scene, seed 0): ran 32 s, coverage 0.0 with PATH_NOT_COVERED and TOOL_OFF_SURFACE; no fall.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "servo_control",
+    "floating_base",
+    "weld_grasp"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "Continuous path tracing on a surface",
+   "world": "world[0361c580fa7e] objects=stylus:ball surfaces=table"
+  },
+  {
+   "distinct_from": "P33 positions the palm itself; here the controlled point is at the end of a lever fixed to the hand, so wrist orientation errors are amplified by the rod length and the rod's mass loads the wrist.",
+   "family": "reaching",
+   "file": "movement_discovery/tasks/reaching/p39_tool_tip_positioning.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P39_tool_tip_positioning",
+   "integration_check": "2026-10-12 prior-only rollout (rod welded at the palm, seed 0): TIP_OFF fired with the base gates (FELL, NOT_REACHED); tip point and orientation items resolved; 22 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "servo_control",
+    "floating_base",
+    "weld_grasp"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "ok"
+   },
+   "scenarios": 8,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2,
+    "H1": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "Tool-tip positioning with a held rod",
+   "world": "world[127bd759c8aa] objects=tool:cylinder"
+  },
+  {
+   "distinct_from": "P33 fixes 3 position coordinates; here 5 (position + a pointing axis) are fixed, so the wrist and the elbow/shoulder redundancy are consumed by the orientation and a different body posture results.",
+   "family": "reaching",
+   "file": "movement_discovery/tasks/reaching/p40_oriented_end_effector_pose.py",
+   "has_demand": true,
+   "has_run": false,
+   "id": "P40_oriented_end_effector_pose",
+   "integration_check": "2026-10-12 prior-only rollout (seed 0): FELL, NOT_REACHED; orientation observer ran (ORIENT_OFF not reached because the hold never started); 11 s.",
+   "limitations": "",
+   "requires": [
+    "palm_site_right",
+    "servo_control",
+    "floating_base",
+    "wrist_3dof"
+   ],
+   "robots": {
+    "G1": "ok",
+    "G1H": "ok",
+    "H1": "missing wrist_3dof"
+   },
+   "scenarios": 6,
+   "scenarios_by_robot": {
+    "G1": 4,
+    "G1H": 2
+   },
+   "status": "source_implemented",
+   "strategy_space": [
+    "servo_knots"
+   ],
+   "title": "End-effector pose under orientation constraints",
+   "world": "world[57442b75b550] bare"
+  }
+ ],
+ "unsupported": {
+  "by_capability": {
+   "G1:finger_grasp": 1,
+   "G1H:palm_site_left": 6,
+   "G1H:two_hands": 2,
+   "H1:ankle_roll": 11,
+   "H1:finger_grasp": 1,
+   "H1:foot_site_left": 45,
+   "H1:foot_site_right": 47,
+   "H1:palm_site_left": 6,
+   "H1:two_hands": 2,
+   "H1:waist_pitch": 2,
+   "H1:wrist_3dof": 4
+  },
+  "by_robot": {
+   "G1": {
+    "P75_one_handed_capture": "missing finger_grasp"
+   },
+   "G1H": {
+    "P28_prone_to_stand": "missing palm_site_left",
+    "P29_supine_to_stand": "missing palm_site_left",
+    "P30_ground_roll": "missing palm_site_left",
+    "P69_two_handed_lift": "missing palm_site_left,two_hands",
+    "P76_two_handed_capture": "missing palm_site_left,two_hands",
+    "P85_auxiliary_support": "missing palm_site_left"
+   },
+   "H1": {
+    "P01_point_to_point": "missing foot_site_left,foot_site_right",
+    "P02_velocity_tracking": "missing foot_site_left,foot_site_right",
+    "P03_acceleration_to_velocity": "missing foot_site_left,foot_site_right",
+    "P04_controlled_stop": "missing foot_site_left,foot_site_right",
+    "P05_heading_change": "missing foot_site_left,foot_site_right",
+    "P06_curved_path": "missing foot_site_left,foot_site_right",
+    "P07_slope_traversal": "missing foot_site_left,foot_site_right,ankle_roll",
+    "P08_step_negotiation": "missing foot_site_left,foot_site_right",
+    "P09_max_vertical": "missing foot_site_left,foot_site_right",
+    "P10_apex_targeting": "missing foot_site_left,foot_site_right",
+    "P11_gap_crossing": "missing foot_site_left,foot_site_right",
+    "P12_lateral_jump": "missing foot_site_left,foot_site_right,ankle_roll",
+    "P13_aerial_reorientation": "missing foot_site_left,foot_site_right",
+    "P14_targeted_landing": "missing foot_site_left,foot_site_right",
+    "P15_repeated_hopping": "missing foot_site_left,foot_site_right",
+    "P16_airborne_contact": "missing foot_site_left,foot_site_right",
+    "P17_impulse_recovery": "missing foot_site_left,foot_site_right,ankle_roll",
+    "P18_sustained_loading": "missing foot_site_left,foot_site_right,ankle_roll",
+    "P19_slip_recovery": "missing foot_site_left,foot_site_right,ankle_roll",
+    "P20_trip_recovery": "missing foot_site_left,foot_site_right",
+    "P21_narrow_support": "missing foot_site_left,foot_site_right,ankle_roll",
+    "P22_moving_platform": "missing foot_site_left,foot_site_right,ankle_roll",
+    "P23_asymmetric_payload": "missing foot_site_left,foot_site_right",
+    "P24_partial_support_loss": "missing foot_site_left,foot_site_right,ankle_roll",
+    "P25_sit_to_stand": "missing foot_site_left,foot_site_right",
+    "P26_stand_to_sit": "missing foot_site_left,foot_site_right",
+    "P27_kneel_to_stand": "missing foot_site_left,foot_site_right",
+    "P28_prone_to_stand": "missing foot_site_left,foot_site_right,palm_site_left",
+    "P29_supine_to_stand": "missing foot_site_left,foot_site_right,palm_site_left,waist_pitch",
+    "P30_ground_roll": "missing foot_site_left,foot_site_right,palm_site_left",
+    "P31_controlled_lowering": "missing foot_site_left,foot_site_right",
+    "P32_support_transition": "missing foot_site_left,foot_site_right,ankle_roll",
+    "P36_low_position_reach": "missing waist_pitch",
+    "P40_oriented_end_effector_pose": "missing wrist_3dof",
+    "P52_foot_mediated_impact": "missing foot_site_right,ankle_roll",
+    "P64_controlled_torque_grasped": "missing wrist_3dof",
+    "P69_two_handed_lift": "missing palm_site_left,two_hands",
+    "P70_carry_along_path": "missing foot_site_left,foot_site_right",
+    "P71_payload_reorientation": "missing wrist_3dof",
+    "P74_arrest_rolling_object": "missing foot_site_right",
+    "P75_one_handed_capture": "missing finger_grasp,wrist_3dof",
+    "P76_two_handed_capture": "missing palm_site_left,two_hands",
+    "P81_low_clearance": "missing foot_site_left,foot_site_right",
+    "P82_narrow_corridor": "missing foot_site_left,foot_site_right",
+    "P83_step_over_barrier": "missing foot_site_left,foot_site_right",
+    "P84_irregular_footholds": "missing foot_site_left,foot_site_right,ankle_roll",
+    "P85_auxiliary_support": "missing foot_site_left,foot_site_right,palm_site_left",
+    "P86_constrained_opening": "missing foot_site_left,foot_site_right",
+    "P87_changing_friction": "missing foot_site_left,foot_site_right",
+    "P88_moving_obstacles": "missing foot_site_left,foot_site_right",
+    "P89_approach_open_door_pass": "missing foot_site_left,foot_site_right",
+    "P92_rise_move_contact": "missing foot_site_left,foot_site_right",
+    "P93_jump_interact_land": "missing foot_site_left,foot_site_right",
+    "P95_carry_negotiate_obstacle": "missing foot_site_left,foot_site_right"
+   }
+  },
+  "counts": {
+   "G1": 1,
+   "G1H": 6,
+   "H1": 54
+  }
+ }
+}

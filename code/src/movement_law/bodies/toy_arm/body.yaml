@@ -1,0 +1,20 @@
+schema: movement-law/body-spec/v1
+name: toy_arm
+model:
+  mjcf: model.xml
+  license: Apache-2.0 (own work, see LICENSE)
+  floor_geom: floor
+base: {type: fixed, root_body: base, attitude_body: base}
+support: {mode: fixed_base, contacts: []}
+end_effectors:
+  gripper:
+    kind: parallel_jaw
+    body: palm
+    site: grip
+    closing_actuators: [finger_l, finger_r]
+    open: {finger_l: 0.012, finger_r: 0.012}
+    close: {finger_l: -0.028, finger_r: -0.028}
+keyframes: [home]
+actuators: []          # every limit is derived from the MJCF (forcerange); nothing cited, nothing tuned
+sim: {dt_opt: 0.001, dt_check: 0.0005}
+tuned: {}

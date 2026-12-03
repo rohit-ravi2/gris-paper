@@ -1,0 +1,147 @@
+# wonik_allegro_right: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: wonik_allegro_right
+category: hand
+model:
+  mjcf: ../../../models/menagerie/wonik_allegro/scene_right.xml
+  menagerie_folder: wonik_allegro
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'BSD-2-Clause (Copyright (c) 2016, SimLab); see models/LICENSES.md; FLAGS: 2-clause text (no non-endorsement clause); permissive'
+  floor_geom: floor
+base:
+  type: mounted
+  root_body: palm
+  mount:
+    joints:
+    - h5_base_0
+    - h5_base_1
+    - h5_base_2
+    - h5_base_3
+    - h5_base_4
+    - h5_base_5
+    rating:
+      slide: 200.0
+      hinge: 50.0
+      src: engine/second_hand.py BASE_RATING (H5b A1), added by the adapter
+      tag: DECLARED
+    note: 3 slides + 3 hinges on the root body, added by bodyspec.adapters (not in the MJCF)
+support:
+  mode: mounted
+keyframes: []
+end_effectors:
+  hand:
+    kind: dex_hand
+    body: palm
+    distal:
+      thumb: th_tip
+      index: ff_tip
+      middle: mf_tip
+      ring: rf_tip
+smoke:
+  expect: hold
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: 16 position servos, no declared force limit. Scene includes a free object.
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/wonik_allegro_right/body.yaml
+actuators:
+- name: ffa0
+  rated_torque:
+    value: 0.7
+    tag: DECLARED
+    src: allegrohand.com Allegro Hand V4 product spec 'Max. Torque 0.70 (Nm)' (fetched 2026-11-23); the Menagerie README does not state the hand version, so V4 is
+      an assumption. Amendment 2026-11-23 (before any hand rollout)
+- name: ffa1
+  rated_torque:
+    value: 0.7
+    tag: DECLARED
+    src: allegrohand.com Allegro Hand V4 product spec 'Max. Torque 0.70 (Nm)' (fetched 2026-11-23); the Menagerie README does not state the hand version, so V4 is
+      an assumption. Amendment 2026-11-23 (before any hand rollout)
+- name: ffa2
+  rated_torque:
+    value: 0.7
+    tag: DECLARED
+    src: allegrohand.com Allegro Hand V4 product spec 'Max. Torque 0.70 (Nm)' (fetched 2026-11-23); the Menagerie README does not state the hand version, so V4 is
+      an assumption. Amendment 2026-11-23 (before any hand rollout)
+- name: ffa3
+  rated_torque:
+    value: 0.7
+    tag: DECLARED
+    src: allegrohand.com Allegro Hand V4 product spec 'Max. Torque 0.70 (Nm)' (fetched 2026-11-23); the Menagerie README does not state the hand version, so V4 is
+      an assumption. Amendment 2026-11-23 (before any hand rollout)
+- name: mfa0
+  rated_torque:
+    value: 0.7
+    tag: DECLARED
+    src: allegrohand.com Allegro Hand V4 product spec 'Max. Torque 0.70 (Nm)' (fetched 2026-11-23); the Menagerie README does not state the hand version, so V4 is
+      an assumption. Amendment 2026-11-23 (before any hand rollout)
+- name: mfa1
+  rated_torque:
+    value: 0.7
+    tag: DECLARED
+    src: allegrohand.com Allegro Hand V4 product spec 'Max. Torque 0.70 (Nm)' (fetched 2026-11-23); the Menagerie README does not state the hand version, so V4 is
+      an assumption. Amendment 2026-11-23 (before any hand rollout)
+- name: mfa2
+  rated_torque:
+    value: 0.7
+    tag: DECLARED
+    src: allegrohand.com Allegro Hand V4 product spec 'Max. Torque 0.70 (Nm)' (fetched 2026-11-23); the Menagerie README does not state the hand version, so V4 is
+      an assumption. Amendment 2026-11-23 (before any hand rollout)
+- name: mfa3
+  rated_torque:
+    value: 0.7
+    tag: DECLARED
+    src: allegrohand.com Allegro Hand V4 product spec 'Max. Torque 0.70 (Nm)' (fetched 2026-11-23); the Menagerie README does not state the hand version, so V4 is
+      an assumption. Amendment 2026-11-23 (before any hand rollout)
+- name: rfa0
+  rated_torque:
+    value: 0.7
+    tag: DECLARED
+    src: allegrohand.com Allegro Hand V4 product spec 'Max. Torque 0.70 (Nm)' (fetched 2026-11-23); the Menagerie README does not state the hand version, so V4 is
+      an assumption. Amendment 2026-11-23 (before any hand rollout)
+- name: rfa1
+  rated_torque:
+    value: 0.7
+    tag: DECLARED
+    src: allegrohand.com Allegro Hand V4 product spec 'Max. Torque 0.70 (Nm)' (fetched 2026-11-23); the Menagerie README does not state the hand version, so V4 is
+      an assumption. Amendment 2026-11-23 (before any hand rollout)
+- name: rfa2
+  rated_torque:
+    value: 0.7
+    tag: DECLARED
+    src: allegrohand.com Allegro Hand V4 product spec 'Max. Torque 0.70 (Nm)' (fetched 2026-11-23); the Menagerie README does not state the hand version, so V4 is
+      an assumption. Amendment 2026-11-23 (before any hand rollout)
+- name: rfa3
+  rated_torque:
+    value: 0.7
+    tag: DECLARED
+    src: allegrohand.com Allegro Hand V4 product spec 'Max. Torque 0.70 (Nm)' (fetched 2026-11-23); the Menagerie README does not state the hand version, so V4 is
+      an assumption. Amendment 2026-11-23 (before any hand rollout)
+- name: tha0
+  rated_torque:
+    value: 0.7
+    tag: DECLARED
+    src: allegrohand.com Allegro Hand V4 product spec 'Max. Torque 0.70 (Nm)' (fetched 2026-11-23); the Menagerie README does not state the hand version, so V4 is
+      an assumption. Amendment 2026-11-23 (before any hand rollout)
+- name: tha1
+  rated_torque:
+    value: 0.7
+    tag: DECLARED
+    src: allegrohand.com Allegro Hand V4 product spec 'Max. Torque 0.70 (Nm)' (fetched 2026-11-23); the Menagerie README does not state the hand version, so V4 is
+      an assumption. Amendment 2026-11-23 (before any hand rollout)
+- name: tha2
+  rated_torque:
+    value: 0.7
+    tag: DECLARED
+    src: allegrohand.com Allegro Hand V4 product spec 'Max. Torque 0.70 (Nm)' (fetched 2026-11-23); the Menagerie README does not state the hand version, so V4 is
+      an assumption. Amendment 2026-11-23 (before any hand rollout)
+- name: tha3
+  rated_torque:
+    value: 0.7
+    tag: DECLARED
+    src: allegrohand.com Allegro Hand V4 product spec 'Max. Torque 0.70 (Nm)' (fetched 2026-11-23); the Menagerie README does not state the hand version, so V4 is
+      an assumption. Amendment 2026-11-23 (before any hand rollout)
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative, mount A1, 16 actuator rows
+rated_speed_status: 'UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off'

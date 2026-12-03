@@ -1,0 +1,69 @@
+# universal_robots_ur10e: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: universal_robots_ur10e
+category: arm
+model:
+  mjcf: ../../../models/menagerie/universal_robots_ur10e/scene.xml
+  menagerie_folder: universal_robots_ur10e
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'BSD-3-Clause (Copyright 2018 ROS Industrial Consortium); see models/LICENSES.md; FLAGS: vendor trademark in name: use nominatively only'
+  floor_geom: floor
+base:
+  type: fixed
+  root_body: base
+support:
+  mode: fixed_base
+keyframes:
+- home
+end_effectors:
+  flange:
+    kind: tool
+    body: wrist_3_link
+    site: attachment_site
+smoke:
+  expect: hold
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/universal_robots_ur10e/body.yaml
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
+actuators:
+- name: elbow_joint
+  rated_speed:
+    value: 3.141593
+    tag: CITED
+    src: UniversalRobots/Universal_Robots_ROS2_Description@0eb1a861f7772fceb38510d90fa2f98ec668070c:config/ur10e/joint_limits.yaml joint 'elbow_joint' max_velocity;
+      file sha256 de6b27680ef8ca89; fetched 2026-11-23
+- name: shoulder_lift_joint
+  rated_speed:
+    value: 2.094395
+    tag: CITED
+    src: UniversalRobots/Universal_Robots_ROS2_Description@0eb1a861f7772fceb38510d90fa2f98ec668070c:config/ur10e/joint_limits.yaml joint 'shoulder_lift_joint' max_velocity;
+      file sha256 de6b27680ef8ca89; fetched 2026-11-23
+- name: shoulder_pan_joint
+  rated_speed:
+    value: 2.094395
+    tag: CITED
+    src: UniversalRobots/Universal_Robots_ROS2_Description@0eb1a861f7772fceb38510d90fa2f98ec668070c:config/ur10e/joint_limits.yaml joint 'shoulder_pan_joint' max_velocity;
+      file sha256 de6b27680ef8ca89; fetched 2026-11-23
+- name: wrist_1_joint
+  rated_speed:
+    value: 3.141593
+    tag: CITED
+    src: UniversalRobots/Universal_Robots_ROS2_Description@0eb1a861f7772fceb38510d90fa2f98ec668070c:config/ur10e/joint_limits.yaml joint 'wrist_1_joint' max_velocity;
+      file sha256 de6b27680ef8ca89; fetched 2026-11-23
+- name: wrist_2_joint
+  rated_speed:
+    value: 3.141593
+    tag: CITED
+    src: UniversalRobots/Universal_Robots_ROS2_Description@0eb1a861f7772fceb38510d90fa2f98ec668070c:config/ur10e/joint_limits.yaml joint 'wrist_2_joint' max_velocity;
+      file sha256 de6b27680ef8ca89; fetched 2026-11-23
+- name: wrist_3_joint
+  rated_speed:
+    value: 3.141593
+    tag: CITED
+    src: UniversalRobots/Universal_Robots_ROS2_Description@0eb1a861f7772fceb38510d90fa2f98ec668070c:config/ur10e/joint_limits.yaml joint 'wrist_3_joint' max_velocity;
+      file sha256 de6b27680ef8ca89; fetched 2026-11-23
+rated_speed_status: CITED 6/6 actuated joints (UniversalRobots/Universal_Robots_ROS2_Description)

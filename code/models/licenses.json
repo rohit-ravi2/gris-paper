@@ -1,0 +1,783 @@
+{
+ "commit": "370c43965323c0944b433b202aac5058b5f907a9",
+ "date": "2026-11-10T14:14:23-06:00",
+ "rows": [
+  {
+   "folder": "agilex_piper",
+   "category": "Arms",
+   "names": "AgileX PiPER",
+   "license": "MIT",
+   "declared": "MIT",
+   "copyright": "Copyright (c) 2024 RosenYin",
+   "mujoco_min": "2.3.4",
+   "flags": []
+  },
+  {
+   "folder": "agility_cassie",
+   "category": "Bipeds",
+   "names": "Agility Cassie",
+   "license": "MIT",
+   "declared": "MIT",
+   "copyright": "Copyright (c) 2022 Agility Robotics",
+   "mujoco_min": "2.2.2",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "aloha",
+   "category": "Dual Arms",
+   "names": "ALOHA",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2023, Trossen Robotics",
+   "mujoco_min": "3.1.1",
+   "flags": []
+  },
+  {
+   "folder": "anybotics_anymal_b",
+   "category": "Quadrupeds",
+   "names": "ANYmal B",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright 2019, ANYbotics AG.",
+   "mujoco_min": "2.2.2",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "anybotics_anymal_c",
+   "category": "Quadrupeds",
+   "names": "ANYmal C",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright 2020, ANYbotics AG.",
+   "mujoco_min": "2.2.2",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "apptronik_apollo",
+   "category": "Humanoids",
+   "names": "Apptronik Apollo",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "Copyright [2024] [Apptronik]",
+   "mujoco_min": "3.0.0",
+   "flags": [
+    "LICENSE header reads 'Copyright [2024] [Apptronik]' (template brackets); Apache-2.0 otherwise clear.",
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "arx_l5",
+   "category": "Arms",
+   "names": "ARX L5",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2023-2025, ARXrobotics",
+   "mujoco_min": "3.1.3",
+   "flags": []
+  },
+  {
+   "folder": "berkeley_humanoid",
+   "category": "Humanoids",
+   "names": "Berkeley Humanoid",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2024 Hybrid Robotics",
+   "mujoco_min": "2.3.4",
+   "flags": []
+  },
+  {
+   "folder": "bitcraze_crazyflie_2",
+   "category": "Drones",
+   "names": "Bitcraze Crazyflie 2",
+   "license": "MIT",
+   "declared": "MIT",
+   "copyright": "Copyright (c) 2024 whoenig",
+   "mujoco_min": "2.2.2",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "booster_t1",
+   "category": "Humanoids",
+   "names": "Booster T1",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "2.3.4",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "boston_dynamics_spot",
+   "category": "Quadrupeds",
+   "names": "Boston Dynamics Spot",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2021, Clearpath Robotics Inc.",
+   "mujoco_min": "3.1.3",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "dynamixel_2r",
+   "category": "Arms",
+   "names": "Dynamixel 2R",
+   "license": "MIT",
+   "declared": "MIT",
+   "copyright": "Copyright (c) <2024-2099> Marc Duclusaud and Gr\u00e9goire Passault",
+   "mujoco_min": "",
+   "flags": []
+  },
+  {
+   "folder": "fanuc_crx5ia",
+   "category": "(not in gallery)",
+   "names": "",
+   "license": "Apache-2.0",
+   "declared": "",
+   "copyright": "This model is released under an Apache-2.0 License. The URDF, meshes, and inertial parameters are \u00a9 2025\u20132026 FANUC CORPORATION and FANUC America Corporation, released under Apache-2.0 in FANUC-CORPORATION/fanuc_descript",
+   "mujoco_min": "3.1.3",
+   "flags": []
+  },
+  {
+   "folder": "flexiv_rizon4",
+   "category": "Arms",
+   "names": "Flexiv Robotics Rizon4",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "3.1.3",
+   "flags": []
+  },
+  {
+   "folder": "flexiv_rizon4s",
+   "category": "Arms",
+   "names": "Flexiv Robotics Rizon4S",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "Copyright 2026 Flexiv Robotics",
+   "mujoco_min": "3.1.3",
+   "flags": []
+  },
+  {
+   "folder": "flybody",
+   "category": "Biomechanical",
+   "names": "Flybody",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "2.2.2",
+   "flags": []
+  },
+  {
+   "folder": "fourier_n1",
+   "category": "Humanoids",
+   "names": "Fourier N1",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "2.2.2",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "franka_emika_panda",
+   "category": "Arms / End-effectors",
+   "names": "Franka Emika Panda / Panda Gripper",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "2.3.3",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "franka_fr3",
+   "category": "Arms",
+   "names": "Franka Robotics FR3",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "3.1.3",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "franka_fr3_duo",
+   "category": "(not in gallery)",
+   "names": "",
+   "license": "Apache-2.0",
+   "declared": "",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "3.1.3",
+   "flags": []
+  },
+  {
+   "folder": "franka_fr3_v2",
+   "category": "Arms",
+   "names": "Franka Robotics FR3 v2",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "3.1.3",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "google_barkour_v0",
+   "category": "Quadrupeds",
+   "names": "Google Barkour v0",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "Copyright 2023 DeepMind Technologies Limited. This model is released under an Apache-2.0 License.",
+   "mujoco_min": "2.2.2",
+   "flags": []
+  },
+  {
+   "folder": "google_barkour_vb",
+   "category": "Quadrupeds",
+   "names": "Google Barkour vB",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "Copyright 2023 DeepMind Technologies Limited. This model is released under an Apache-2.0 License.",
+   "mujoco_min": "3.0.0",
+   "flags": []
+  },
+  {
+   "folder": "google_robot",
+   "category": "Mobile Manipulators",
+   "names": "Google Robot",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "2.3.3",
+   "flags": []
+  },
+  {
+   "folder": "hello_robot_stretch",
+   "category": "Mobile Manipulators",
+   "names": "Hello Robot Stretch 2",
+   "license": "BSD-3-Clause-Clear",
+   "declared": "BSD-3-Clause-Clear",
+   "copyright": "Copyright (c) 2022 Hello Robot Inc.",
+   "mujoco_min": "3.3.0",
+   "flags": [
+    "README needs MuJoCo >= 3.3.0 (repo pins 3.2.7)",
+    "Clear BSD: explicitly NO patent grant",
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "hello_robot_stretch_3",
+   "category": "Mobile Manipulators",
+   "names": "Hello Robot Stretch 3",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "Copyright (c) 2020-2024, Hello Robot Inc.",
+   "mujoco_min": "3.3.0",
+   "flags": [
+    "README needs MuJoCo >= 3.3.0 (repo pins 3.2.7)",
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "i2rt_yam",
+   "category": "Arms",
+   "names": "Yet Another Manipulator (YAM)",
+   "license": "MIT",
+   "declared": "MIT",
+   "copyright": "Copyright (c) 2025 i2rt robotics",
+   "mujoco_min": "3.2.0",
+   "flags": []
+  },
+  {
+   "folder": "iit_softfoot",
+   "category": "Biomechanical",
+   "names": "IIT SoftFoot",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2024, Istituto Italiano di Tecnologia",
+   "mujoco_min": "3.2.0",
+   "flags": []
+  },
+  {
+   "folder": "kinova_gen3",
+   "category": "Arms",
+   "names": "Kinova Gen3",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2018, Kinova inc.",
+   "mujoco_min": "2.3.3",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "kuka_iiwa_14",
+   "category": "Arms",
+   "names": "KUKA LBR iiwa 14",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright 2012-2022 Robot Locomotion Group @ CSAIL",
+   "mujoco_min": "2.3.3",
+   "flags": [
+    "BSD-3 text inherited from Drake (Robot Locomotion Group @ CSAIL), not from KUKA; keep the Drake notice."
+   ]
+  },
+  {
+   "folder": "leap_hand",
+   "category": "End-effectors",
+   "names": "Leap Hand",
+   "license": "MIT",
+   "declared": "MIT",
+   "copyright": "Copyright 2023 Ananye Agarwal",
+   "mujoco_min": "3.1.3",
+   "flags": []
+  },
+  {
+   "folder": "low_cost_robot_arm",
+   "category": "Arms",
+   "names": "Low-Cost Robot Arm",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "3.1.6",
+   "flags": []
+  },
+  {
+   "folder": "ms_human_700",
+   "category": "Biomechanical",
+   "names": "MS-Human-700",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "3.2.6",
+   "flags": []
+  },
+  {
+   "folder": "pal_talos",
+   "category": "Humanoids",
+   "names": "TALOS",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "2.2.2",
+   "flags": []
+  },
+  {
+   "folder": "pal_tiago",
+   "category": "Mobile Manipulators",
+   "names": "TIAGo",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "2.2.2",
+   "flags": []
+  },
+  {
+   "folder": "pal_tiago_dual",
+   "category": "Mobile Manipulators",
+   "names": "TIAGo++",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "2.2.2",
+   "flags": []
+  },
+  {
+   "folder": "pndbotics_adam_lite",
+   "category": "Humanoids",
+   "names": "PNDbotics Adam_lite",
+   "license": "MIT",
+   "declared": "MIT",
+   "copyright": "Copyright (c) 2023 pndrobotics",
+   "mujoco_min": "2.3.3",
+   "flags": []
+  },
+  {
+   "folder": "rainbow_robotics_rby1",
+   "category": "Mobile Manipulators",
+   "names": "Rainbow Robotics RBY1",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "Copyright 2024 Rainbow Robotics",
+   "mujoco_min": "",
+   "flags": []
+  },
+  {
+   "folder": "realsense_d435i",
+   "category": "Miscellaneous",
+   "names": "Realsense D435i",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "Copyright 2023 Intel Corporation. All Rights Reserved.",
+   "mujoco_min": "2.2.2",
+   "flags": []
+  },
+  {
+   "folder": "rethink_robotics_sawyer",
+   "category": "Arms",
+   "names": "Rethink Robotics Sawyer",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "Copyright (c) 2013-2018, Rethink Robotics Inc.",
+   "mujoco_min": "2.3.3",
+   "flags": []
+  },
+  {
+   "folder": "robot_soccer_kit",
+   "category": "Mobile Bases",
+   "names": "Robot soccer kit omnidirectional",
+   "license": "MIT",
+   "declared": "MIT",
+   "copyright": "Copyright 2019-2099 Rhoban Team <Gr\u00e9goire Passault>",
+   "mujoco_min": "",
+   "flags": []
+  },
+  {
+   "folder": "robotiq_2f85",
+   "category": "End-effectors",
+   "names": "Robotiq 2F-85",
+   "license": "BSD-2-Clause",
+   "declared": "BSD-2-Clause",
+   "copyright": "Copyright (c) 2013, ROS-Industrial",
+   "mujoco_min": "2.2.2",
+   "flags": [
+    "2-clause text (no non-endorsement clause); permissive"
+   ]
+  },
+  {
+   "folder": "robotiq_2f85_v4",
+   "category": "End-effectors",
+   "names": "Robotiq 2F-85 v4",
+   "license": "BSD-2-Clause",
+   "declared": "BSD-2-Clause",
+   "copyright": "Copyright (c) 2013, ROS-Industrial",
+   "mujoco_min": "2.2.2",
+   "flags": [
+    "2-clause text (no non-endorsement clause); permissive"
+   ]
+  },
+  {
+   "folder": "robotis_omy_3m",
+   "category": "Arms",
+   "names": "ROBOTIS OMY-3M",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "2.3.3",
+   "flags": []
+  },
+  {
+   "folder": "robotis_op3",
+   "category": "Humanoids",
+   "names": "Robotis OP3",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "2.2.2",
+   "flags": []
+  },
+  {
+   "folder": "robotstudio_so101",
+   "category": "Arms",
+   "names": "The Robot Studio SO101",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under the Apache License 2.0.",
+   "mujoco_min": "3.1.3",
+   "flags": []
+  },
+  {
+   "folder": "seeed_rebot_devarm",
+   "category": "Arms",
+   "names": "Seeed Studio reBot DevArm",
+   "license": "MIT",
+   "declared": "MIT",
+   "copyright": "Copyright (c) 2026 Seeed Studio",
+   "mujoco_min": "3.2.0",
+   "flags": []
+  },
+  {
+   "folder": "shadow_dexee",
+   "category": "End-effectors",
+   "names": "Shadow DEX-EE Hand",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "Copyright 2022 Shadow Robot Company Ltd",
+   "mujoco_min": "3.1.7",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "shadow_hand",
+   "category": "End-effectors",
+   "names": "Shadow Hand E3M5",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "Copyright 2022 Shadow Robot Company Ltd",
+   "mujoco_min": "2.2.2",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "sharpa_wave",
+   "category": "End-effectors",
+   "names": "Sharpa Wave",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "Copyright 2025 Sharpa Group",
+   "mujoco_min": "3.1.6",
+   "flags": []
+  },
+  {
+   "folder": "skydio_x2",
+   "category": "Drones",
+   "names": "Skydio X2",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "Copyright 2022 Shadow Robot Company Ltd",
+   "mujoco_min": "2.2.2",
+   "flags": [
+    "UNCLEAR attribution: LICENSE copyright line names Shadow Robot Company Ltd for a Skydio X2 model (upstream copy-paste?); license itself is Apache-2.0. Confirm holder before redistributing.",
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "stanford_tidybot",
+   "category": "Mobile Manipulators",
+   "names": "Stanford TidyBot",
+   "license": "MIT",
+   "declared": "MIT",
+   "copyright": "Copyright (c) 2024 Stanford Interactive Perception and Robot Learning Lab",
+   "mujoco_min": "3.1.0",
+   "flags": []
+  },
+  {
+   "folder": "tetheria_aero_hand_open",
+   "category": "End-effectors",
+   "names": "Tetheria Aero Hand Open",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "Copyright 2025 TetherIA Inc.",
+   "mujoco_min": "",
+   "flags": []
+  },
+  {
+   "folder": "toddlerbot_2xc",
+   "category": "Humanoids",
+   "names": "ToddlerBot 2XC",
+   "license": "MIT",
+   "declared": "MIT",
+   "copyright": "Copyright (c) 2023 Haochen Shi",
+   "mujoco_min": "2.3.3",
+   "flags": []
+  },
+  {
+   "folder": "toddlerbot_2xm",
+   "category": "Humanoids",
+   "names": "ToddlerBot 2XM",
+   "license": "MIT",
+   "declared": "MIT",
+   "copyright": "Copyright (c) 2023 Haochen Shi",
+   "mujoco_min": "2.3.3",
+   "flags": []
+  },
+  {
+   "folder": "trossen_vx300s",
+   "category": "Arms",
+   "names": "ViperX 300 6DOF",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2023, Trossen Robotics",
+   "mujoco_min": "2.2.2",
+   "flags": []
+  },
+  {
+   "folder": "trossen_wx250s",
+   "category": "Arms",
+   "names": "WidowX 250 6DOF",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2023, Trossen Robotics",
+   "mujoco_min": "3.1.6",
+   "flags": []
+  },
+  {
+   "folder": "trossen_wxai",
+   "category": "Arms",
+   "names": "Trossen WXAI",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2025, Trossen Robotics",
+   "mujoco_min": "2.2.2",
+   "flags": []
+  },
+  {
+   "folder": "trs_so_arm100",
+   "category": "Arms",
+   "names": "Standard Open Arm-100 5DOF - Version 1.3",
+   "license": "Apache-2.0",
+   "declared": "Apache-2.0",
+   "copyright": "This model is released under an Apache-2.0 License.",
+   "mujoco_min": "3.1.6",
+   "flags": []
+  },
+  {
+   "folder": "ufactory_lite6",
+   "category": "Arms",
+   "names": "Lite 6",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2018, UFACTORY Inc.",
+   "mujoco_min": "3.1.0",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "ufactory_xarm7",
+   "category": "Arms / End-effectors",
+   "names": "xArm7 / xarm7 Gripper",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2018, UFACTORY Inc.",
+   "mujoco_min": "2.3.3",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "umi_gripper",
+   "category": "End-effectors",
+   "names": "UMI-Gripper",
+   "license": "MIT",
+   "declared": "MIT",
+   "copyright": "Copyright (c) 2023 Columbia Artificial Intelligence and Robotics Lab",
+   "mujoco_min": "2.2.2",
+   "flags": []
+  },
+  {
+   "folder": "unitree_a1",
+   "category": "Quadrupeds",
+   "names": "Unitree A1",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+   "mujoco_min": "2.2.2",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "unitree_g1",
+   "category": "Humanoids",
+   "names": "Unitree G1",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2016-2023 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+   "mujoco_min": "2.3.4",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "unitree_go1",
+   "category": "Quadrupeds",
+   "names": "Unitree Go1",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+   "mujoco_min": "2.2.2",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "unitree_go2",
+   "category": "Quadrupeds",
+   "names": "Unitree Go2",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+   "mujoco_min": "2.2.2",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "unitree_h1",
+   "category": "Humanoids",
+   "names": "Unitree H1",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2016-2023 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+   "mujoco_min": "2.2.2",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "unitree_z1",
+   "category": "Arms",
+   "names": "Unitree Z1",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+   "mujoco_min": "2.3.3",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "universal_robots_ur10e",
+   "category": "Arms",
+   "names": "Universal Robots UR10e",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright 2018 ROS Industrial Consortium",
+   "mujoco_min": "2.3.3",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "universal_robots_ur5e",
+   "category": "Arms",
+   "names": "Universal Robots UR5e",
+   "license": "BSD-3-Clause",
+   "declared": "BSD-3-Clause",
+   "copyright": "Copyright 2018 ROS Industrial Consortium",
+   "mujoco_min": "2.3.3",
+   "flags": [
+    "vendor trademark in name: use nominatively only"
+   ]
+  },
+  {
+   "folder": "wonik_allegro",
+   "category": "End-effectors",
+   "names": "Allegro Hand V3",
+   "license": "BSD-2-Clause",
+   "declared": "BSD-2-Clause",
+   "copyright": "Copyright (c) 2016, SimLab",
+   "mujoco_min": "2.2.2",
+   "flags": [
+    "2-clause text (no non-endorsement clause); permissive"
+   ]
+  }
+ ]
+}

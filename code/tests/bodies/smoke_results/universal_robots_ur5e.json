@@ -1,0 +1,60 @@
+{
+ "body": "universal_robots_ur5e",
+ "category": "arm",
+ "mjcf": "models/menagerie/universal_robots_ur5e/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "hold",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "fixed",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "position": 6
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.01,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 1.0,
+   "z_start": 0.0,
+   "z_end": 0.0,
+   "root_disp": 0.0,
+   "qvel_inf": 0.00026136324506432297,
+   "effort_max": 0.10778039534633232,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 6,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.07,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 1.0,
+   "z_start": 0.0,
+   "z_end": 0.0,
+   "root_disp": 0.0,
+   "qvel_inf": 0.0002624490428448558,
+   "effort_max": 0.10777403924863696,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 6,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

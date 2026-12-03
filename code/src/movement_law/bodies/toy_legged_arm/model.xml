@@ -1,0 +1,120 @@
+<mujoco model="toy_legged_arm">
+  <!-- toy_quad3 (12-DoF point-foot quadruped, torque motors) carrying a light 4-DoF arm with a parallel jaw on the trunk. Written for movement_law (Apache-2.0). -->
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.001" integrator="implicitfast"/>
+  <default>
+    <joint damping="0.2" armature="0.01"/>
+    <geom contype="1" conaffinity="1" friction="1.0 0.02 0.001" solref="0.004 1"/>
+  </default>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="5 5 0.1" rgba=".85 .85 .85 1"/>
+    <body name="trunk" pos="0 0 0.2696">
+      <freejoint name="root"/>
+      <geom type="box" size="0.22 0.1 0.04" mass="5.0" rgba=".3 .35 .5 1"/>
+      <site name="imu" pos="0 0 0" size="0.01"/>
+      <body name="fl_thigh" pos="0.18 0.12 0">
+        <joint name="fl_abd" axis="1 0 0" range="-0.8 0.8"/>
+        <joint name="fl_hip" axis="0 1 0" range="-1.6 1.6"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.02" mass="0.4" rgba=".6 .3 .2 1"/>
+        <body name="fl_shank" pos="0 0 -0.15">
+          <joint name="fl_knee" axis="0 1 0" range="-2.6 0.0"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.016" mass="0.2" rgba=".7 .5 .3 1"/>
+          <body name="fl_foot" pos="0 0 -0.15">
+            <geom name="fl_foot" type="sphere" size="0.02" mass="0.05" friction="1.0 0.02 0.001" rgba=".1 .1 .1 1"/>
+          </body>
+        </body>
+      </body>
+      <body name="fr_thigh" pos="0.18 -0.12 0">
+        <joint name="fr_abd" axis="1 0 0" range="-0.8 0.8"/>
+        <joint name="fr_hip" axis="0 1 0" range="-1.6 1.6"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.02" mass="0.4" rgba=".6 .3 .2 1"/>
+        <body name="fr_shank" pos="0 0 -0.15">
+          <joint name="fr_knee" axis="0 1 0" range="-2.6 0.0"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.016" mass="0.2" rgba=".7 .5 .3 1"/>
+          <body name="fr_foot" pos="0 0 -0.15">
+            <geom name="fr_foot" type="sphere" size="0.02" mass="0.05" friction="1.0 0.02 0.001" rgba=".1 .1 .1 1"/>
+          </body>
+        </body>
+      </body>
+      <body name="hl_thigh" pos="-0.18 0.12 0">
+        <joint name="hl_abd" axis="1 0 0" range="-0.8 0.8"/>
+        <joint name="hl_hip" axis="0 1 0" range="-1.6 1.6"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.02" mass="0.4" rgba=".6 .3 .2 1"/>
+        <body name="hl_shank" pos="0 0 -0.15">
+          <joint name="hl_knee" axis="0 1 0" range="-2.6 0.0"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.016" mass="0.2" rgba=".7 .5 .3 1"/>
+          <body name="hl_foot" pos="0 0 -0.15">
+            <geom name="hl_foot" type="sphere" size="0.02" mass="0.05" friction="1.0 0.02 0.001" rgba=".1 .1 .1 1"/>
+          </body>
+        </body>
+      </body>
+      <body name="hr_thigh" pos="-0.18 -0.12 0">
+        <joint name="hr_abd" axis="1 0 0" range="-0.8 0.8"/>
+        <joint name="hr_hip" axis="0 1 0" range="-1.6 1.6"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.02" mass="0.4" rgba=".6 .3 .2 1"/>
+        <body name="hr_shank" pos="0 0 -0.15">
+          <joint name="hr_knee" axis="0 1 0" range="-2.6 0.0"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.15" size="0.016" mass="0.2" rgba=".7 .5 .3 1"/>
+          <body name="hr_foot" pos="0 0 -0.15">
+            <geom name="hr_foot" type="sphere" size="0.02" mass="0.05" friction="1.0 0.02 0.001" rgba=".1 .1 .1 1"/>
+          </body>
+        </body>
+      </body>
+      <body name="arm_base" pos="0.12 0 0.04">
+        <geom type="cylinder" size="0.035 0.012" pos="0 0 0.012" rgba=".3 .3 .35 1" mass="0.25"/>
+        <body name="turret" pos="0 0 0.035">
+          <joint name="yaw" axis="0 0 1" range="-2.8 2.8"/>
+          <geom type="cylinder" size="0.025 0.01" rgba=".5 .5 .6 1" mass="0.15"/>
+          <body name="upper" pos="0 0 0.03">
+            <joint name="shoulder" axis="0 1 0" range="-1.7 1.7"/>
+            <geom type="capsule" fromto="0 0 0 0 0 0.2" size="0.018" rgba=".7 .4 .2 1" mass="0.3"/>
+            <body name="fore" pos="0 0 0.2">
+              <joint name="elbow" axis="0 1 0" range="-2.6 2.6"/>
+              <geom type="capsule" fromto="0 0 0 0 0 0.18" size="0.015" rgba=".7 .5 .2 1" mass="0.2"/>
+              <body name="wrist" pos="0 0 0.18">
+                <joint name="wrist" axis="0 1 0" range="-2.0 2.0"/>
+                <geom type="capsule" fromto="0 0 0 0 0 0.03" size="0.014" rgba=".4 .4 .4 1" mass="0.06"/>
+                <body name="palm" pos="0 0 0.045">
+                  <geom type="box" size="0.035 0.01 0.01" rgba=".2 .2 .2 1" mass="0.05"/>
+                  <site name="grip" pos="0 0 0.045" size="0.006" rgba="1 0 0 1"/>
+                  <body name="finger_l" pos="0.024 0 0.01">
+                    <joint name="finger_l" type="slide" axis="1 0 0" range="-0.022 0.010" damping="1"/>
+                    <geom type="box" size="0.005 0.01 0.028" pos="0 0 0.028" rgba=".25 .25 .25 1" mass="0.015" friction="1.5 0.02 0.001" condim="4"/>
+                  </body>
+                  <body name="finger_r" pos="-0.024 0 0.01">
+                    <joint name="finger_r" type="slide" axis="-1 0 0" range="-0.022 0.010" damping="1"/>
+                    <geom type="box" size="0.005 0.01 0.028" pos="0 0 0.028" rgba=".25 .25 .25 1" mass="0.015" friction="1.5 0.02 0.001" condim="4"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="fl_abd" joint="fl_abd" ctrlrange="-18 18"/>
+    <motor name="fl_hip" joint="fl_hip" ctrlrange="-18 18"/>
+    <motor name="fl_knee" joint="fl_knee" ctrlrange="-24 24"/>
+    <motor name="fr_abd" joint="fr_abd" ctrlrange="-18 18"/>
+    <motor name="fr_hip" joint="fr_hip" ctrlrange="-18 18"/>
+    <motor name="fr_knee" joint="fr_knee" ctrlrange="-24 24"/>
+    <motor name="hl_abd" joint="hl_abd" ctrlrange="-18 18"/>
+    <motor name="hl_hip" joint="hl_hip" ctrlrange="-18 18"/>
+    <motor name="hl_knee" joint="hl_knee" ctrlrange="-24 24"/>
+    <motor name="hr_abd" joint="hr_abd" ctrlrange="-18 18"/>
+    <motor name="hr_hip" joint="hr_hip" ctrlrange="-18 18"/>
+    <motor name="hr_knee" joint="hr_knee" ctrlrange="-24 24"/>
+    <position name="yaw" joint="yaw" ctrlrange="-2.8 2.8" forcerange="-6 6" kp="40" kv="2"/>
+    <position name="shoulder" joint="shoulder" ctrlrange="-1.7 1.7" forcerange="-10 10" kp="80" kv="4"/>
+    <position name="elbow" joint="elbow" ctrlrange="-2.6 2.6" forcerange="-6 6" kp="60" kv="3"/>
+    <position name="wrist" joint="wrist" ctrlrange="-2.0 2.0" forcerange="-3 3" kp="25" kv="1"/>
+    <position name="finger_l" joint="finger_l" ctrlrange="-0.022 0.010" forcerange="-5 5" kp="300" kv="10"/>
+    <position name="finger_r" joint="finger_r" ctrlrange="-0.022 0.010" forcerange="-5 5" kp="300" kv="10"/>
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0 0 0.2696 1 0 0 0 0 0.6 -1.2 0 0.6 -1.2 0 0.6 -1.2 0 0.6 -1.2 0 0.3 0.9 0.6 0.010 0.010"/>
+  </keyframe>
+</mujoco>

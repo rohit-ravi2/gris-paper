@@ -1,0 +1,36 @@
+# franka_emika_panda: body spec (v0 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v0
+ext: movement-law/body-spec-ext/v1-draft
+name: franka_emika_panda
+category: arm
+model:
+  mjcf: <vendored>/franka_emika_panda/scene.xml
+  menagerie_folder: franka_emika_panda
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'Apache-2.0 (This model is released under an Apache-2.0 License.); see models/LICENSES.md; FLAGS: vendor trademark in name: use nominatively
+    only'
+  floor_geom: floor
+base:
+  type: fixed
+  root_body: link0
+support:
+  mode: fixed_base
+keyframes:
+- home
+end_effectors:
+  gripper:
+    kind: parallel_jaw
+    body: hand
+    pads:
+      left: left_finger
+      right: right_finger
+    closing_actuators:
+    - actuator8
+rated_speed: {}
+smoke:
+  expect: hold
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: Gripper actuator8 drives fixed tendon 'split' (tendon transmission).
+tuned: {}

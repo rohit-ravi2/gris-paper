@@ -1,0 +1,24 @@
+{
+ "name": "push_H003",
+ "shape": "push",
+ "row": {
+  "id": "H003",
+  "robot": "G1",
+  "push": [
+   61.8,
+   0.122,
+   [
+    -0.777,
+    0.6295,
+    0.0
+   ]
+  ],
+  "kind": "narrow_x",
+  "narrow_x": 0.111
+ },
+ "goal": [
+  [
+   "upright"
+  ]
+ ]
+}

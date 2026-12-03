@@ -1,0 +1,60 @@
+{
+ "body": "leap_hand_right",
+ "category": "hand",
+ "mjcf": "models/menagerie/leap_hand/scene_right.xml",
+ "mujoco": "3.2.7",
+ "expect": "hold",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "fixed",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "position": 16
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.04,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": -1.0,
+   "z_start": 0.1,
+   "z_end": 0.1,
+   "root_disp": 0.0,
+   "qvel_inf": 1.9525918390342186e-05,
+   "effort_max": 0.0,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 0,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.06,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": -1.0,
+   "z_start": 0.1,
+   "z_end": 0.1,
+   "root_disp": 0.0,
+   "qvel_inf": 2.010539223107751e-05,
+   "effort_max": 0.0,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 0,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

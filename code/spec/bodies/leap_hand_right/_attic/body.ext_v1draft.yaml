@@ -1,0 +1,42 @@
+# leap_hand_right: body spec (v0 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v0
+ext: movement-law/body-spec-ext/v1-draft
+name: leap_hand_right
+category: hand
+model:
+  mjcf: <vendored>/leap_hand/scene_right.xml
+  menagerie_folder: leap_hand
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: MIT (Copyright 2023 Ananye Agarwal); see models/LICENSES.md
+  floor_geom: floor
+base:
+  type: mounted
+  root_body: palm
+support:
+  mode: mounted
+keyframes: []
+end_effectors:
+  hand:
+    kind: dex_hand
+    body: palm
+    distal:
+      thumb: th_ds
+      index: if_ds
+      middle: mf_ds
+      ring: rf_ds
+rated_speed: {}
+rated_torque:
+  '*':
+    value: 0.28325
+    tag: CITED
+    src: 'src/handlaw/constants.py: XC330-M288-T 0.515 N m/A (ROBOTIS e-manual) x 550 mA full-hand current limit (leap-hand/LEAP_Hand_API readme);
+      0.93 N m @5 V is stall, not operating. Amendment 2026-11-23 (before any hand rollout)'
+smoke:
+  expect: hold
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: '16 position servos, NO declared force limit in the MJCF (TG-1 cannot grade from the model; handlaw/constants.py carries a CITED 0.283
+  N m). Thumb distal BODY is th_ds (th_tip is a geom; the H5b HANDS entry ''th_tip'' never resolved: same right_hand.xml md5 as models/menagerie_hands).
+  rated_torque applied by adapters.hands as actuator forcerange on a derived copy (models/_derived).'
+tuned: {}

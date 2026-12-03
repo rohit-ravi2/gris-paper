@@ -1,0 +1,11 @@
+schema: movement-law/body-spec/v1
+name: toy_planar
+model: {mjcf: model.xml, license: "Apache-2.0 (own work, see LICENSE)", floor_geom: floor}
+base: {type: fixed, root_body: base, attitude_body: base, planar_joints: [base_x, base_y, base_yaw]}
+support:
+  mode: fixed_base
+  passive_contacts: [skid]
+end_effectors: {}
+actuators: []
+sim: {dt_opt: 0.001, dt_check: 0.0005}
+tuned: {}

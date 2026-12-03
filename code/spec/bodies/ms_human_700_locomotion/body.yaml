@@ -1,0 +1,36 @@
+# ms_human_700_locomotion: body spec (v1 + ext draft). Authored 2026-11-23 ~17:47 EST (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: ms_human_700_locomotion
+category: humanoid   # biomechanical musculoskeletal human (v1 has no biomech category)
+model:
+  mjcf: ../../../models/menagerie/ms_human_700/scene_locomotion.xml
+  menagerie_folder: ms_human_700
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: Apache-2.0 (MS-Human-700); see models/LICENSES.md
+  floor_geom: floor
+base:
+  type: floating
+  root_body: pelvis
+  root_note: 'no free joint: the pelvis carries 3 slides + 3 hinges (pelvis_tx/ty/tz, tilt/list/rotation), derived as a 6-dof joint-chain floating base'
+support:
+  mode: legged
+  foot_bodies:
+  - calcn_r
+  - toes_r
+  - calcn_l
+  - toes_l
+keyframes:
+- init
+end_effectors: {}
+smoke:
+  expect: numerics_only
+  T: 1.0
+  predicted: '2026-11-23, written before the first smoke run: numerics only (100 muscles on the legs, upper body welded; whether the
+    muscle static hold keeps it standing is the engineering question, not the smoke expectation)'
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+capability_hints: null
+notes: 100 MuJoCo muscle actuators on tendons (scene_locomotion.xml, the 100-muscle lower-limb variant of the 700-muscle model); 16 joint
+  equalities couple the knee translations/rotations to knee_angle. The full 700-muscle scene.xml is not specced yet.
+tuned: {}
+rated_speed_status: 'UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off'

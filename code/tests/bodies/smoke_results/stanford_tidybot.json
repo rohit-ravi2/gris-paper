@@ -1,0 +1,60 @@
+{
+ "body": "stanford_tidybot",
+ "category": "mobile_manipulator",
+ "mjcf": "models/menagerie/stanford_tidybot/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "hold",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "planar",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "position": 11
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.03,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 1.0,
+   "z_start": 0.0,
+   "z_end": 0.0,
+   "root_disp": 6.730049344853214e-13,
+   "qvel_inf": 2.0578418000372356e-06,
+   "effort_max": 0.12567652888670594,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 8,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.05,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 1.0,
+   "z_start": 0.0,
+   "z_end": 0.0,
+   "root_disp": 6.829429083406249e-13,
+   "qvel_inf": 2.1026436962814365e-06,
+   "effort_max": 0.12567653536546977,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 8,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

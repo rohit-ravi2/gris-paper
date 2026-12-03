@@ -1,0 +1,75 @@
+# rethink_robotics_sawyer: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: rethink_robotics_sawyer
+category: arm
+model:
+  mjcf: ../../../models/menagerie/rethink_robotics_sawyer/scene.xml
+  menagerie_folder: rethink_robotics_sawyer
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: Apache-2.0 (Copyright (c) 2013-2018, Rethink Robotics Inc.); see models/LICENSES.md
+  floor_geom: floor
+base:
+  type: fixed
+  root_body: base
+support:
+  mode: fixed_base
+keyframes:
+- home
+end_effectors:
+  flange:
+    kind: tool
+    body: right_l6
+    site: attachment_site
+smoke:
+  expect: hold
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/rethink_robotics_sawyer/body.yaml
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
+actuators:
+- name: right_j0
+  rated_speed:
+    value: 1.74
+    tag: CITED
+    src: RethinkRobotics/sawyer_robot@d1ef3d0ca83d0a943839783efd9b162e6930f2b7:sawyer_description/urdf/sawyer_base.urdf.xacro joint 'right_j0' <limit velocity>; file
+      sha256 ce8ca524f8db053c; fetched 2026-11-23
+- name: right_j1
+  rated_speed:
+    value: 1.328
+    tag: CITED
+    src: RethinkRobotics/sawyer_robot@d1ef3d0ca83d0a943839783efd9b162e6930f2b7:sawyer_description/urdf/sawyer_base.urdf.xacro joint 'right_j1' <limit velocity>; file
+      sha256 ce8ca524f8db053c; fetched 2026-11-23
+- name: right_j2
+  rated_speed:
+    value: 1.957
+    tag: CITED
+    src: RethinkRobotics/sawyer_robot@d1ef3d0ca83d0a943839783efd9b162e6930f2b7:sawyer_description/urdf/sawyer_base.urdf.xacro joint 'right_j2' <limit velocity>; file
+      sha256 ce8ca524f8db053c; fetched 2026-11-23
+- name: right_j3
+  rated_speed:
+    value: 1.957
+    tag: CITED
+    src: RethinkRobotics/sawyer_robot@d1ef3d0ca83d0a943839783efd9b162e6930f2b7:sawyer_description/urdf/sawyer_base.urdf.xacro joint 'right_j3' <limit velocity>; file
+      sha256 ce8ca524f8db053c; fetched 2026-11-23
+- name: right_j4
+  rated_speed:
+    value: 3.485
+    tag: CITED
+    src: RethinkRobotics/sawyer_robot@d1ef3d0ca83d0a943839783efd9b162e6930f2b7:sawyer_description/urdf/sawyer_base.urdf.xacro joint 'right_j4' <limit velocity>; file
+      sha256 ce8ca524f8db053c; fetched 2026-11-23
+- name: right_j5
+  rated_speed:
+    value: 3.485
+    tag: CITED
+    src: RethinkRobotics/sawyer_robot@d1ef3d0ca83d0a943839783efd9b162e6930f2b7:sawyer_description/urdf/sawyer_base.urdf.xacro joint 'right_j5' <limit velocity>; file
+      sha256 ce8ca524f8db053c; fetched 2026-11-23
+- name: right_j6
+  rated_speed:
+    value: 4.545
+    tag: CITED
+    src: RethinkRobotics/sawyer_robot@d1ef3d0ca83d0a943839783efd9b162e6930f2b7:sawyer_description/urdf/sawyer_base.urdf.xacro joint 'right_j6' <limit velocity>; file
+      sha256 ce8ca524f8db053c; fetched 2026-11-23
+rated_speed_status: CITED 7/7 actuated joints (RethinkRobotics/sawyer_robot)

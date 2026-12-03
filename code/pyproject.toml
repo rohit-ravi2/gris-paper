@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "movement-law"
+version = "0.9.0.dev0"
+description = "Certified movement for any robot body from its MJCF + a small spec and a physical goal: no demonstrations, no training."
+readme = "docs/framework/README_PACKAGE.md"
+requires-python = ">=3.10"
+license = { text = "UNRELEASED - license to be chosen before any public release" }
+authors = [{ name = "Rohit Ravi" }]
+dependencies = [
+  "mujoco>=3.2.7,<3.3",     # every number in the repo was produced with 3.2.7; other versions are untested
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "PyYAML>=6",
+]
+classifiers = ["Private :: Do Not Upload"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+viz = ["imageio>=2.30", "imageio-ffmpeg>=0.5"]
+
+[project.scripts]
+mlaw = "movement_law.mlaw:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["movement_law", "movement_law.*", "bodyspec"]
+exclude = ["movement_law.*.__pycache__"]
+
+[tool.setuptools.package-data]
+"movement_law.bodies" = ["*/model.xml", "*/body.yaml", "*/LICENSE"]
+"movement_law.skills" = ["evidence.json"]
+"movement_law.certify" = ["*.md"]

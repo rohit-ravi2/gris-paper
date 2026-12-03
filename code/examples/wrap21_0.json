@@ -1,0 +1,1 @@
+{"name": "wrap21_0", "shape": "wrap", "scene": {"objects": [{"id": "tool", "kind": "pole", "xy": [0.4, -0.3]}]}, "goal": [["held", "tool"]]}

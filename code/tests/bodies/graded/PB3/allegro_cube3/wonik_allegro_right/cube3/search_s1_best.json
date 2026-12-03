@@ -1,0 +1,67 @@
+{
+ "hand": "wonik_allegro_right",
+ "name": "cube3",
+ "seed": 1,
+ "it": 29,
+ "best_cost": 1.9683,
+ "z": [
+  0.5511422641465024,
+  -0.3123162059032334,
+  0.39354970777262627,
+  -0.30979711568871704,
+  0.1684699146125783,
+  0.23784495914616877,
+  -0.16626251200148917
+ ],
+ "res": {
+  "ok": false,
+  "reasons": [],
+  "cost": 1.9683,
+  "lift": 0.0973,
+  "slip": 0.0037,
+  "slip_hold": 0.002,
+  "z_end": 0.1087,
+  "contacts_close": [
+   "ff_tip",
+   "th_tip"
+  ],
+  "contacts_lift": [
+   "ff_tip",
+   "th_tip"
+  ],
+  "hand_table_fmax": 0.0,
+  "ik_err_mm": [
+   0.1,
+   0.2,
+   0.2
+  ],
+  "grip_frac": 0.667,
+  "close_rule": "h2",
+  "N_cmd": null,
+  "rise_max": 0.0974,
+  "c_err_mm": 2.1,
+  "pen_min_mm": -0.15,
+  "dt": 0.001,
+  "seed": 0,
+  "train": [
+   [
+    false,
+    [
+     "dropped",
+     "lift<9cm",
+     "on_table_after_lift"
+    ],
+    0.0002
+   ],
+   [
+    false,
+    [
+     "dropped",
+     "lift<9cm",
+     "on_table_after_lift"
+    ],
+    0.0002
+   ]
+  ]
+ }
+}

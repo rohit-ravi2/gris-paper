@@ -1,0 +1,60 @@
+{
+ "body": "shadow_hand_right",
+ "category": "hand",
+ "mjcf": "models/menagerie/shadow_hand/scene_right.xml",
+ "mujoco": "3.2.7",
+ "expect": "hold",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "fixed",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "position": 20
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.07,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.0,
+   "z_start": 0.0,
+   "z_end": 0.0,
+   "root_disp": 0.0,
+   "qvel_inf": 0.006260380768454051,
+   "effort_max": 0.1169604524616323,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 20,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.11,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.0,
+   "z_start": 0.0,
+   "z_end": 0.0,
+   "root_disp": 0.0,
+   "qvel_inf": 0.0062553544002829625,
+   "effort_max": 0.1170242170106253,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 20,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

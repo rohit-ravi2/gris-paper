@@ -1,0 +1,60 @@
+{
+ "body": "unitree_go1",
+ "category": "quadruped",
+ "mjcf": "models/menagerie/unitree_go1/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "stand",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "position": 12
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.08,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9999952445402236,
+   "z_start": 0.27,
+   "z_end": 0.26532421453034133,
+   "root_disp": 0.01110509517954334,
+   "qvel_inf": 0.0018428275051103808,
+   "effort_max": 0.15605063534667768,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 12,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.16,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.999995246215364,
+   "z_start": 0.27,
+   "z_end": 0.2653242781643505,
+   "root_disp": 0.01110530290717182,
+   "qvel_inf": 0.0018428683246774376,
+   "effort_max": 0.15604409934744826,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 12,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

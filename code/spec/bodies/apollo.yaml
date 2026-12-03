@@ -1,0 +1,14 @@
+schema: movement-law/body-spec/v0
+name: Apollo
+legacy: true
+model:
+  mjcf: <repo>/results/heldout/models/scene_apollo_heldout.xml   # derived copy, names mapped (src/heldout_onboard.py)
+  license: Apache-2.0 (menagerie apptronik_apollo/LICENSE)
+  floor_geom: floor
+ratings: <repo>/spec/apollo.yaml
+base: {type: floating, root_body: pelvis, attitude_body: torso_link}
+support:
+  mode: legged
+  foot_bodies: [left_foot_link, right_foot_link]
+  foot_sites: {left_foot_link: left_foot, right_foot_link: right_foot}
+keyframes: [stand_level, stand]

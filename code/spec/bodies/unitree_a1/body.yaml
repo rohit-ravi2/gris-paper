@@ -1,0 +1,109 @@
+# unitree_a1: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: unitree_a1
+category: quadruped
+model:
+  mjcf: ../../../models/menagerie/unitree_a1/scene.xml
+  menagerie_folder: unitree_a1
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'BSD-3-Clause (Copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")); see models/LICENSES.md; FLAGS: vendor trademark in name:
+    use nominatively only'
+  floor_geom: floor
+base:
+  type: floating
+  root_body: trunk
+support:
+  mode: legged
+  foot_bodies:
+  - FL_calf
+  - FR_calf
+  - RL_calf
+  - RR_calf
+  foot_shape: point
+keyframes:
+- home
+end_effectors: {}
+smoke:
+  expect: stand
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: Position servos; foot geoms unnamed, so feet are the calf bodies.
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/unitree_a1/body.yaml
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
+actuators:
+- name: FL_calf_joint
+  rated_speed:
+    value: 21.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/a1_description/urdf/a1.urdf joint 'FL_calf_joint' <limit velocity>; file sha256
+      b5feb8464ed82f6f; fetched 2026-11-23
+- name: FL_hip_joint
+  rated_speed:
+    value: 21.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/a1_description/urdf/a1.urdf joint 'FL_hip_joint' <limit velocity>; file sha256
+      b5feb8464ed82f6f; fetched 2026-11-23
+- name: FL_thigh_joint
+  rated_speed:
+    value: 21.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/a1_description/urdf/a1.urdf joint 'FL_thigh_joint' <limit velocity>; file sha256
+      b5feb8464ed82f6f; fetched 2026-11-23
+- name: FR_calf_joint
+  rated_speed:
+    value: 21.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/a1_description/urdf/a1.urdf joint 'FR_calf_joint' <limit velocity>; file sha256
+      b5feb8464ed82f6f; fetched 2026-11-23
+- name: FR_hip_joint
+  rated_speed:
+    value: 21.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/a1_description/urdf/a1.urdf joint 'FR_hip_joint' <limit velocity>; file sha256
+      b5feb8464ed82f6f; fetched 2026-11-23
+- name: FR_thigh_joint
+  rated_speed:
+    value: 21.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/a1_description/urdf/a1.urdf joint 'FR_thigh_joint' <limit velocity>; file sha256
+      b5feb8464ed82f6f; fetched 2026-11-23
+- name: RL_calf_joint
+  rated_speed:
+    value: 21.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/a1_description/urdf/a1.urdf joint 'RL_calf_joint' <limit velocity>; file sha256
+      b5feb8464ed82f6f; fetched 2026-11-23
+- name: RL_hip_joint
+  rated_speed:
+    value: 21.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/a1_description/urdf/a1.urdf joint 'RL_hip_joint' <limit velocity>; file sha256
+      b5feb8464ed82f6f; fetched 2026-11-23
+- name: RL_thigh_joint
+  rated_speed:
+    value: 21.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/a1_description/urdf/a1.urdf joint 'RL_thigh_joint' <limit velocity>; file sha256
+      b5feb8464ed82f6f; fetched 2026-11-23
+- name: RR_calf_joint
+  rated_speed:
+    value: 21.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/a1_description/urdf/a1.urdf joint 'RR_calf_joint' <limit velocity>; file sha256
+      b5feb8464ed82f6f; fetched 2026-11-23
+- name: RR_hip_joint
+  rated_speed:
+    value: 21.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/a1_description/urdf/a1.urdf joint 'RR_hip_joint' <limit velocity>; file sha256
+      b5feb8464ed82f6f; fetched 2026-11-23
+- name: RR_thigh_joint
+  rated_speed:
+    value: 21.0
+    tag: CITED
+    src: unitreerobotics/unitree_ros@157ff950351e5f535e03c5d85a16b7d594b3dbcc:robots/a1_description/urdf/a1.urdf joint 'RR_thigh_joint' <limit velocity>; file sha256
+      b5feb8464ed82f6f; fetched 2026-11-23
+rated_speed_status: CITED 12/12 actuated joints (unitreerobotics/unitree_ros)

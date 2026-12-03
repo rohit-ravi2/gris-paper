@@ -1,0 +1,47 @@
+{
+ "pilot": {
+  "ok": false,
+  "reasons": [
+   "dropped",
+   "lift<9cm",
+   "slip>=5mm",
+   "on_table_after_lift"
+  ],
+  "cost": 2.1273,
+  "lift": 0.087,
+  "slip": 0.0874,
+  "slip_hold": 0.0874,
+  "z_end": 0.01,
+  "contacts_close": [
+   "if_ds",
+   "th_ds"
+  ],
+  "contacts_lift": [
+   "if_ds",
+   "th_ds"
+  ],
+  "hand_table_fmax": 3.78,
+  "ik_err_mm": [
+   0.1,
+   0.2,
+   0.2
+  ],
+  "grip_frac": 0.6,
+  "close_rule": "h2",
+  "N_cmd": null,
+  "rise_max": 0.0871,
+  "c_err_mm": -3.4,
+  "pen_min_mm": -0.89,
+  "dt": 0.001,
+  "seed": 0
+ },
+ "hand": "leap_hand_right",
+ "obj": "cube2",
+ "stage": "pilot",
+ "wall_s": 135.2,
+ "env": {
+  "H2_SEED": "0",
+  "H5_CLOSE": "h2",
+  "H5_COUPLE": "equal"
+ }
+}

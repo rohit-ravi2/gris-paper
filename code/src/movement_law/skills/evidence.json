@@ -1,0 +1,3023 @@
+{
+ "balance_object": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object touched the world at t=0.54"
+   ],
+   "hold": [
+    "carried 0.005 m (need 0.13)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "balance_object",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "bimanual_carry": {
+  "body": "toy_dual_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.080 m from target (tol 0.025)"
+   ],
+   "hold": [
+    "object 0.080 m from target (tol 0.025)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "bimanual_carry",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "bimanual_lift": {
+  "body": "toy_dual_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "held by both 0.00 s at the end (need 1.0 s)"
+   ],
+   "hold": [
+    "held by both 0.00 s at the end (need 1.0 s)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "bimanual_lift",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "bimanual_rotate": {
+  "body": "toy_dual_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "turned -0.000 rad (need 0.500 +- 0.1)"
+   ],
+   "hold": [
+    "turned -0.000 rad (need 0.500 +- 0.1)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "bimanual_rotate",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "body_roll": {
+  "body": "toy_quad3",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 0.150 rad)"
+   ],
+   "hold": [
+    "posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 0.150 rad)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "body_roll",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "body_tilt": {
+  "body": "toy_quad",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 0.150 rad)"
+   ],
+   "hold": [
+    "posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 0.150 rad)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "body_tilt",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "body_track": {
+  "body": "toy_quad",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "COM height RMS error 0.1385 m (tol 0.0034)"
+   ],
+   "hold": [
+    "COM height RMS error 0.0137 m (tol 0.0034)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "body_track",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "body_yaw": {
+  "body": "toy_quad3",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 0.250 rad)"
+   ],
+   "hold": [
+    "posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 0.250 rad)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "body_yaw",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "brake_at_mark": {
+  "body": "toy_diffdrive",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "never crossed the gate"
+   ],
+   "hold": [
+    "never crossed the gate"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "brake_at_mark",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "carry_loaded": {
+  "body": "toy_mobile_manip",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "tool 1.020 m from the target (tol 0.03)"
+   ],
+   "hold": [
+    "tool 1.020 m from the target (tol 0.03)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "carry_loaded",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "carry_payload": {
+  "body": "toy_quadrotor",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "base 1.499 m from target"
+   ],
+   "hold": [
+    "base 1.499 m from target"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "carry_payload",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "catch_object": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object touched the world at t=2.911 after the launch (dropped)"
+   ],
+   "hold": [
+    "object touched the world at t=2.911 after the launch (dropped)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "catch_object",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "climb_ramp": {
+  "body": "toy_diffdrive",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "base 0.984 m from target"
+   ],
+   "hold": [
+    "base 0.984 m from target"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "climb_ramp",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "com_shift": {
+  "body": "toy_quad",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "COM held 0.00 s at the end (need 1.0; COM err 0.109 m, attitude err 0.000 rad)"
+   ],
+   "hold": [
+    "COM held 0.00 s at the end (need 1.0; COM err 0.071 m, attitude err 0.000 rad)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "com_shift",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "crouch": {
+  "body": "toy_quad",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "posture held 0.00 s at the end (need 1.0; height err 0.121 m, attitude err 0.000 rad)"
+   ],
+   "hold": [
+    "posture held 0.00 s at the end (need 1.0; height err 0.028 m, attitude err 0.000 rad)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "crouch",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "damp_swing": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "still swinging: |angle| up to 0.182 rad in the last 1.5 s (max 0.02)"
+   ],
+   "hold": [
+    "still swinging: |angle| up to 0.182 rad in the last 1.5 s (max 0.02)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "damp_swing",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "deliver": {
+  "body": "toy_mobile_manip",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.768 m from target (tol 0.03)"
+   ],
+   "hold": [
+    "object 0.768 m from target (tol 0.03)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "deliver",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "dock": {
+  "body": "toy_diffdrive",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "never touched the dock"
+   ],
+   "hold": [
+    "never touched the dock"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "dock",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "draw_line": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "drew 0.00 of the line in contact (need 0.8)"
+   ],
+   "hold": [
+    "drew 0.00 of the line in contact (need 0.8)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "draw_line",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "drive_path": {
+  "body": "toy_diffdrive",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "visited 0/4 waypoints in order"
+   ],
+   "hold": [
+    "visited 0/4 waypoints in order"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "drive_path",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "drive_through_gates": {
+  "body": "toy_diffdrive",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "gate crossings [] (need each of 3 gates once, forward, in order)"
+   ],
+   "hold": [
+    "gate crossings [] (need each of 3 gates once, forward, in order)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "drive_through_gates",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "drive_to": {
+  "body": "toy_diffdrive",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "base 1.166 m from target"
+   ],
+   "hold": [
+    "base 1.166 m from target"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "drive_to",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "face_target": {
+  "body": "toy_quadrotor",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "bearing RMS error 0.707 rad (tol 0.06)"
+   ],
+   "hold": [
+    "bearing RMS error 0.707 rad (tol 0.06)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "face_target",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "fetch": {
+  "body": "toy_mobile_manip",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.926 m from target (tol 0.03)"
+   ],
+   "hold": [
+    "object 0.926 m from target (tol 0.03)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "fetch",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "finger_press": {
+  "body": "toy_hand",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "force in [1.0489851639131715, 3.35675] N held 0.00 s (need 1.0)"
+   ],
+   "hold": [
+    "force in [1.0489851639131715, 3.35675] N held 0.00 s (need 1.0)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "finger_press",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "finger_reach": {
+  "body": "toy_hand",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "tips within 0.005 m for 0.00 s (need 0.5); errors {'index': 0.0897, 'middle': 0.1138, 'thumb': 0.1003}"
+   ],
+   "hold": [
+    "tips within 0.005 m for 0.00 s (need 0.5); errors {'index': 0.0897, 'middle': 0.1138, 'thumb': 0.1003}"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "finger_reach",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "flip_object": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object turned 0.0 deg (need 150.0)"
+   ],
+   "hold": [
+    "object turned 0.0 deg (need 150.0)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "flip_object",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "flip_object_dual": {
+  "body": "toy_dual_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object turned 0.0 deg (need 150.0)"
+   ],
+   "hold": [
+    "object turned 0.0 deg (need 150.0)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "flip_object_dual",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "fly_through_window": {
+  "body": "toy_quadrotor",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "crossed the wall plane 0 time(s) (need exactly one forward crossing)"
+   ],
+   "hold": [
+    "crossed the wall plane 0 time(s) (need exactly one forward crossing)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "fly_through_window",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "fly_to": {
+  "body": "toy_quadrotor",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "base 1.493 m from target"
+   ],
+   "hold": [
+    "base 1.493 m from target"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "fly_to",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "follow_line": {
+  "body": "toy_diffdrive",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "ended 1.200 m from the line's end"
+   ],
+   "hold": [
+    "ended 1.200 m from the line's end"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "follow_line",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "foot_push": {
+  "body": "toy_quad",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.040 m from target (tol 0.015)"
+   ],
+   "hold": [
+    "object 0.040 m from target (tol 0.015)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "foot_push",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "glide_dock": {
+  "body": "toy_planar",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "never touched the dock"
+   ],
+   "hold": [
+    "never touched the dock"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "glide_dock",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "glide_orbit": {
+  "body": "toy_planar",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "swept 0.00 rad around the centre (need 5.97)"
+   ],
+   "hold": [
+    "swept 0.00 rad around the centre (need 5.97)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "glide_orbit",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "glide_park": {
+  "body": "toy_planar",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "base 0.583 m from the target"
+   ],
+   "hold": [
+    "base 0.583 m from the target"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "glide_park",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "glide_path": {
+  "body": "toy_planar",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "visited 0/4 waypoints in order"
+   ],
+   "hold": [
+    "visited 0/4 waypoints in order"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "glide_path",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "glide_push": {
+  "body": "toy_planar",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.400 m from target (tol 0.05)"
+   ],
+   "hold": [
+    "object 0.400 m from target (tol 0.05)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "glide_push",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "glide_to": {
+  "body": "toy_planar",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "base 0.721 m from target"
+   ],
+   "hold": [
+    "base 0.721 m from target"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "glide_to",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "glide_turn": {
+  "body": "toy_planar",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "heading off by 1.571 rad"
+   ],
+   "hold": [
+    "heading off by 1.571 rad"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "glide_turn",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "hold_payload": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "held 0.00 s at the end (need 2.0 s)"
+   ],
+   "hold": [
+    "held 0.00 s at the end (need 2.0 s)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "hold_payload",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "hold_payload_dual": {
+  "body": "toy_dual_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "held 0.00 s at the end (need 2.0 s)"
+   ],
+   "hold": [
+    "held 0.00 s at the end (need 2.0 s)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "hold_payload_dual",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "hold_payload_legged": {
+  "body": "toy_legged_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "held 0.00 s at the end (need 2.0 s)"
+   ],
+   "hold": [
+    "held 0.00 s at the end (need 2.0 s)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "hold_payload_legged",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "hook_pull": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.100 m from target (tol 0.025)"
+   ],
+   "hold": [
+    "object 0.100 m from target (tol 0.025)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "hook_pull",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "hover": {
+  "body": "toy_quadrotor",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "in tolerance 0.00 s at the end (need 2.0)"
+   ],
+   "hold": [
+    "in tolerance 0.00 s at the end (need 2.0)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "hover",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "hover_gust": {
+  "body": "toy_quadrotor",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "in tolerance 0.00 s at the end (need 1.5)"
+   ],
+   "hold": [
+    "in tolerance 0.00 s at the end (need 1.5)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "hover_gust",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "jump": {
+  "body": "toy_quad",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "longest flight 0.020 s (need 0.06)"
+   ],
+   "hold": [
+    "longest flight 0.020 s (need 0.06)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "jump",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "kick_object": {
+  "body": "toy_quad",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object moved 0.000 m (need >= 0.198: beyond the foot's contact reach)"
+   ],
+   "hold": [
+    "object moved 0.000 m (need >= 0.198: beyond the foot's contact reach)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "kick_object",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "land": {
+  "body": "toy_quadrotor",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "never airborne (rose 0.010 m, need 0.4 m clear of the ground)"
+   ],
+   "hold": [
+    "never airborne (rose 0.010 m, need 0.4 m clear of the ground)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "land",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "2",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "land_moving_pad": {
+  "body": "toy_quadrotor",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "never airborne"
+   ],
+   "hold": [
+    "never airborne"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "land_moving_pad",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "lift_foot": {
+  "body": "toy_quad",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "lifted 0/1 feet clear for 1.0 s (best [0.04])"
+   ],
+   "hold": [
+    "lifted 0/1 feet clear for 1.0 s (best [0.0])"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "lift_foot",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "lift_hold": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "held 0.00 s at the end (need 1.0 s)"
+   ],
+   "hold": [
+    "held 0.00 s at the end (need 1.0 s)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "lift_hold",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "lift_hold_dual": {
+  "body": "toy_dual_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "held 0.00 s at the end (need 1.0 s)"
+   ],
+   "hold": [
+    "held 0.00 s at the end (need 1.0 s)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "lift_hold_dual",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "lift_hold_legged": {
+  "body": "toy_legged_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "held 0.00 s at the end (need 1.0 s)"
+   ],
+   "hold": [
+    "held 0.00 s at the end (need 1.0 s)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "lift_hold_legged",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "mm_open_door": {
+  "body": "toy_mobile_manip",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "rotated 0.000 rad (need 0.6)"
+   ],
+   "hold": [
+    "rotated 0.000 rad (need 0.6)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "mm_open_door",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "mm_pick_place": {
+  "body": "toy_mobile_manip",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.357 m from target (tol 0.03)"
+   ],
+   "hold": [
+    "object 0.357 m from target (tol 0.03)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "mm_pick_place",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "mm_press_button": {
+  "body": "toy_mobile_manip",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "button travelled 0.0012 m (need 0.006)"
+   ],
+   "hold": [
+    "button travelled 0.0012 m (need 0.006)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "mm_press_button",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "mm_reach": {
+  "body": "toy_mobile_manip",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "effector error 0.2238 m (tol 0.01)"
+   ],
+   "hold": [
+    "effector error 0.2238 m (tol 0.01)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "mm_reach",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "mm_sweep": {
+  "body": "toy_mobile_manip",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "item0 0.120 m from zone centre (radius 0.05500000000000001)"
+   ],
+   "hold": [
+    "item0 0.120 m from zone centre (radius 0.05500000000000001)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "mm_sweep",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "open_door": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "rotated 0.000 rad (need 0.6)"
+   ],
+   "hold": [
+    "rotated 0.000 rad (need 0.6)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "open_door",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "open_door_legged": {
+  "body": "toy_legged_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "rotated 0.000 rad (need 0.6)"
+   ],
+   "hold": [
+    "rotated 0.000 rad (need 0.6)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "open_door_legged",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "orbit": {
+  "body": "toy_quadrotor",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "visited 0/8 waypoints in order"
+   ],
+   "hold": [
+    "visited 0/8 waypoints in order"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "orbit",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "park": {
+  "body": "toy_diffdrive",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "base 0.894 m from the target"
+   ],
+   "hold": [
+    "base 0.894 m from the target"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "park",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "perch": {
+  "body": "toy_quadrotor",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "never airborne"
+   ],
+   "hold": [
+    "never airborne"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "perch",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "pick_from_clutter": {
+  "body": "toy_mobile_manip",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object held 0.00 s at >= 0.03 m lift, in the hand only (need 1.0; lift -0.000)"
+   ],
+   "hold": [
+    "object held 0.00 s at >= 0.03 m lift, in the hand only (need 1.0; lift -0.000)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "pick_from_clutter",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "pick_place": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.242 m from target (tol 0.03)"
+   ],
+   "hold": [
+    "object 0.242 m from target (tol 0.03)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "pick_place",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "pick_place_dual": {
+  "body": "toy_dual_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.242 m from target (tol 0.03)"
+   ],
+   "hold": [
+    "object 0.242 m from target (tol 0.03)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "pick_place_dual",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "pick_place_legged": {
+  "body": "boston_dynamics_spot_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.258 m from target (tol 0.03)"
+   ],
+   "hold": [
+    "object 0.258 m from target (tol 0.03)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "pick_place_legged",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "pivot_object": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "tilt 0.0 deg (need 18.0..45.0)"
+   ],
+   "hold": [
+    "tilt 0.0 deg (need 18.0..45.0)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "pivot_object",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "press": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "force in [2.0, 200] N held 0.00 s (need 1.0)"
+   ],
+   "hold": [
+    "force in [2.0, 200] N held 0.00 s (need 1.0)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "press",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "press_button": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "button travelled 0.0012 m (need 0.006)"
+   ],
+   "hold": [
+    "button travelled 0.0012 m (need 0.006)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "press_button",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "press_dual": {
+  "body": "toy_dual_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "force in [2.0, 200] N held 0.00 s (need 1.0)"
+   ],
+   "hold": [
+    "force in [2.0, 200] N held 0.00 s (need 1.0)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "press_dual",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "press_legged": {
+  "body": "toy_legged_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "force in [2.0, 200] N held 0.00 s (need 1.0)"
+   ],
+   "hold": [
+    "force in [2.0, 200] N held 0.00 s (need 1.0)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "press_legged",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "pump_swing": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "swing amplitude in the last 2.0 s is +-0.000/-0.000 rad (need >= 0.25 both sides; peak ever 0.000)"
+   ],
+   "hold": [
+    "swing amplitude in the last 2.0 s is +-0.000/-0.000 rad (need >= 0.25 both sides; peak ever 0.000)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "pump_swing",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "push_object": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.080 m from target (tol 0.03)"
+   ],
+   "hold": [
+    "object 0.080 m from target (tol 0.03)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "push_object",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "push_object_dual": {
+  "body": "toy_dual_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.080 m from target (tol 0.03)"
+   ],
+   "hold": [
+    "object 0.080 m from target (tol 0.03)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "push_object_dual",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "push_object_legged": {
+  "body": "toy_legged_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.080 m from target (tol 0.03)"
+   ],
+   "hold": [
+    "object 0.080 m from target (tol 0.03)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "push_object_legged",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "push_wall": {
+  "body": "toy_quadrotor",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "force in [0.27664200000000005, 1.38321] N held 0.00 s (need 1.0)"
+   ],
+   "hold": [
+    "force in [0.27664200000000005, 1.38321] N held 0.00 s (need 1.0)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "push_wall",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "push_with_base": {
+  "body": "toy_diffdrive",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.500 m from target (tol 0.06)"
+   ],
+   "hold": [
+    "object 0.500 m from target (tol 0.06)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "push_with_base",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "reach": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "effector error 0.2717 m (tol 0.01)"
+   ],
+   "hold": [
+    "effector error 0.2717 m (tol 0.01)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "reach",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "reach_around": {
+  "body": "trossen_vx300s",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "effector error 0.3224 m (tol 0.01)"
+   ],
+   "hold": [
+    "effector error 0.3224 m (tol 0.01)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "reach_around",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "reach_dual": {
+  "body": "toy_dual_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "effector error 0.2717 m (tol 0.01)"
+   ],
+   "hold": [
+    "effector error 0.2717 m (tol 0.01)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "reach_dual",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "reach_legged": {
+  "body": "toy_legged_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "effector error 0.3015 m (tol 0.01)"
+   ],
+   "hold": [
+    "effector error 0.1810 m (tol 0.01)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "reach_legged",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "reach_while_moving": {
+  "body": "toy_mobile_manip",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "effector error 0.7024 m (tol 0.01)"
+   ],
+   "hold": [
+    "effector error 0.7024 m (tol 0.01)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "reach_while_moving",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "regrasp": {
+  "body": "toy_mobile_manip",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "never held (first grasp)"
+   ],
+   "hold": [
+    "never held (first grasp)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "regrasp",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "scoop": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "carried on the tool 0.00 s at the end (need 1.0 s; object -0.000 m above start)"
+   ],
+   "hold": [
+    "carried on the tool 0.00 s at the end (need 1.0 s; object -0.000 m above start)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "scoop",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "shelf_place": {
+  "body": "franka_emika_panda",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object resting inside the cubby, released, 0.00 s at the end (need 1.0; inside False, rear-most face -0.178 m vs front -0.030, speed 0.000, up 1.000, robot contact False)"
+   ],
+   "hold": [
+    "object resting inside the cubby, released, 0.00 s at the end (need 1.0; inside False, rear-most face -0.178 m vs front -0.030, speed 0.000, up 1.000, robot contact False)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "realism_audit_20261127": "fails at real spec: object resting inside the cubby, released, 0.00 s at the end (need 1.0; inside False, rear-most face -0.117 m vs front -0.030, speed 0.000, up -0.000, robot contact False)",
+  "skill": "shelf_place",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "fails",
+  "vacuity_version": "1",
+  "verified": false
+ },
+ "sit_down": {
+  "body": "toy_quad",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "sat 0.00 s at the end (need 1.0; seat load 0.27 W, feet 4, rear-down -0.00 rad, speed 0.000)"
+   ],
+   "hold": [
+    "sat 0.00 s at the end (need 1.0; seat load 0.00 W, feet 4, rear-down 0.00 rad, speed 0.000)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "sit_down",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "slide_rail": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "slid 0.000 m (need 0.065)"
+   ],
+   "hold": [
+    "slid 0.000 m (need 0.065)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "slide_rail",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "slide_rail_dual": {
+  "body": "toy_dual_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "slid 0.000 m (need 0.065)"
+   ],
+   "hold": [
+    "slid 0.000 m (need 0.065)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "slide_rail_dual",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "slide_rail_legged": {
+  "body": "toy_legged_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "slid 0.000 m (need 0.065)"
+   ],
+   "hold": [
+    "slid 0.000 m (need 0.065)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "slide_rail_legged",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "slide_to_edge": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "overhang -0.50 of length (need >= 0.2)"
+   ],
+   "hold": [
+    "overhang -0.50 of length (need >= 0.2)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "slide_to_edge",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "sort": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.184 m from target (tol 0.03)"
+   ],
+   "hold": [
+    "object 0.184 m from target (tol 0.03)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "sort",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "spin_up": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "mean rate 0.00 rad/s over the last 2.0 s (need >= 2.0)"
+   ],
+   "hold": [
+    "mean rate 0.00 rad/s over the last 2.0 s (need >= 2.0)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "spin_up",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "square_to_wall": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "face 0.400 rad off the wall (tol 0.05)"
+   ],
+   "hold": [
+    "face 0.400 rad off the wall (tol 0.05)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "square_to_wall",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "squeeze": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "in-band hold 0.00 s at the end (need 1.5 s; grip 0.00 N, band [1.0, 2.0])"
+   ],
+   "hold": [
+    "in-band hold 0.00 s at the end (need 1.5 s; grip 0.00 N, band [1.0, 2.0])"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "squeeze",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "stack": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "top 0.242 m off the bottom's centre"
+   ],
+   "hold": [
+    "top 0.242 m off the bottom's centre"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "stack",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "stack_dual": {
+  "body": "toy_dual_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "top 0.242 m off the bottom's centre"
+   ],
+   "hold": [
+    "top 0.242 m off the bottom's centre"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "stack_dual",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "stack_legged": {
+  "body": "boston_dynamics_spot_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "top 0.258 m off the bottom's centre"
+   ],
+   "hold": [
+    "top 0.258 m off the bottom's centre"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "stack_legged",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "stack_tower": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "top 0.184 m off the bottom's centre"
+   ],
+   "hold": [
+    "top 0.184 m off the bottom's centre"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "stack_tower",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "stand_on_slope": {
+  "body": "toy_quad",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "level within 0.03 rad for 0.00 s at the end (need 1.0; tilt now 0.120 rad)"
+   ],
+   "hold": [
+    "level within 0.03 rad for 0.00 s at the end (need 1.0; tilt now 0.120 rad)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "stand_on_slope",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "stand_push": {
+  "body": "booster_t1",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "attitude dropped to up=-0.183 (< 0.85)"
+   ],
+   "hold": [
+    "attitude dropped to up=-0.183 (< 0.85)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "stand_push",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "vacuous_on": [
+   "toy_quad",
+   "toy_quad3",
+   "unitree_go2",
+   "boston_dynamics_spot"
+  ],
+  "verified": true
+ },
+ "stand_tall": {
+  "body": "toy_quad",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "posture held 0.00 s at the end (need 1.0; height err 0.165 m, attitude err 0.000 rad)"
+   ],
+   "hold": [
+    "posture held 0.00 s at the end (need 1.0; height err 0.016 m, attitude err 0.000 rad)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "stand_tall",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "stand_up": {
+  "body": "toy_quad",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "stood 0.00 s at the end (need 1.0; COM z 0.079 vs 0.228, attitude err 0.000, non-foot contacts 4, speed 0.000)"
+   ],
+   "hold": [
+    "stood 0.00 s at the end (need 1.0; COM z 0.139 vs 0.228, attitude err 0.264, non-foot contacts 2, speed 0.000)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "stand_up",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "step_in_place": {
+  "body": "toy_quad3",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "lifted 0/4 feet clear for 0.3 s (best [0.04, 0.0, 0.0, 0.0])"
+   ],
+   "hold": [
+    "lifted 0/4 feet clear for 0.3 s (best [0.0, 0.0, 0.0, 0.0])"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "step_in_place",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "strike": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "peak speed in the cone 0.000 m/s (need 0.3)"
+   ],
+   "hold": [
+    "peak speed in the cone 0.000 m/s (need 0.3)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "strike",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "sweep": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "item0 0.120 m from zone centre (radius 0.05500000000000001)"
+   ],
+   "hold": [
+    "item0 0.120 m from zone centre (radius 0.05500000000000001)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "sweep",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "tap_sequence": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "struck 0/3 targets in order"
+   ],
+   "hold": [
+    "struck 0/3 targets in order"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "tap_sequence",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "terrain_follow": {
+  "body": "toy_quadrotor",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "ended 2.375 m from the end point (tol 0.1)"
+   ],
+   "hold": [
+    "ended 2.375 m from the end point (tol 0.1)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "terrain_follow",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "throw_object": {
+  "body": "franka_emika_panda",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.444 m from the base (need >= 0.839, beyond reach)"
+   ],
+   "hold": [
+    "object 0.444 m from the base (need >= 0.839, beyond reach)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "realism_audit_20261127": "re-verified at real spec (dev seed 0, commit 678e7e55); replaces toy_arm entry (toy_arm releases with backspin -22..-24 rad/s)",
+  "skill": "throw_object",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "tool_pull": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "the tool never touched the object"
+   ],
+   "hold": [
+    "the tool never touched the object"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "tool_pull",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "topple": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object tilted 0.0 deg (need 60)"
+   ],
+   "hold": [
+    "object tilted 0.0 deg (need 60)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "topple",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "trace_path": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "visited 0/5 waypoints in order"
+   ],
+   "hold": [
+    "visited 0/5 waypoints in order"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "trace_path",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "trace_path_dual": {
+  "body": "toy_dual_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "visited 0/5 waypoints in order"
+   ],
+   "hold": [
+    "visited 0/5 waypoints in order"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "trace_path_dual",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "trace_path_legged": {
+  "body": "toy_legged_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "visited 0/5 waypoints in order"
+   ],
+   "hold": [
+    "visited 0/5 waypoints in order"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "trace_path_legged",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "track_point": {
+  "body": "toy_quadrotor",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "tracking RMS 1.066 m (max 0.06)"
+   ],
+   "hold": [
+    "tracking RMS 1.066 m (max 0.06)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "track_point",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "track_target": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "tracking RMS 0.155 m (max 0.01)"
+   ],
+   "hold": [
+    "tracking RMS 0.155 m (max 0.01)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "track_target",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "track_target_dual": {
+  "body": "toy_dual_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "tracking RMS 0.155 m (max 0.01)"
+   ],
+   "hold": [
+    "tracking RMS 0.155 m (max 0.01)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "track_target_dual",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "track_target_legged": {
+  "body": "toy_legged_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "tracking RMS 0.449 m (max 0.01)"
+   ],
+   "hold": [
+    "tracking RMS 0.107 m (max 0.01)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "track_target_legged",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "turn_in_place": {
+  "body": "toy_diffdrive",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "heading off by 1.571 rad"
+   ],
+   "hold": [
+    "heading off by 1.571 rad"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "turn_in_place",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "turn_lever": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "rotated 0.000 rad (need 0.5)"
+   ],
+   "hold": [
+    "rotated 0.000 rad (need 0.5)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "turn_lever",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "turn_lever_dual": {
+  "body": "toy_dual_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "rotated 0.000 rad (need 0.5)"
+   ],
+   "hold": [
+    "rotated 0.000 rad (need 0.5)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "turn_lever_dual",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "turn_lever_legged": {
+  "body": "boston_dynamics_spot_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "rotated 0.000 rad (need 0.5)"
+   ],
+   "hold": [
+    "rotated 0.000 rad (need 0.5)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "turn_lever_legged",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "unscrew_cap": {
+  "body": "franka_emika_panda",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "cap turned 0.000 rad, short of the thread run-out 7.854"
+   ],
+   "hold": [
+    "cap turned 0.000 rad, short of the thread run-out 7.854"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "unscrew_cap",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "unstack": {
+  "body": "franka_emika_panda",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "object 0.244 m from target (tol 0.03)"
+   ],
+   "hold": [
+    "object 0.244 m from target (tol 0.03)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "unstack",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "vertical_climb": {
+  "body": "toy_quadrotor",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "held the top 0.00 s (need 1.5; error 1.790 m)"
+   ],
+   "hold": [
+    "held the top 0.00 s (need 1.5; error 1.790 m)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "vertical_climb",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "wall_lift": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "pinned aloft 0.00 s at the end (need 1.0 s; max rise 0.000 m, lift 0.03)"
+   ],
+   "hold": [
+    "pinned aloft 0.00 s at the end (need 1.0 s; max rise 0.000 m, lift 0.03)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "wall_lift",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "waypoints": {
+  "body": "toy_quadrotor",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "visited 0/4 waypoints in order"
+   ],
+   "hold": [
+    "visited 0/4 waypoints in order"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "waypoints",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "wipe": {
+  "body": "toy_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "slid 0.000 m under force in range (need 0.05)"
+   ],
+   "hold": [
+    "slid 0.000 m under force in range (need 0.05)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "wipe",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "wipe_dual": {
+  "body": "toy_dual_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "slid 0.000 m under force in range (need 0.05)"
+   ],
+   "hold": [
+    "slid 0.000 m under force in range (need 0.05)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "wipe_dual",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "wipe_legged": {
+  "body": "toy_legged_arm",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "slid 0.000 m under force in range (need 0.05)"
+   ],
+   "hold": [
+    "slid 0.000 m under force in range (need 0.05)"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "wipe_legged",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ },
+ "yaw_turn": {
+  "body": "toy_quadrotor",
+  "non_vacuous": true,
+  "null_reasons": {
+   "ctrl0": [
+    "heading off by 1.571 rad"
+   ],
+   "hold": [
+    "heading off by 1.571 rad"
+   ]
+  },
+  "nulls": {
+   "ctrl0": false,
+   "hold": false
+  },
+  "skill": "yaw_turn",
+  "skill_ok": true,
+  "skill_reasons": [],
+  "skill_version": "1",
+  "status": "verified",
+  "vacuity_version": "1",
+  "verified": true
+ }
+}

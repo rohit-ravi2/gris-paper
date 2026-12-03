@@ -1,0 +1,32 @@
+# unitree_z1: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: unitree_z1
+category: arm
+model:
+  mjcf: ../../../models/menagerie/unitree_z1/scene.xml
+  menagerie_folder: unitree_z1
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'BSD-3-Clause (Copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")); see models/LICENSES.md; FLAGS: vendor trademark in name:
+    use nominatively only'
+  floor_geom: floor
+base:
+  type: fixed
+  root_body: link00
+support:
+  mode: fixed_base
+keyframes:
+- home
+end_effectors:
+  flange:
+    kind: tool
+    body: link06
+smoke:
+  expect: hold
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/unitree_z1/body.yaml
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
+rated_speed_status: 'UNCITED: unitreerobotics/z1_ros@d3bafd38 searched at the guessed description paths, file not found; OVERSPEED gate disclosed off'

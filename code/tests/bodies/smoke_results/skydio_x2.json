@@ -1,0 +1,60 @@
+{
+ "body": "skydio_x2",
+ "category": "aerial",
+ "mjcf": "models/menagerie/skydio_x2/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "hover",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "thrust": 4
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.44,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 1.0,
+   "z_start": 0.3,
+   "z_end": 0.3,
+   "root_disp": 1.4838168148183173e-15,
+   "qvel_inf": 4.4881642085037186e-15,
+   "effort_max": 0.24996634615384655,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 4,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.43,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 1.0,
+   "z_start": 0.3,
+   "z_end": 0.3,
+   "root_disp": 1.4903394732991334e-15,
+   "qvel_inf": 4.4951306105019625e-15,
+   "effort_max": 0.24996634615384655,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 4,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

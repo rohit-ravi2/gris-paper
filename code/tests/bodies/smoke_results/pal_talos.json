@@ -1,0 +1,60 @@
+{
+ "body": "pal_talos",
+ "category": "humanoid",
+ "mjcf": "models/menagerie/pal_talos/scene_motor.xml",
+ "mujoco": "3.2.7",
+ "expect": "stand",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "torque": 32
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.6,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9996106137873272,
+   "z_start": 1.08,
+   "z_end": 1.0808524084875568,
+   "root_disp": 0.02460382647397779,
+   "qvel_inf": 0.08766154285919245,
+   "effort_max": 0.05456840566736271,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 32,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.79,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9996099869486093,
+   "z_start": 1.08,
+   "z_end": 1.0808515422399712,
+   "root_disp": 0.02462154826727041,
+   "qvel_inf": 0.08766335365058014,
+   "effort_max": 0.05455870109554109,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 32,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

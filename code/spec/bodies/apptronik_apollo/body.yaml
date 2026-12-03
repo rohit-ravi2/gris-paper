@@ -1,0 +1,39 @@
+# apptronik_apollo: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: apptronik_apollo
+category: humanoid
+model:
+  mjcf: ../../../models/menagerie/apptronik_apollo/scene.xml
+  menagerie_folder: apptronik_apollo
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'Apache-2.0 (Copyright [2024] [Apptronik]); see models/LICENSES.md; FLAGS: LICENSE header reads ''Copyright [2024] [Apptronik]'' (template brackets); Apache-2.0
+    otherwise clear.; vendor trademark in name: use nominatively only'
+  floor_geom: floor
+base:
+  type: floating
+  root_body: base_link
+  attitude_body: torso_link
+support:
+  mode: legged
+  foot_bodies:
+  - l_foot_link
+  - r_foot_link
+keyframes:
+- stand
+end_effectors:
+  left_wrist:
+    kind: none
+    body: l_wrist_pitch_link
+  right_wrist:
+    kind: none
+    body: r_wrist_pitch_link
+smoke:
+  expect: stand
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/apptronik_apollo/body.yaml
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
+rated_speed_status: 'UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off'

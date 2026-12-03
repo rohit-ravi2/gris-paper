@@ -1,0 +1,60 @@
+{
+ "body": "boston_dynamics_spot",
+ "category": "quadruped",
+ "mjcf": "models/menagerie/boston_dynamics_spot/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "stand",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "position": 12
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.07,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9999999666873527,
+   "z_start": 0.46,
+   "z_end": 0.43437037124104405,
+   "root_disp": 0.030529871331082023,
+   "qvel_inf": 0.002457145652121962,
+   "effort_max": 0.03016403567726513,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 12,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.14,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9999999687678317,
+   "z_start": 0.46,
+   "z_end": 0.434371149530506,
+   "root_disp": 0.030524254185088605,
+   "qvel_inf": 0.002453980440112171,
+   "effort_max": 0.030155980461215336,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 12,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

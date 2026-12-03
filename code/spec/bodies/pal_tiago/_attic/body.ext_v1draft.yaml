@@ -1,0 +1,41 @@
+# pal_tiago: body spec (v0 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v0
+ext: movement-law/body-spec-ext/v1-draft
+name: pal_tiago
+category: mobile_manipulator
+model:
+  mjcf: <vendored>/pal_tiago/scene_position.xml
+  menagerie_folder: pal_tiago
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: Apache-2.0 (This model is released under an Apache-2.0 License.); see models/LICENSES.md
+  floor_geom: floor
+base:
+  type: floating
+  root_body: base_link
+support:
+  mode: wheeled
+  wheels:
+  - wheel_left_joint
+  - wheel_right_joint
+  passive_contacts: root_low
+keyframes:
+- home
+end_effectors:
+  gripper:
+    kind: parallel_jaw
+    body: arm_7_link
+    pads:
+      left: gripper_left_finger_link
+      right: gripper_right_finger_link
+    closing_actuators:
+    - gripper_left_finger_position
+    - gripper_right_finger_position
+rated_speed: {}
+smoke:
+  expect: roll_still
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: 'Differential drive (velocity actuators) + 4 passive casters; torso lift slide; 7-DoF arm. AMENDED 2026-11-23 after smoke run 1: base-mounted
+  skid/caster geoms declared as passive support (support.passive_contacts: root_low); run 1 counted them as non-support floor contact.'
+tuned: {}

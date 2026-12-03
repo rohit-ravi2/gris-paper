@@ -1,0 +1,383 @@
+{
+ "unitree_g1": {
+  "cited": 29,
+  "uncited": [],
+  "map": {
+   "left_ankle_pitch_joint": "left_ankle_pitch_joint",
+   "left_ankle_roll_joint": "left_ankle_roll_joint",
+   "left_elbow_joint": "left_elbow_joint",
+   "left_hip_pitch_joint": "left_hip_pitch_joint",
+   "left_hip_roll_joint": "left_hip_roll_joint",
+   "left_hip_yaw_joint": "left_hip_yaw_joint",
+   "left_knee_joint": "left_knee_joint",
+   "left_shoulder_pitch_joint": "left_shoulder_pitch_joint",
+   "left_shoulder_roll_joint": "left_shoulder_roll_joint",
+   "left_shoulder_yaw_joint": "left_shoulder_yaw_joint",
+   "left_wrist_pitch_joint": "left_wrist_pitch_joint",
+   "left_wrist_roll_joint": "left_wrist_roll_joint",
+   "left_wrist_yaw_joint": "left_wrist_yaw_joint",
+   "right_ankle_pitch_joint": "right_ankle_pitch_joint",
+   "right_ankle_roll_joint": "right_ankle_roll_joint",
+   "right_elbow_joint": "right_elbow_joint",
+   "right_hip_pitch_joint": "right_hip_pitch_joint",
+   "right_hip_roll_joint": "right_hip_roll_joint",
+   "right_hip_yaw_joint": "right_hip_yaw_joint",
+   "right_knee_joint": "right_knee_joint",
+   "right_shoulder_pitch_joint": "right_shoulder_pitch_joint",
+   "right_shoulder_roll_joint": "right_shoulder_roll_joint",
+   "right_shoulder_yaw_joint": "right_shoulder_yaw_joint",
+   "right_wrist_pitch_joint": "right_wrist_pitch_joint",
+   "right_wrist_roll_joint": "right_wrist_roll_joint",
+   "right_wrist_yaw_joint": "right_wrist_yaw_joint",
+   "waist_pitch_joint": "waist_pitch_joint",
+   "waist_roll_joint": "waist_roll_joint",
+   "waist_yaw_joint": "waist_yaw_joint"
+  }
+ },
+ "unitree_g1_hands": {
+  "cited": 43,
+  "uncited": [],
+  "map": {
+   "left_ankle_pitch_joint": "left_ankle_pitch_joint",
+   "left_ankle_roll_joint": "left_ankle_roll_joint",
+   "left_elbow_joint": "left_elbow_joint",
+   "left_hand_index_0_joint": "left_hand_index_0_joint",
+   "left_hand_index_1_joint": "left_hand_index_1_joint",
+   "left_hand_middle_0_joint": "left_hand_middle_0_joint",
+   "left_hand_middle_1_joint": "left_hand_middle_1_joint",
+   "left_hand_thumb_0_joint": "left_hand_thumb_0_joint",
+   "left_hand_thumb_1_joint": "left_hand_thumb_1_joint",
+   "left_hand_thumb_2_joint": "left_hand_thumb_2_joint",
+   "left_hip_pitch_joint": "left_hip_pitch_joint",
+   "left_hip_roll_joint": "left_hip_roll_joint",
+   "left_hip_yaw_joint": "left_hip_yaw_joint",
+   "left_knee_joint": "left_knee_joint",
+   "left_shoulder_pitch_joint": "left_shoulder_pitch_joint",
+   "left_shoulder_roll_joint": "left_shoulder_roll_joint",
+   "left_shoulder_yaw_joint": "left_shoulder_yaw_joint",
+   "left_wrist_pitch_joint": "left_wrist_pitch_joint",
+   "left_wrist_roll_joint": "left_wrist_roll_joint",
+   "left_wrist_yaw_joint": "left_wrist_yaw_joint",
+   "right_ankle_pitch_joint": "right_ankle_pitch_joint",
+   "right_ankle_roll_joint": "right_ankle_roll_joint",
+   "right_elbow_joint": "right_elbow_joint",
+   "right_hand_index_0_joint": "right_hand_index_0_joint",
+   "right_hand_index_1_joint": "right_hand_index_1_joint",
+   "right_hand_middle_0_joint": "right_hand_middle_0_joint",
+   "right_hand_middle_1_joint": "right_hand_middle_1_joint",
+   "right_hand_thumb_0_joint": "right_hand_thumb_0_joint",
+   "right_hand_thumb_1_joint": "right_hand_thumb_1_joint",
+   "right_hand_thumb_2_joint": "right_hand_thumb_2_joint",
+   "right_hip_pitch_joint": "right_hip_pitch_joint",
+   "right_hip_roll_joint": "right_hip_roll_joint",
+   "right_hip_yaw_joint": "right_hip_yaw_joint",
+   "right_knee_joint": "right_knee_joint",
+   "right_shoulder_pitch_joint": "right_shoulder_pitch_joint",
+   "right_shoulder_roll_joint": "right_shoulder_roll_joint",
+   "right_shoulder_yaw_joint": "right_shoulder_yaw_joint",
+   "right_wrist_pitch_joint": "right_wrist_pitch_joint",
+   "right_wrist_roll_joint": "right_wrist_roll_joint",
+   "right_wrist_yaw_joint": "right_wrist_yaw_joint",
+   "waist_pitch_joint": "waist_pitch_joint",
+   "waist_roll_joint": "waist_roll_joint",
+   "waist_yaw_joint": "waist_yaw_joint"
+  }
+ },
+ "unitree_go1": {
+  "cited": 12,
+  "uncited": [],
+  "map": {
+   "FL_calf_joint": "FL_calf_joint",
+   "FL_hip_joint": "FL_hip_joint",
+   "FL_thigh_joint": "FL_thigh_joint",
+   "FR_calf_joint": "FR_calf_joint",
+   "FR_hip_joint": "FR_hip_joint",
+   "FR_thigh_joint": "FR_thigh_joint",
+   "RL_calf_joint": "RL_calf_joint",
+   "RL_hip_joint": "RL_hip_joint",
+   "RL_thigh_joint": "RL_thigh_joint",
+   "RR_calf_joint": "RR_calf_joint",
+   "RR_hip_joint": "RR_hip_joint",
+   "RR_thigh_joint": "RR_thigh_joint"
+  }
+ },
+ "unitree_a1": {
+  "cited": 12,
+  "uncited": [],
+  "map": {
+   "FL_calf_joint": "FL_calf_joint",
+   "FL_hip_joint": "FL_hip_joint",
+   "FL_thigh_joint": "FL_thigh_joint",
+   "FR_calf_joint": "FR_calf_joint",
+   "FR_hip_joint": "FR_hip_joint",
+   "FR_thigh_joint": "FR_thigh_joint",
+   "RL_calf_joint": "RL_calf_joint",
+   "RL_hip_joint": "RL_hip_joint",
+   "RL_thigh_joint": "RL_thigh_joint",
+   "RR_calf_joint": "RR_calf_joint",
+   "RR_hip_joint": "RR_hip_joint",
+   "RR_thigh_joint": "RR_thigh_joint"
+  }
+ },
+ "unitree_h1": {
+  "cited": 19,
+  "uncited": [],
+  "map": {
+   "left_ankle": "left_ankle_joint",
+   "left_elbow": "left_elbow_joint",
+   "left_hip_pitch": "left_hip_pitch_joint",
+   "left_hip_roll": "left_hip_roll_joint",
+   "left_hip_yaw": "left_hip_yaw_joint",
+   "left_knee": "left_knee_joint",
+   "left_shoulder_pitch": "left_shoulder_pitch_joint",
+   "left_shoulder_roll": "left_shoulder_roll_joint",
+   "left_shoulder_yaw": "left_shoulder_yaw_joint",
+   "right_ankle": "right_ankle_joint",
+   "right_elbow": "right_elbow_joint",
+   "right_hip_pitch": "right_hip_pitch_joint",
+   "right_hip_roll": "right_hip_roll_joint",
+   "right_hip_yaw": "right_hip_yaw_joint",
+   "right_knee": "right_knee_joint",
+   "right_shoulder_pitch": "right_shoulder_pitch_joint",
+   "right_shoulder_roll": "right_shoulder_roll_joint",
+   "right_shoulder_yaw": "right_shoulder_yaw_joint",
+   "torso": "torso_joint"
+  }
+ },
+ "anybotics_anymal_c": {
+  "cited": 12,
+  "uncited": [],
+  "map": {
+   "LF_HAA": "LF_HAA",
+   "LF_HFE": "LF_HFE",
+   "LF_KFE": "LF_KFE",
+   "LH_HAA": "LH_HAA",
+   "LH_HFE": "LH_HFE",
+   "LH_KFE": "LH_KFE",
+   "RF_HAA": "RF_HAA",
+   "RF_HFE": "RF_HFE",
+   "RF_KFE": "RF_KFE",
+   "RH_HAA": "RH_HAA",
+   "RH_HFE": "RH_HFE",
+   "RH_KFE": "RH_KFE"
+  }
+ },
+ "rethink_robotics_sawyer": {
+  "cited": 7,
+  "uncited": [],
+  "map": {
+   "right_j0": "right_j0",
+   "right_j1": "right_j1",
+   "right_j2": "right_j2",
+   "right_j3": "right_j3",
+   "right_j4": "right_j4",
+   "right_j5": "right_j5",
+   "right_j6": "right_j6"
+  }
+ },
+ "trossen_vx300s": {
+  "cited": 7,
+  "uncited": [],
+  "map": {
+   "elbow": "elbow",
+   "forearm_roll": "forearm_roll",
+   "left_finger": "left_finger",
+   "shoulder": "shoulder",
+   "waist": "waist",
+   "wrist_angle": "wrist_angle",
+   "wrist_rotate": "wrist_rotate"
+  }
+ },
+ "aloha": {
+  "cited": 14,
+  "uncited": [],
+  "map": {
+   "left/elbow": "elbow",
+   "left/forearm_roll": "forearm_roll",
+   "left/left_finger": "left_finger",
+   "left/shoulder": "shoulder",
+   "left/waist": "waist",
+   "left/wrist_angle": "wrist_angle",
+   "left/wrist_rotate": "wrist_rotate",
+   "right/elbow": "elbow",
+   "right/forearm_roll": "forearm_roll",
+   "right/left_finger": "left_finger",
+   "right/shoulder": "shoulder",
+   "right/waist": "waist",
+   "right/wrist_angle": "wrist_angle",
+   "right/wrist_rotate": "wrist_rotate"
+  }
+ },
+ "kinova_gen3": {
+  "cited": 7,
+  "uncited": [],
+  "map": {
+   "joint_1": "joint_1",
+   "joint_2": "joint_2",
+   "joint_3": "joint_3",
+   "joint_4": "joint_4",
+   "joint_5": "joint_5",
+   "joint_6": "joint_6",
+   "joint_7": "joint_7"
+  }
+ },
+ "ufactory_xarm7": {
+  "cited": 7,
+  "uncited": [],
+  "map": {
+   "joint1": "joint1",
+   "joint2": "joint2",
+   "joint3": "joint3",
+   "joint4": "joint4",
+   "joint5": "joint5",
+   "joint6": "joint6",
+   "joint7": "joint7"
+  }
+ },
+ "ufactory_lite6": {
+  "cited": 6,
+  "uncited": [],
+  "map": {
+   "joint1": "joint1",
+   "joint2": "joint2",
+   "joint3": "joint3",
+   "joint4": "joint4",
+   "joint5": "joint5",
+   "joint6": "joint6"
+  }
+ },
+ "franka_emika_panda": {
+  "cited": 7,
+  "uncited": [],
+  "map": {
+   "joint1": "joint1",
+   "joint2": "joint2",
+   "joint3": "joint3",
+   "joint4": "joint4",
+   "joint5": "joint5",
+   "joint6": "joint6",
+   "joint7": "joint7"
+  }
+ },
+ "franka_fr3": {
+  "cited": 7,
+  "uncited": [],
+  "map": {
+   "fr3_joint1": "joint1",
+   "fr3_joint2": "joint2",
+   "fr3_joint3": "joint3",
+   "fr3_joint4": "joint4",
+   "fr3_joint5": "joint5",
+   "fr3_joint6": "joint6",
+   "fr3_joint7": "joint7"
+  }
+ },
+ "universal_robots_ur5e": {
+  "cited": 6,
+  "uncited": [],
+  "map": {
+   "elbow_joint": "elbow_joint",
+   "shoulder_lift_joint": "shoulder_lift_joint",
+   "shoulder_pan_joint": "shoulder_pan_joint",
+   "wrist_1_joint": "wrist_1_joint",
+   "wrist_2_joint": "wrist_2_joint",
+   "wrist_3_joint": "wrist_3_joint"
+  }
+ },
+ "universal_robots_ur10e": {
+  "cited": 6,
+  "uncited": [],
+  "map": {
+   "elbow_joint": "elbow_joint",
+   "shoulder_lift_joint": "shoulder_lift_joint",
+   "shoulder_pan_joint": "shoulder_pan_joint",
+   "wrist_1_joint": "wrist_1_joint",
+   "wrist_2_joint": "wrist_2_joint",
+   "wrist_3_joint": "wrist_3_joint"
+  }
+ },
+ "agility_cassie": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "anybotics_anymal_b": {
+  "status": "UNCITED: anymal_b_simple_description not checked; ANYmal C limits are a different robot; OVERSPEED gate disclosed off"
+ },
+ "apptronik_apollo": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "berkeley_humanoid": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "bitcraze_crazyflie_2": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "booster_t1": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "boston_dynamics_spot": {
+  "status": "UNCITED: no Boston Dynamics-published joint velocity limit found (spot-sdk publishes none in a URDF; community spot_ros URDFs are not primary); OVERSPEED gate disclosed off"
+ },
+ "boston_dynamics_spot_arm": {
+  "status": "UNCITED: as boston_dynamics_spot; OVERSPEED gate disclosed off"
+ },
+ "fourier_n1": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "google_barkour_vb": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "google_robot": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "hello_robot_stretch_3": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "kuka_iiwa_14": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "leap_hand_right": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "pal_talos": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "pal_tiago": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "pal_tiago_dual": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "rainbow_robotics_rby1": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "robot_soccer_kit": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "robotiq_2f85": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "robotis_op3": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "shadow_hand_right": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "skydio_x2": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "stanford_tidybot": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "toddlerbot_2xc": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ },
+ "unitree_go2": {
+  "status": "CITED 12 rows (pre-existing)"
+ },
+ "unitree_z1": {
+  "status": "UNCITED: unitreerobotics/z1_ros@d3bafd38 searched at the guessed description paths, file not found; OVERSPEED gate disclosed off"
+ },
+ "wonik_allegro_right": {
+  "status": "UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off"
+ }
+}

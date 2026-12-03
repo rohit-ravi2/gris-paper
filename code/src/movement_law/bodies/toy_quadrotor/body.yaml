@@ -1,0 +1,9 @@
+schema: movement-law/body-spec/v1
+name: toy_quadrotor
+model: {mjcf: model.xml, license: "Apache-2.0 (own work, see LICENSE)", floor_geom: floor}
+base: {type: floating, root_body: frame, attitude_body: frame}
+support: {mode: aerial, contacts: [], stability: {up_min: 0.5}}
+end_effectors: {}
+actuators: []
+sim: {dt_opt: 0.001, dt_check: 0.0005}
+tuned: {}

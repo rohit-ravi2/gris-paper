@@ -1,0 +1,61 @@
+{
+ "body": "robot_soccer_kit",
+ "category": "wheeled",
+ "mjcf": "models/menagerie/robot_soccer_kit/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "roll_still",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "velocity": 3,
+  "position": 1
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.21,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9999999677622758,
+   "z_start": 0.01855302576060744,
+   "z_end": 0.017316772363948834,
+   "root_disp": 0.0012362574862237467,
+   "qvel_inf": 1.8404467490653565e-06,
+   "effort_max": 0.0,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": -0.0114,
+   "n_limited_actuators": 0,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.48,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9999999678216632,
+   "z_start": 0.01855302576060744,
+   "z_end": 0.017316779418827186,
+   "root_disp": 0.0012362541091071283,
+   "qvel_inf": 3.1691687585750643e-06,
+   "effort_max": 0.0,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": -0.0114,
+   "n_limited_actuators": 0,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

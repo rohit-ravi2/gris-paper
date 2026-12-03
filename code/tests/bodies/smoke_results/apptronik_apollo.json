@@ -1,0 +1,60 @@
+{
+ "body": "apptronik_apollo",
+ "category": "humanoid",
+ "mjcf": "models/menagerie/apptronik_apollo/scene.xml",
+ "mujoco": "3.2.7",
+ "expect": "stand",
+ "compile_ok": true,
+ "names_missing": [],
+ "derived_base": "floating",
+ "base_matches_spec": true,
+ "actuator_kinds": {
+  "position": 32
+ },
+ "episodes": [
+  {
+   "dt": 0.001,
+   "T": 1.0,
+   "steps": 1000,
+   "wall_s": 0.13,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9996206664738508,
+   "z_start": 1.04722,
+   "z_end": 1.035159217759941,
+   "root_disp": 0.0584076357584103,
+   "qvel_inf": 0.023305171864033927,
+   "effort_max": 0.32790992716478967,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 32,
+   "expect_met": true
+  },
+  {
+   "dt": 0.0005,
+   "T": 1.0,
+   "steps": 2000,
+   "wall_s": 0.24,
+   "finite": true,
+   "warnings": {},
+   "numerics_ok": true,
+   "up": 0.9996220664027328,
+   "z_start": 1.04722,
+   "z_end": 1.0351638417005544,
+   "root_disp": 0.058340861519625746,
+   "qvel_inf": 0.023355828843636354,
+   "effort_max": 0.3279231156669804,
+   "nonfoot_floor_contact": [],
+   "unsupported_actuators": [],
+   "placed_on_floor": null,
+   "n_limited_actuators": 32,
+   "expect_met": true
+  }
+ ],
+ "numerics_ok": true,
+ "expect_met": true,
+ "two_dt_agree": true,
+ "pass": true
+}

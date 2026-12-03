@@ -1,0 +1,37 @@
+# robotiq_2f85: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: robotiq_2f85
+category: gripper
+model:
+  mjcf: ../../../models/menagerie/robotiq_2f85/scene.xml
+  menagerie_folder: robotiq_2f85
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'BSD-2-Clause (Copyright (c) 2013, ROS-Industrial); see models/LICENSES.md; FLAGS: 2-clause text (no non-endorsement clause); permissive'
+  floor_geom: floor
+base:
+  type: fixed
+  root_body: base_mount
+support:
+  mode: fixed_base
+keyframes: []
+end_effectors:
+  gripper:
+    kind: parallel_jaw
+    body: base
+    site: pinch
+    pads:
+      left: left_pad
+      right: right_pad
+    closing_actuators:
+    - fingers_actuator
+smoke:
+  expect: hold
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: Stand-alone gripper (linkage closed by equality constraints, tendon actuator). Scene includes a free object.
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/robotiq_2f85/body.yaml
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
+rated_speed_status: 'UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off'

@@ -1,0 +1,34 @@
+# agility_cassie: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: agility_cassie
+category: biped
+model:
+  mjcf: ../../../models/menagerie/agility_cassie/scene.xml
+  menagerie_folder: agility_cassie
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'MIT (Copyright (c) 2022 Agility Robotics); see models/LICENSES.md; FLAGS: vendor trademark in name: use nominatively only'
+  floor_geom: floor
+base:
+  type: floating
+  root_body: cassie-pelvis
+support:
+  mode: legged
+  foot_bodies:
+  - left-foot
+  - right-foot
+  foot_shape: line
+keyframes:
+- home
+end_effectors: {}
+smoke:
+  expect: numerics_only
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: 'Closed-chain legs (equality constraints, ball joints, passive springs), 10 geared torque motors (gear 16/25/50): the legacy stock_tau would read the motor-side
+  limit, 16-50x low. Prediction numerics_only: a joint hold cannot balance an underactuated biped.'
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/agility_cassie/body.yaml
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
+rated_speed_status: 'UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off'

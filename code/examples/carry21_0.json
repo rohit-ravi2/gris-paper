@@ -1,0 +1,1 @@
+{"name": "carry21_0", "shape": "carry", "load": {"strategy": "hands", "obj": "pot", "mass": 4.7}, "goal": [["load_held", 10.0]]}

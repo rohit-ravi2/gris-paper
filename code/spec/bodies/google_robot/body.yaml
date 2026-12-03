@@ -1,0 +1,35 @@
+# google_robot: body spec (v1 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: google_robot
+category: arm
+model:
+  mjcf: ../../../models/menagerie/google_robot/scene.xml
+  menagerie_folder: google_robot
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: Apache-2.0 (This model is released under an Apache-2.0 License.); see models/LICENSES.md
+  floor_geom: floor
+base:
+  type: fixed
+  root_body: base_link
+support:
+  mode: fixed_base
+keyframes: []
+end_effectors:
+  gripper:
+    kind: parallel_jaw
+    body: link_gripper
+    site: gripper
+    pads:
+      left: link_finger_tip_left
+      right: link_finger_tip_right
+smoke:
+  expect: hold
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: Everyday Robots arm + torso; the Menagerie model has NO mobile base (welded), so it is an arm here. Actuators are unnamed.
+tuned: {}
+_spec_file: /home/rohit/work/robot-bodies/v101/spec/bodies/google_robot/body.yaml
+migrated: 2026-11-23 to body-spec v1 by bodyspec.adapters.migrate_v1 (old file in _attic/body.ext_v1draft.yaml); mjcf spec-relative
+rated_speed_status: 'UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off'

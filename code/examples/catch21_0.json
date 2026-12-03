@@ -1,0 +1,1 @@
+{"name": "catch21_0", "shape": "catch", "scene": {"objects": [{"id": "ball", "kind": "ball", "xy": [0.6, 0.0], "toss": {"p0": [2.879, -1.323, 0.25], "T": 0.759}}]}, "goal": [["caught", "ball"]]}

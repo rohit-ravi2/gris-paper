@@ -1,0 +1,20 @@
+schema: movement-law/body-spec/v1
+name: toy_hand
+model:
+  mjcf: model.xml
+  license: Apache-2.0 (own work, see LICENSE)
+  floor_geom: floor
+base: {type: fixed, root_body: palm, attitude_body: palm}
+support:
+  mode: fixed_base
+end_effectors:
+  hand:
+    kind: dex_hand
+    body: palm
+    distal: {index: index_ds, middle: middle_ds, thumb: thumb_ds}
+    tip_axis: {index: +x, middle: +x, thumb: +x}
+    closing_actuators: [index_mcp_act, middle_mcp_act, thumb_mcp_act]
+keyframes: []
+actuators: []          # every limit is derived from the MJCF (forcerange); nothing cited, nothing tuned
+sim: {dt_opt: 0.001, dt_check: 0.0005}
+tuned: {}

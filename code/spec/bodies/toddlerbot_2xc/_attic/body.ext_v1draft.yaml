@@ -1,0 +1,37 @@
+# toddlerbot_2xc: body spec (v0 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v0
+ext: movement-law/body-spec-ext/v1-draft
+name: toddlerbot_2xc
+category: humanoid
+model:
+  mjcf: <vendored>/toddlerbot_2xc/scene.xml
+  menagerie_folder: toddlerbot_2xc
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: MIT (Copyright (c) 2023 Haochen Shi); see models/LICENSES.md
+  floor_geom: floor
+base:
+  type: floating
+  root_body: torso
+support:
+  mode: legged
+  foot_bodies:
+  - left_ankle_roll_link
+  - right_ankle_roll_link
+keyframes:
+- home
+end_effectors:
+  left_hand:
+    kind: none
+    body: left_hand
+    site: left_hand_center
+  right_hand:
+    kind: none
+    body: right_hand
+    site: right_hand_center
+rated_speed: {}
+smoke:
+  expect: stand
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+tuned: {}

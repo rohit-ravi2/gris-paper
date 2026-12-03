@@ -1,0 +1,43 @@
+# pal_talos: body spec (v0 + ext draft). Authored 2026-11-23 (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v0
+ext: movement-law/body-spec-ext/v1-draft
+name: pal_talos
+category: humanoid
+model:
+  mjcf: <vendored>/pal_talos/scene_motor.xml
+  menagerie_folder: pal_talos
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: Apache-2.0 (This model is released under an Apache-2.0 License.); see models/LICENSES.md
+  floor_geom: floor
+base:
+  type: floating
+  root_body: base_link
+support:
+  mode: legged
+  foot_bodies:
+  - leg_left_6_link
+  - leg_right_6_link
+keyframes:
+- '#0'
+end_effectors:
+  left_hand:
+    kind: parallel_jaw
+    body: gripper_left_motor_double_link
+    site: left_palm
+    closing_actuators:
+    - gripper_left_joint_torque
+  right_hand:
+    kind: parallel_jaw
+    body: gripper_right_motor_double_link
+    site: right_palm
+    closing_actuators:
+    - gripper_right_joint_torque
+rated_speed: {}
+smoke:
+  expect: stand
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+notes: 'Torque-motor variant (scene_motor.xml). The model''s only keyframe is unnamed, so the spec starts at qpos0. AMENDED 2026-11-23 after smoke
+  run 1 (fell from qpos0): use the model''s unnamed keyframe by index (#0).'
+tuned: {}

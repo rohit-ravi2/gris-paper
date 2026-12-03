@@ -1,0 +1,45 @@
+# Unitree G1 (29 DoF, no hands). Body spec v0. Every name below used to be a literal in the engine (file:line in comments);
+# the engine now reads it from here. Joint ratings and provenance stay in spec/g1.yaml (`ratings`).
+schema: movement-law/body-spec/v0
+name: G1
+legacy: true                       # registered before the body-spec layer; legacy code paths, results unchanged
+model:
+  mjcf: <menagerie>/unitree_g1/scene_mjx.xml            # branch_i.MJCF
+  license: BSD-3-Clause (Unitree Robotics; menagerie unitree_g1/LICENSE)
+  floor_geom: floor
+  scene_dir: <menagerie>/unitree_g1                     # engine/world.py SCENE_DIRS
+  scene_base: <menagerie>/unitree_g1/scene_mjx.xml      # engine/world.py BASE
+ratings: <repo>/spec/g1.yaml
+base:
+  type: floating
+  root_body: pelvis                # world.py, simu.py, object_path.py, RobotBody.upright (body 1)
+  attitude_body: torso_link        # balance.py, branch_i validity, object_path upright
+support:
+  mode: legged
+  foot_bodies: [left_ankle_roll_link, right_ankle_roll_link]          # branch_i.ROBOTS
+  foot_sites: {left_ankle_roll_link: left_foot, right_ankle_roll_link: right_foot}   # balance.foot_points
+  foot_shape: surface
+  stability: {up_min: 0.85, com_height_min_frac: 0.6}                 # balance.py:203, object_path balanced
+keyframes: [knees_bent, home]
+end_effectors:
+  right_hand: {kind: weld, body: right_wrist_yaw_link, site: right_palm}   # world.py HAND (abstract weld grasp)
+roles:                             # balance.py JN (standing/landing controller joint roles)
+  ap: [left_ankle_pitch_joint, right_ankle_pitch_joint]
+  ar: [left_ankle_roll_joint, right_ankle_roll_joint]
+  kn: [left_knee_joint, right_knee_joint]
+  hp: [left_hip_pitch_joint, right_hip_pitch_joint]
+  hr: [left_hip_roll_joint, right_hip_roll_joint]
+  wp: [waist_pitch_joint]
+crouch_dir: {kn: 1.0, hp: -0.75, ap: -0.45}                           # balance.py CROUCH_DIR
+tuned:                             # NOT spec-derived: fitted in Phase 14. A body with entries here is "spec + tuning".
+  landing_controller: <repo>/results/phase14/balance_tuning.json      # core.LANDING_PAR
+task_config:                       # throw.CFG (whole-body reach/throw tasks)
+  hand_site: right_palm
+  driven: [left_hip_pitch_joint, left_hip_yaw_joint, left_knee_joint, left_ankle_pitch_joint,
+           right_hip_pitch_joint, right_hip_yaw_joint, right_knee_joint, right_ankle_pitch_joint,
+           waist_yaw_joint, waist_pitch_joint,
+           right_shoulder_pitch_joint, right_shoulder_roll_joint, right_shoulder_yaw_joint,
+           right_elbow_joint, right_wrist_pitch_joint,
+           left_shoulder_pitch_joint, left_shoulder_roll_joint]
+  groups: {legs: [hip, knee, ankle], trunk: [waist], shoulder: [right_shoulder], elbow: [right_elbow], wrist: [right_wrist], counter_arm: [left_shoulder]}
+  segments: [pelvis, torso_link, right_shoulder_yaw_link, right_elbow_link, right_wrist_yaw_link]

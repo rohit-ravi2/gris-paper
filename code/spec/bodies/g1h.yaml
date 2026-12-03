@@ -1,0 +1,75 @@
+# Unitree G1 with Dex3 hands (menagerie g1_with_hands + a palm site; spec/g1_hands_palm/). Same body ratings as the G1.
+schema: movement-law/body-spec/v0
+name: G1H
+legacy: true
+model:
+  mjcf: <menagerie>/unitree_g1/scene_hands_palm.xml
+  license: BSD-3-Clause (Unitree Robotics; menagerie unitree_g1/LICENSE)
+  floor_geom: floor
+  scene_dir: <menagerie>/unitree_g1
+  scene_base: <menagerie>/unitree_g1/scene_hands_palm.xml
+ratings: <repo>/spec/g1.yaml
+base: {type: floating, root_body: pelvis, attitude_body: torso_link}
+support:
+  mode: legged
+  foot_bodies: [left_ankle_roll_link, right_ankle_roll_link]
+  foot_sites: {left_ankle_roll_link: left_foot, right_ankle_roll_link: right_foot}
+  foot_shape: surface
+  stability: {up_min: 0.85, com_height_min_frac: 0.6}
+keyframes: [knees_bent, pregrasp, ready, stand]
+end_effectors:
+  right_hand:
+    kind: dex_hand
+    body: right_wrist_yaw_link                                       # world.py HAND, object_path hb, precision_pinch Hand
+    site: right_palm
+    body_prefix: right_hand                                          # world.py hand_bodies, precision_pinch HAND
+    arm_chain: [right_shoulder_pitch_joint, right_shoulder_roll_joint, right_shoulder_yaw_joint, right_elbow_joint,
+                right_wrist_roll_joint, right_wrist_pitch_joint, right_wrist_yaw_joint]          # precision_pinch.ARM
+    closing_joints: [right_hand_thumb_0_joint, right_hand_thumb_1_joint, right_hand_thumb_2_joint, right_hand_index_0_joint,
+                     right_hand_index_1_joint, right_hand_middle_0_joint, right_hand_middle_1_joint]   # world.FINGER_JOINTS, precision_pinch.FJ
+    open:  {right_hand_thumb_0_joint: 0.0, right_hand_thumb_1_joint: -0.3, right_hand_thumb_2_joint: 0.0, right_hand_index_0_joint: 0.0,
+            right_hand_index_1_joint: 0.0, right_hand_middle_0_joint: 0.0, right_hand_middle_1_joint: 0.0}
+    close: {right_hand_thumb_0_joint: 0.0, right_hand_thumb_1_joint: -0.3, right_hand_thumb_2_joint: -1.0, right_hand_index_0_joint: 1.2,
+            right_hand_index_1_joint: 1.3, right_hand_middle_0_joint: 1.2, right_hand_middle_1_joint: 1.3}
+    pads: {thumb: right_hand_thumb_2_link, index: right_hand_index_1_link, middle: right_hand_middle_1_link}   # object_path.CONTACT_LINK
+    mirror_body: left_wrist_yaw_link                                  # left side = name swap right_ -> left_ (precision_pinch.side)
+roles:
+  ap: [left_ankle_pitch_joint, right_ankle_pitch_joint]
+  ar: [left_ankle_roll_joint, right_ankle_roll_joint]
+  kn: [left_knee_joint, right_knee_joint]
+  hp: [left_hip_pitch_joint, right_hip_pitch_joint]
+  hr: [left_hip_roll_joint, right_hip_roll_joint]
+  wp: [waist_pitch_joint]
+crouch_dir: {kn: 1.0, hp: -0.75, ap: -0.45}
+effect_targets:
+  table_top_z: 0.64                 # precision_pinch.TOP
+  nominal_object_xy: [0.30, -0.24]  # precision_pinch.OBJ_XY (root frame, right side)
+tuned:
+  landing_controller: <repo>/results/phase14/balance_tuning.json
+actuators:                          # TG-1 classes: Dex3 finger servos are descriptive (TG-1H); everything else graded
+  - {name: right_hand_thumb_0_joint, role: finger, tg_class: descriptive}
+  - {name: right_hand_thumb_1_joint, role: finger, tg_class: descriptive}
+  - {name: right_hand_thumb_2_joint, role: finger, tg_class: descriptive}
+  - {name: right_hand_index_0_joint, role: finger, tg_class: descriptive}
+  - {name: right_hand_index_1_joint, role: finger, tg_class: descriptive}
+  - {name: right_hand_middle_0_joint, role: finger, tg_class: descriptive}
+  - {name: right_hand_middle_1_joint, role: finger, tg_class: descriptive}
+  - {name: left_hand_thumb_0_joint, role: finger, tg_class: descriptive}
+  - {name: left_hand_thumb_1_joint, role: finger, tg_class: descriptive}
+  - {name: left_hand_thumb_2_joint, role: finger, tg_class: descriptive}
+  - {name: left_hand_index_0_joint, role: finger, tg_class: descriptive}
+  - {name: left_hand_index_1_joint, role: finger, tg_class: descriptive}
+  - {name: left_hand_middle_0_joint, role: finger, tg_class: descriptive}
+  - {name: left_hand_middle_1_joint, role: finger, tg_class: descriptive}
+task_config:
+  hand_site: right_palm
+  driven: [left_hip_pitch_joint, left_hip_yaw_joint, left_knee_joint, left_ankle_pitch_joint,
+           right_hip_pitch_joint, right_hip_yaw_joint, right_knee_joint, right_ankle_pitch_joint,
+           waist_yaw_joint, waist_pitch_joint,
+           right_shoulder_pitch_joint, right_shoulder_roll_joint, right_shoulder_yaw_joint,
+           right_elbow_joint, right_wrist_pitch_joint,
+           left_shoulder_pitch_joint, left_shoulder_roll_joint,
+           right_wrist_roll_joint, right_wrist_yaw_joint]
+  groups: {legs: [hip, knee, ankle], trunk: [waist], shoulder: [right_shoulder], elbow: [right_elbow], wrist: [right_wrist], counter_arm: [left_shoulder]}
+  segments: [pelvis, torso_link, right_shoulder_yaw_link, right_elbow_link, right_wrist_yaw_link]
+  mjcf: <models>/mujoco_menagerie/unitree_g1/scene_hands_palm.xml

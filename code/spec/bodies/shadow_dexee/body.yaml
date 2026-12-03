@@ -1,0 +1,39 @@
+# shadow_dexee: body spec (v1 + ext draft). Authored 2026-11-23 ~17:45 EST (bodies-dev) from the compiled vendored model.
+schema: movement-law/body-spec/v1
+ext: movement-law/body-spec-ext/v1-draft
+name: shadow_dexee
+category: hand
+model:
+  mjcf: ../../../models/_derived/bodies/shadow_dexee/scene.xml
+  derived_from: ../../../models/menagerie/shadow_dexee/scene.xml
+  derivation: 'models/tools/reroot.py: the vendored model has 4 world-attached roots (hand_base, F0/, F1/, F2/); the 3 finger roots are re-parented
+    under hand_base (whose frame is the world frame), pose-preserving; checked by tests/bodies/test_bodies_reroot.py (all body world poses, masses, ranges equal)'
+  menagerie_folder: shadow_dexee
+  menagerie_commit: 370c43965323c0944b433b202aac5058b5f907a9
+  license: 'Apache-2.0 (Copyright 2022 Shadow Robot Company Ltd); see models/LICENSES.md; FLAGS: vendor trademark in name: use nominatively only'
+  floor_geom: floor
+base:
+  type: fixed
+  root_body: hand_base
+support:
+  mode: fixed_base
+keyframes: []
+end_effectors:
+  hand:
+    kind: dex_hand
+    body: hand_base
+    distal:
+      thumb: F0/finger_distal
+      index: F1/finger_distal
+      middle: F2/finger_distal
+    distal_note: 'DEX-EE has 3 identical fingers and no thumb; F0 (y = +0.05) opposes F1/F2 (y = -0.029), so F0 is declared the opposing ("thumb") finger'
+smoke:
+  expect: hold
+  T: 1.0
+  predicted: 2026-11-23, written before the first smoke run
+derived: everything else (tree, ranges, actuators, gear-aware ratings, contact geoms) is read from the MJCF by bodyspec.adapters.mjcf
+capability_hints: null
+notes: '12 mujoco.pid plugin actuators (position setpoint, asymmetric forcerange), gravcomp 1 on every body. The adapters treat pid plugin actuators as
+  position servos with setpoint = start joint position.'
+tuned: {}
+rated_speed_status: 'UNCITED: not yet searched (2026-11-23); OVERSPEED gate disclosed off'

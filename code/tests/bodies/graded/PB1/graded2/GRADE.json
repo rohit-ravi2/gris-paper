@@ -1,0 +1,1378 @@
+{
+ "n_episodes": 2000,
+ "errors": [],
+ "bodies": {
+  "agility_cassie": {
+   "category": "biped",
+   "expect": "numerics_only",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "aloha": {
+   "category": "dual_arm",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "anybotics_anymal_b": {
+   "category": "quadruped",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "anybotics_anymal_c": {
+   "category": "quadruped",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "apptronik_apollo": {
+   "category": "humanoid",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "berkeley_humanoid": {
+   "category": "humanoid",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    }
+   },
+   "hold_certified": false
+  },
+  "bitcraze_crazyflie_2": {
+   "category": "aerial",
+   "expect": "hover",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "booster_t1": {
+   "category": "humanoid",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    }
+   },
+   "hold_certified": false
+  },
+  "boston_dynamics_spot": {
+   "category": "quadruped",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "boston_dynamics_spot_arm": {
+   "category": "mobile_manipulator",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "fourier_n1": {
+   "category": "humanoid",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    }
+   },
+   "hold_certified": false
+  },
+  "franka_emika_panda": {
+   "category": "arm",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "franka_fr3": {
+   "category": "arm",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "google_barkour_vb": {
+   "category": "quadruped",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "google_robot": {
+   "category": "arm",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "hello_robot_stretch_3": {
+   "category": "mobile_manipulator",
+   "expect": "roll_still",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "kinova_gen3": {
+   "category": "arm",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "kuka_iiwa_14": {
+   "category": "arm",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "leap_hand_right": {
+   "category": "hand",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "pal_talos": {
+   "category": "humanoid",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    }
+   },
+   "hold_certified": false
+  },
+  "pal_tiago": {
+   "category": "mobile_manipulator",
+   "expect": "roll_still",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "pal_tiago_dual": {
+   "category": "mobile_manipulator",
+   "expect": "roll_still",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "rainbow_robotics_rby1": {
+   "category": "mobile_manipulator",
+   "expect": "roll_still",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "rethink_robotics_sawyer": {
+   "category": "arm",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "robot_soccer_kit": {
+   "category": "wheeled",
+   "expect": "roll_still",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "robotiq_2f85": {
+   "category": "gripper",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "robotis_op3": {
+   "category": "humanoid",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "shadow_hand_right": {
+   "category": "hand",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "skydio_x2": {
+   "category": "aerial",
+   "expect": "hover",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "stanford_tidybot": {
+   "category": "mobile_manipulator",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "toddlerbot_2xc": {
+   "category": "humanoid",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    }
+   },
+   "hold_certified": false
+  },
+  "trossen_vx300s": {
+   "category": "arm",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "ufactory_lite6": {
+   "category": "arm",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "ufactory_xarm7": {
+   "category": "arm",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "unitree_a1": {
+   "category": "quadruped",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "unitree_g1": {
+   "category": "humanoid",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "unitree_g1_hands": {
+   "category": "humanoid",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "unitree_go1": {
+   "category": "quadruped",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "unitree_go2": {
+   "category": "quadruped",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "unitree_h1": {
+   "category": "humanoid",
+   "expect": "stand",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    },
+    "P2_push": {
+     "n": 10,
+     "met": 0,
+     "passed": false
+    }
+   },
+   "hold_certified": false
+  },
+  "unitree_z1": {
+   "category": "arm",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "universal_robots_ur10e": {
+   "category": "arm",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "universal_robots_ur5e": {
+   "category": "arm",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  },
+  "wonik_allegro_right": {
+   "category": "hand",
+   "expect": "hold",
+   "conds": {
+    "nominal": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_up": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P1_mass_dn": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    },
+    "P3_mu06": {
+     "n": 10,
+     "met": 10,
+     "passed": true
+    }
+   },
+   "hold_certified": true
+  }
+ },
+ "certified_by_category": {
+  "aerial": "2/2",
+  "arm": "12/12",
+  "biped": "1/1",
+  "dual_arm": "1/1",
+  "gripper": "1/1",
+  "hand": "3/3",
+  "humanoid": "4/10",
+  "mobile_manipulator": "6/6",
+  "quadruped": "7/7",
+  "wheeled": "1/1"
+ },
+ "certified_total": "38/44",
+ "condition_pass": {
+  "P1_mass_dn": "38/44",
+  "P1_mass_up": "38/44",
+  "P2_push": "18/24",
+  "P3_mu06": "38/44",
+  "nominal": "38/44"
+ },
+ "failing": {
+  "berkeley_humanoid": {
+   "nominal": "0/10",
+   "P1_mass_up": "0/10",
+   "P1_mass_dn": "0/10",
+   "P3_mu06": "0/10",
+   "P2_push": "0/10"
+  },
+  "booster_t1": {
+   "nominal": "0/10",
+   "P1_mass_up": "0/10",
+   "P1_mass_dn": "0/10",
+   "P3_mu06": "0/10",
+   "P2_push": "0/10"
+  },
+  "fourier_n1": {
+   "nominal": "0/10",
+   "P1_mass_up": "0/10",
+   "P1_mass_dn": "0/10",
+   "P3_mu06": "0/10",
+   "P2_push": "0/10"
+  },
+  "pal_talos": {
+   "nominal": "0/10",
+   "P1_mass_up": "0/10",
+   "P1_mass_dn": "0/10",
+   "P3_mu06": "0/10",
+   "P2_push": "0/10"
+  },
+  "toddlerbot_2xc": {
+   "nominal": "0/10",
+   "P1_mass_up": "0/10",
+   "P1_mass_dn": "0/10",
+   "P3_mu06": "0/10",
+   "P2_push": "0/10"
+  },
+  "unitree_h1": {
+   "nominal": "0/10",
+   "P1_mass_up": "0/10",
+   "P1_mass_dn": "0/10",
+   "P3_mu06": "0/10",
+   "P2_push": "0/10"
+  }
+ }
+}

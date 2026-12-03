@@ -1,0 +1,87 @@
+{
+ "made": "2026-11-23 14:58 EST",
+ "env": {
+  "H2_SEED": "0",
+  "H5_CLOSE": "h2"
+ },
+ "identity": {
+  "registration_equal": true,
+  "prediction_equal": {
+   "registration": true,
+   "finger_span_mm": true,
+   "tripod_threshold_mm": true,
+   "mu": true,
+   "contact": true,
+   "solver": true,
+   "objects": false
+  },
+  "plans_equal": {
+   "peg": false,
+   "cube2": false,
+   "cube3": false,
+   "pen": false
+  },
+  "scene_identical_to_legacy_cached": [],
+  "scene_written_in": "/home/rohit/work/robot-bodies/v101/models/_derived/hands/shadow_hand_right",
+  "replay_cube2_zA": {
+   "s0/nominal@1ms": {
+    "equal": false,
+    "diff_keys": [
+     "c_err_mm",
+     "cost",
+     "hand_table_fmax",
+     "pen_min_mm",
+     "slip_hold"
+    ],
+    "ok": true,
+    "recorded_ok": true,
+    "wall_s": 2.7,
+    "got": {
+     "c_err_mm": 2.9,
+     "cost": 0.084,
+     "hand_table_fmax": 0.92,
+     "pen_min_mm": -0.11,
+     "slip_hold": 0.0002
+    },
+    "want": {
+     "c_err_mm": 2.8,
+     "cost": 0.0833,
+     "hand_table_fmax": 0.98,
+     "pen_min_mm": -0.12,
+     "slip_hold": 0.0001
+    }
+   },
+   "s0/nominal@0.5ms": {
+    "equal": false,
+    "diff_keys": [
+     "c_err_mm",
+     "hand_table_fmax",
+     "lift",
+     "pen_min_mm",
+     "rise_max",
+     "z_end"
+    ],
+    "ok": true,
+    "recorded_ok": true,
+    "wall_s": 4.1,
+    "got": {
+     "c_err_mm": 2.9,
+     "hand_table_fmax": 0.74,
+     "lift": 0.0963,
+     "pen_min_mm": -0.09,
+     "rise_max": 0.1117,
+     "z_end": 0.1045
+    },
+    "want": {
+     "c_err_mm": 2.8,
+     "hand_table_fmax": 1.41,
+     "lift": 0.0965,
+     "pen_min_mm": -0.1,
+     "rise_max": 0.1119,
+     "z_end": 0.1046
+    }
+   }
+  }
+ },
+ "hands": {}
+}
