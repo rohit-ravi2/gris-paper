@@ -136,8 +136,8 @@ adjusted parameters \citep{deleva1996inertia} are a common alternative), joint t
 The relation of the present work to this literature is that of a borrower. The energy-bound reasoning of
 Section~\ref{sec:kebound} is the textbook work--energy argument with an actuator envelope. The idea that sequencing
 follows from the distribution of mass and strength along a chain is Putnam's subject. What a robot adds is a body whose
-actuator limits are known numbers and can be changed at will, which makes the dependence of technique on capacity an
-experiment (Section~\ref{sec:construct}). The robot results also disagree with the human ones in a specific way: the
+actuator limits are known numbers and can be changed at will, which makes the dependence of technique on capacity a
+simulation experiment (Section~\ref{sec:construct}). The robot results also disagree with the human ones in a specific way: the
 counter-movement advantage does not appear with this actuator model (Section~\ref{sec:gatea}).
 
 \subsection{Task suites}
@@ -157,3 +157,12 @@ bounds, static feasibility, contact-induced joint loads and starting motions are
 quantities to check and seed a search whose only objective is a physical effect; and the use of the specification's
 actuator capacities as a variable changed in simulation, with the resulting change in the organisation of the movement
 measured.
+
+Against the closest work the difference is specific. Contact-invariant optimisation \citep{mordatch2012cio} discovers
+whole-body behaviours for different morphologies from a goal, but it does not derive bounds or starting motions from a
+recorded specification, and it does not change one body's actuator ratings and measure how the division of work
+reorganises. Kim \citep{kim2011throwing} optimised whole-body throws for one humanoid mechanism without varying its
+capacities. In human jump models, Bobbert and colleagues changed muscle strength in simulation
+\citep{bobbert1994strength}; here the analogous manipulation is applied to a robot's rated torques, the movement is
+constructed again under the same procedure and budget, and the measured quantity is the division of positive work
+among joint groups (Section~\ref{sec:construct}) rather than jump height alone.

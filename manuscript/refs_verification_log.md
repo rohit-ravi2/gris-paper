@@ -56,3 +56,7 @@ Checked by a sub-agent against the Crossref REST API (generic client, no project
 | `lembono2020memory` | Crossref bibliographic search; arXiv:1907.01474v4 journal_ref | VERIFIED: Lembono, Paolillo, Pignat, Calinon; IEEE RA-L 5(2), 2594-2601, 2020, doi 10.1109/LRA.2020.2972893. (Not the ICRA 2020 "Learning How to Walk" paper.) |
 
 No candidate was omitted as unverifiable. No other reference was added in r2.
+
+## Addendum, 3 December 2026 (rev1)
+
+- harvey2020lafan: claim-support check done. The ACM TOG abstract of "Robust Motion In-betweening" (doi 10.1145/3386569.3392480) states that the work presents and releases LaFAN1, "a novel high quality motion capture dataset"; the Ubisoft La Forge dataset repository README (github.com/ubisoft/ubisoft-laforge-animation-dataset) names the dataset "LAFAN1" and asks users to cite this paper. The citation supports the sentence that the clips come from the LAFAN1 data.
