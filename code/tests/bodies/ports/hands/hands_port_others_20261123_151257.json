@@ -19,7 +19,7 @@
     0.7
    ],
    "entry": {
-    "xml": "/home/rohit/work/robot-bodies/v101/models/_derived/hands/wonik_allegro_right/right_hand.xml",
+    "xml": "~/work/robot-bodies/v101/models/_derived/hands/wonik_allegro_right/right_hand.xml",
     "palm": "palm",
     "wrist_pitch": null,
     "root": "palm",

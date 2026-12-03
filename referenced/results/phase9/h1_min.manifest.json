@@ -1,0 +1,6 @@
+{
+ "question": "Does corrected dynamics + PR demand effect generalise to H1?",
+ "n_jobs": 32,
+ "plant_hash": "ff981ae0bba41611",
+ "git": "cfdcd3f+dirty"
+}

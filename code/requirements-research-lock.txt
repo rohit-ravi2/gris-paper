@@ -1,10 +1,11 @@
 # Minimal reproducible research environment (Python 3.12, Linux x86_64)
+# PyYAML, matplotlib, imageio and imageio-ffmpeg pinned to the versions in requirements-v1.txt (the recorded pip freeze)
 mujoco==3.2.7
 cma==4.5.0
 numpy==2.5.4
 scipy==1.18.1
 pytest==9.1.1
-pyyaml
-matplotlib
-imageio
-imageio-ffmpeg
+PyYAML==6.0.3
+matplotlib==3.11.2
+ImageIO==2.38.1
+imageio-ffmpeg==0.6.0

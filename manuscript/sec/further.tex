@@ -86,7 +86,7 @@ planar stride model computed from the spec (Appendix~\ref{app:deriv}), a paramet
 of increasing target speeds, each searched from the last. These are records of the fastest gaits found and carry no
 evidence grade.
 
-\paragraph{G1 and H1.}
+\paragraph{G1 and H1}
 With G1 at published ratings (knee 120\,N\,m) and a gate requiring at least 40\,ms of flight in every step, the
 fastest valid gait is 3.11\,m/s at a 2\,ms lag. It is a point solution: it survives 3 of 7 perturbations and a second
 seed reaches 2.58\,m/s. At a 10\,ms lag the most robust gait is 2.26\,m/s (6 of 7 perturbations). In every top gait
@@ -96,7 +96,7 @@ extrapolated scaffold and were not predicted by the model. H1 reaches 3.22\,m/s 
 0.004\,s; at the simulator's default of 0.02\,s this controller finds no gait, and with 1\% noise on the parameters
 none of 4 replays is valid.
 
-\paragraph{Two bodies added by registration.}
+\paragraph{Two bodies added by registration}
 Apollo and the Booster T1 were added by registration only: a model file, a spec, and table entries for names, ratings, feet, keyframe and contact pairs, with no change to the movement procedures. Both
 pass the standing acceptance test at both timesteps. For Apollo, at a 2\,ms lag, the ladder is valid at measured
 speeds of 1.44 and 2.44\,m/s at both timesteps, and at a 10\,ms lag at 1.87\,m/s; its rated speeds are assumed

@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
-ABS = re.compile(r"/home/rohit/projects/movement-law/(run2|balance-law|hand-law|generalize-auto|models|baseline)")
+ABS = re.compile(r"/home/[^/]+/projects/movement-law/(run2|balance-law|hand-law|generalize-auto|models|baseline)")
 
 
 def test_no_hardcoded_worktree_paths_in_code():

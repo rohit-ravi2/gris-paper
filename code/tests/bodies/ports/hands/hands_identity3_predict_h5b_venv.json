@@ -1,5 +1,5 @@
 {
- "python": "/home/rohit/venvs/wave2-neuron/bin/python",
+ "python": "~/venvs/wave2-neuron/bin/python",
  "plans_equal": {
   "peg": false,
   "cube2": true,

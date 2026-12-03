@@ -24,8 +24,8 @@ No P-B1 perturbation, Q push, Allegro search or LEAP rollout had been run.
 - Pilot pass (all stages) = rc 0, finite numerics, peak RSS < 80 % of the cap, outputs written. A pilot's physical outcome
   is reported, not required. Pilot outputs are never graded.
 - Any non-zero exit / cap kill / exception row: STOP that stage, diagnose, record; no retry, no resume, no reuse of the folder.
-- Interpreters: P-B1 and Q: `/home/rohit/projects/movement-law/v101/.venv` (the S5 smoke env). Hands: the H5b venv
-  `/home/rohit/venvs/wave2-neuron` (on which the Shadow port is bit-identical to legacy H5b). Env H2_SEED=0, H5_CLOSE=h2,
+- Interpreters: P-B1 and Q: `~/projects/movement-law/v101/.venv` (the S5 smoke env). Hands: the H5b venv
+  `~/venvs/wave2-neuron` (on which the Shadow port is bit-identical to legacy H5b). Env H2_SEED=0, H5_CLOSE=h2,
   H5_COUPLE=equal (the H5b defaults).
 - Results go to `tests/bodies/graded/<stage>/` and are reported exactly, failures included.
 
@@ -73,7 +73,7 @@ No P-B1 perturbation, Q push, Allegro search or LEAP rollout had been run.
 
 ## Amendment 2 (2026-11-23 15:50 EST, before any P-B1 graded data is used)
 - P-B1 graded stage `tests/bodies/graded/PB1/graded/` was OOM-killed at its 2 GB cap in both shards (systemd 'oom-kill',
-  15:40:54 / 15:41:42 EST) inside apptronik_apollo. Diagnosis (capped probe, rohit-pc `/home/rohit/scratch/robot-bodies/probes/apollo_mem*.log`):
+  15:40:54 / 15:41:42 EST) inside apptronik_apollo. Diagnosis (capped probe, rohit-pc `~/scratch/robot-bodies/probes/apollo_mem*.log`):
   one apollo model load is ~0.5 GB RSS and RSS grows 30-80 MB per further in-process episode; gc.collect() does not release it.
 - Fix (infrastructure only, no effect on any episode: each episode already compiles a fresh model): every (body, condition)
   block of 10 episodes runs in a fresh child process; cap 4 GB per shard. The killed stage folder is kept as is; its 195

@@ -1,6 +1,6 @@
 {
  "made": "2026-11-23 15:07 EST",
- "python": "/home/rohit/venvs/wave2-neuron/bin/python",
+ "python": "~/venvs/wave2-neuron/bin/python",
  "versions": {
   "numpy": "2.3.5",
   "scipy": "1.17.1",

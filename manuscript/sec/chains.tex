@@ -2,13 +2,13 @@
 
 A kinetic chain, as the term is used here, is a set of joints that do positive work in a coordinated way during a movement toward one effect.
 This section asks how the chain that the construction finds depends on the body. Three things are varied
-experimentally: the demand placed on the body, the capacities written in its specification, and the starting motion
+in simulation: the demand placed on the body, the capacities written in its specification, and the starting motion
 given to the search. Nothing in any objective names a joint order, a posture or a number of joints to use, so the
 organisation that results is an outcome and can be measured.
 
 \subsection{Measures, conditions and grades}\label{sec:reading}
 
-\paragraph{Measures.}
+\paragraph{Measures}
 Let $W^+_i$ be the positive actuator work of joint group $i$ over the push-off (start to takeoff, or start to
 release). The work shares and the participation ratio are
 % SOURCE: src/branch_i.py _pr() and rollout() comment "PRIMARY: participation over the PUSH-OFF"
@@ -24,13 +24,13 @@ that energy went. In particular, a large share of positive work at the legs is n
 delivered to a ball in the hand. The record contains no segment-by-segment energy or momentum balance, and where a
 statement below concerns work shares it should be read in that local sense.
 
-\paragraph{Jump tasks.}
+\paragraph{Jump tasks}
 The jump is searched under two task definitions. The \emph{unconstrained} task maximises or targets takeoff speed
 with the validity gates only. The \emph{rotation-limited} task adds a limit of 0.35\,rad on rotation in flight, as a
 proxy for a jump that could be landed. \emph{Unseeded} search starts from the held start pose, a standing or
 bent-knee pose that passes the static certificate. \emph{Seeded} search starts from a reference motion.
 
-\paragraph{Evidence grades.}
+\paragraph{Evidence grades}
 Each result carries the grade assigned in the project's internal record, which Appendix~\ref{app:claims} reproduces
 with identifiers and sources. Grade A: corrected dynamic model, start pose passing the static certificate, validity
 gates, replication across seeds, and measurement at the 1\,ms step at which the solution was found. Grade B:
@@ -51,7 +51,7 @@ The objective contains no reward for using more joints. At low demand a few grou
 few; as the demand approaches what those groups can deliver, others are brought in. Demand is thus one variable that
 organises the chain, and the body's capacities set the scale on which it acts.
 
-\paragraph{The high-demand limit is set by the capacities.}
+\paragraph{At high demand the shares approach a peak-power reference}
 At high demand the participation ratio levels off near 4.5--4.7 on G1. If every group is driven near its peak power
 for the push-off time $T$, then $W_i\approx P^{\mathrm{peak}}_iT$, and the work shares approach the capacity shares:
 % SOURCE: docs/historical/TAUTOLOGY_AUDITS.md (MECH-02 algebra: W_i ~ P_i T => w_i = c_i; PR(c) = 4.66)
@@ -63,7 +63,7 @@ of the result is the rise toward it. The same algebra accounts for most of a rel
 ratio between groups is varied, work shares follow capacity-power shares with correlations of 0.75--0.97, of which
 only a residual of 0.09--0.15 is not implied by Eq.~\eqref{eq:capshare} (grade B, recorded as largely definitional).
 
-\paragraph{What the energy bound says about it.}
+\paragraph{What the energy bound says about it}
 The sufficient depth of Eq.~\eqref{eq:depth} is one group across the whole range in which the participation ratio
 moves from 2.7 to 4.5 (Section~\ref{sec:boundnumbers}). Energetically one group would do; dynamically the solutions
 spread the work. The rise in recruitment is a property of the constrained dynamics, and at present it is measured and
@@ -91,14 +91,14 @@ not contribute additively.
 
 \subsection{The starting motion determines the jump strategy}\label{sec:prior}
 
-\paragraph{Unseeded search.}\label{sec:jumpnative}
+\paragraph{Unseeded search}\label{sec:jumpnative}
 Unseeded search from G1's bent-knee start reaches a median takeoff speed of 2.17\,m/s on the unconstrained task and
 1.85\,m/s on the rotation-limited task; H1, from a flat-sole start, reaches 2.02 and 1.91\,m/s (grade A; original
 envelope). These medians are limited by the search and are not the body's capability, as the next paragraph shows.
 The G1 solutions share a signature: no crouch, a push-off of 130--160\,ms, and about 30\% of the positive work done
 by the arms (grade B). Given no reason to crouch, the search finds a short stiff push with an arm swing.
 
-\paragraph{The deep-crouch starting motion.}
+\paragraph{The deep-crouch starting motion}
 Seeding the search with the deep crouch from the pose bank of Section~\ref{sec:kebound}, which is computed from the
 spec and uses no human data, changes the strategy the search finds and raises takeoff speed well above unseeded search
 at equal budget: on G1, 3.0--3.6\,m/s against 1.5--1.9\,m/s. The difference survives re-optimisation with friction 0.6
@@ -115,7 +115,7 @@ envelope; the comparison between seeded and unseeded search, run on one plant, i
 the seeded jumps also rotate more in flight: 11 of 40 were within the rotation limit at about 3.2\,m/s, against 39 of
 40 unseeded jumps at about 1.6\,m/s.
 
-\paragraph{Human motion as a starting motion.}\label{sec:ns}
+\paragraph{Human motion as a starting motion}\label{sec:ns}
 The natural alternative is to start from human motion. Four jump clips from the LAFAN1 motion-capture data
 \citep{harvey2020lafan} were retargeted to G1 and used in three ways (original envelope). Tracking the retargeted
 clip directly gives valid, slow jumps of 0.47--1.63\,m/s (grade B). Constraining the search to stay near the clip,
@@ -146,7 +146,7 @@ starting motion at one, four and sixteen times the base budget. ``Held crouch'' 
 crouch.}\label{fig:ladder}
 \end{figure}
 
-\paragraph{Within the deep-crouch strategy.}
+\paragraph{Within the deep-crouch strategy}
 With the deep-crouch start the takeoff speed levels off as the budget grows: 3.32\,m/s at the base budget, 3.47 at
 four times and 3.50 at sixteen times, with 6 of 6 seeds valid at sixteen times (Fig.~\ref{fig:ladder}; grade B;
 original envelope). Keeping every joint 0.10\,rad from its stop costs about 0.7\,m/s (2.6--3.0\,m/s, 2 of 6 valid).
@@ -157,20 +157,20 @@ dynamic drop into it, which is the expected behaviour of a geared electric actua
 
 \subsection{The throw: a whole-body chain that was not specified}\label{sec:throw}
 
-\paragraph{Task.}
+\paragraph{Task}
 G1 holds a 0.145\,kg ball, modelled as a point mass merged with the palm. The effect is the palm's speed at release
 along a direction inside the cone of Section~\ref{sec:supplied}. The support contract is both feet loaded. Seventeen
 joints are driven. Shoulder and elbow are rated at 25\,N\,m, the leg joints at 88--139\,N\,m and waist yaw at
 88\,N\,m. What happens to the robot after release is not part of the task.
 
-\paragraph{The whole body against the arm alone.}
+\paragraph{The whole body against the arm alone}
 Under the corrected envelope, with only the five joints of the throwing arm driven, release speed is
 12.7--14.0\,m/s over three seeds; with the whole body driven it is 19.6--22.6\,m/s (Table~\ref{tab:capacity}). The
 same comparison under the original envelope gave 9--13\,m/s for the arm alone, valid at the 1\,ms timestep only and on the boundary of the validity gates, and
 15--25\,m/s for the whole body (grade B; one task), where the upper end of the whole-body range exceeded rated joint speed and is not carried
 forward. In both, driving the whole body raises the attainable release speed substantially over the arm alone.
 
-\paragraph{Recruitment as the demanded speed rises.}
+\paragraph{Recruitment as the demanded speed rises}
 With a least-work objective and a warm start that favours the arm, the search was asked for release speeds from 3
 to 15\,m/s (Table~\ref{tab:throwrec}, Fig.~\ref{fig:throwrec}; grade B; original envelope). Up to 9\,m/s the target
 is met with the legs doing about a fifth of the positive work. At 12 and 15\,m/s the legs' share about doubles, to
@@ -227,7 +227,7 @@ and 2, and the measured ratios (original envelope, 1\,ms timestep) were 0.90 [0.
 model). The dependence of recruitment on demand and capacity is therefore reported here as measured, without a
 quantitative law.
 
-\paragraph{Speed along the chain.}
+\paragraph{Speed along the chain}
 Segment speeds increase along the chain without being asked to. In the recorded solutions (grade B; original
 envelope) peak angular speeds rise from pelvis (13--14\,rad/s) and torso (16--19) through upper arm (38--56) and
 forearm (49--53) to hand (59--68). For unseeded search the median times of the segment peaks before release are
@@ -236,7 +236,7 @@ holds in 23\% of unseeded and 12\% of seeded solutions. What emerges reliably is
 distal end; strict sequential timing of the kind described for skilled human throwing and striking
 \citep{putnam1993sequential} appears in a minority of solutions.
 
-\paragraph{The wind-up throw under the corrected envelope.}
+\paragraph{The wind-up throw under the corrected envelope}
 Re-derived under the corrected envelope, the wind-up throw releases at 15.995\,m/s at the 1\,ms step and
 16.009\,m/s at 0.5\,ms, with every joint within 1.01 times its rated speed (grade B). Figure~\ref{fig:mech} shows the
 record of this solution. Release is at 0.361\,s. The recorded segment speed peaks are 11.25, 25.30, 31.14, 48.05 and
@@ -249,10 +249,10 @@ a segment momentum balance would be needed.
 \begin{figure}[t]\centering
 \includegraphics[width=0.92\linewidth]{fig/mechanism_corrected_throw.png}
 \caption{The 16.0\,m/s wind-up throw on G1 under the corrected envelope (every joint within 1.01 times rated speed).
-Segment speeds against time, and total actuator power, with release marked.}\label{fig:mech}
+Segment speeds against time (traces ``segment 0'' to ``segment 4'' are pelvis, torso, upper arm, forearm and hand, whose recorded peaks 11.25, 25.30, 31.14, 48.05 and 63.88 are quoted in the text), and total actuator power, with release marked.}\label{fig:mech}
 \end{figure}
 
-\paragraph{The wind-up starting motion against unseeded search.}
+\paragraph{The wind-up starting motion against unseeded search}
 On the throw the effect of the starting motion on speed is not resolved (grade B$-$; original envelope). The median
 difference between seeded and unseeded search is $+0.8$\,m/s [$-4.7$, $+4.2$] at 2,400 evaluations and $+1.6$\,m/s
 [$-1.3$, $+5.6$] at 9,600, and about $+4$\,m/s at 38,400 on three against two valid seeds. What the starting motion
@@ -287,7 +287,7 @@ human arm range: shoulder and elbow range limited (one definition) & 22.30, 23.2
 \end{tabularx}
 \end{table}
 
-\paragraph{Base case: where the work is done and what moves the hand.}
+\paragraph{Base case: where the work is done and what moves the hand}
 In the base case the legs do 373, 289 and 376\,J of positive work in the three seeds, which is 58--64\% of the total
 over all joint groups; for the first seed the full division is legs 373\,J, trunk 87, shoulder 63, elbow 24, wrist 2
 and the opposite arm 30\,J. The record also contains a kinematic decomposition of the release speed. With $J_p(q)$
@@ -307,27 +307,27 @@ the legs. At the instant of release, the hand's speed is carried mostly by the j
 The record does not contain the segment-by-segment energy balance that would be needed to show how much of the leg
 work reaches the ball, and we do not claim it.
 
-\paragraph{Weak legs.}
+\paragraph{Weak legs}
 With leg and trunk torque halved, all three seeds produce an arm-led throw. The legs do 51--61\,J of positive work,
 against 289--376\,J in the base case; the throwing arm does 97--127\,J (mean 114\,J, against a mean of 90\,J in the base case); and release speed
 is 16.2--17.1\,m/s.
 
-\paragraph{Weak arm.}
+\paragraph{Weak arm}
 With arm torque halved, the work stays in the body. The legs do 157, 238 and 417\,J in the three seeds and the
 throwing arm 10--18\,J, with release at 15.8--21.6\,m/s.
 
-\paragraph{Arm only.}
+\paragraph{Arm only}
 With only the throwing arm driven the arm does 91--124\,J, about as much as in the weak-legs case, and release speed
 is 12.7--14.0\,m/s.
 
-\paragraph{Range of motion.}
+\paragraph{Range of motion}
 Limiting the shoulder and elbow to a human range of motion did not lower the speed (mean 22.7\,m/s against 21.1 for
 the free range, $n=3$, one definition of the range). The larger-than-human excursion that the free solutions use is
 therefore not shown to be necessary for the speed.
 
 The search was told nothing about technique in any of these conditions. The capacities in the specification were
 changed, and the division of work between legs, trunk and arm changed with them, in the direction one would expect
-from where the capacity was removed. The body is an experimental variable here: for this body and this task, changing the capacities in the
+from where the capacity was removed. The body is a variable of the simulation here: for this body and this task, changing the capacities in the
 specification changes how the movement is organised. The present
 sample is three seeds per condition on one robot and one task, and it establishes the direction of the dependence.
 It does not locate a transition or fit a functional form.

@@ -7,7 +7,7 @@ import numpy as np, mujoco
 from engine import second_hand as SH
 from bodyspec.adapters import hands as A
 hid, obj, vpath, res_src, out = sys.argv[1:6]
-A.register(hid); z = json.load(open(vpath))["z"]; tmp = f"/home/rohit/scratch/robot-bodies/diag_{hid}_{obj}"
+A.register(hid); z = json.load(open(vpath))["z"]; tmp = f"{os.environ.get('SCRATCH', '/tmp')}/diag_{hid}_{obj}"
 os.makedirs(f"{tmp}/{hid}", exist_ok=True); shutil.copy(f"{res_src}/{hid}/plans.json", f"{tmp}/{hid}/plans.json")
 REP = {}
 _step = mujoco.mj_step

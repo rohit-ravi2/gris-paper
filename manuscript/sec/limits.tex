@@ -24,13 +24,13 @@ reached. This is the clearest sense in which information in the body specificati
 
 \subsection{Limitations}
 
-\paragraph{Simulation.}
+\paragraph{Simulation}
 Every result is from simulation; none was obtained on a robot. Rigid-body contact in simulation is a model with its
 own parameters, and some results depend on them: one running gait exists at one contact time constant and not at the
 default (Section~\ref{sec:run}). Impact force magnitudes at takeoff and landing are not reported as properties of a jump. The
 two-timestep gate removes some discretisation artefacts and cannot detect an error common to both steps.
 
-\paragraph{Actuator model.}
+\paragraph{Actuator model}
 The actuator is a linear torque--speed envelope with a first-order lag and a declared brake above rated speed. It
 has no thermal model, torque-rate limit, gearbox friction, backlash or series elasticity, and no distinction between
 continuous and peak ratings. The jump results of Section~\ref{sec:chains} were obtained under the original envelope
@@ -40,7 +40,7 @@ re-measured under the corrected envelope. Ratings themselves differ between sour
 stops and transmissions have no ratings, so ``within the modelled limits'' is the strongest statement a result here
 supports.
 
-\paragraph{Search.}
+\paragraph{Search}
 The constructor is a sampling optimizer over an open-loop torque parameterisation. A value it finds is a lower
 bound on what the modelled body can do, and a movement it does not find has not been shown to be impossible.
 Differences between bodies can reflect how easy each is to optimise as well as its mechanics
@@ -48,14 +48,14 @@ Differences between bodies can reflect how easy each is to optimise as well as i
 optimisation or whole-body predictive control is part of this report, so the paper characterises how the constructed
 movements are organised and does not rank the constructor against those methods.
 
-\paragraph{Prediction.}
+\paragraph{Prediction}
 The analytic quantities bound and seed a movement; they do not predict its organisation or its magnitude. The
 sufficient depth has no resolution in the operating range, one quantitative model of capacity scaling was not
 confirmed, and specification-level predictors for load and speed identified the binding joint more reliably than the
 magnitude (Appendix~\ref{app:eng}). The sampled frontier is a lower estimate of the global energy ceiling and is not
 used to declare a movement impossible.
 
-\paragraph{Scope.}
+\paragraph{Scope}
 The graded results are on G1, with H1 for several: two humanoid models from one manufacturer, both flat-footed. The
 tasks are one jump, one throw definition, kicks and strikes, and a running ladder. The planar-human comparison
 reproduces jump height only with invented or rescaled strengths (Section~\ref{sec:gatea}), so the method has not
@@ -63,7 +63,7 @@ been validated against a measured movement of a physical body. Movements that mu
 recovery of balance, controlled descent) rely on hand-written feedback and are at an earlier stage
 (Appendix~\ref{app:eng}).
 
-\paragraph{Record and reproducibility.}
+\paragraph{Record and reproducibility}
 The grades are the project's own. The internal record was written to be checked against and it led to the actuator
 correction described in Section~\ref{sec:envelope}, but it is not independent review. The code and result files referenced by this report are collected at
 \url{https://github.com/rohit-ravi2/gris-paper}.
@@ -77,7 +77,7 @@ a source of starting motions for a search whose objective is only a physical eff
 coordinated whole-body movements in simulation that were not programmed.
 
 The organisation of those movements depends on the body in ways that can be measured by treating the specification
-as an experimental variable. Recruitment rises with demand on two humanoid models and, on G1, levels off near the value implied by the
+as a variable changed in simulation. Recruitment rises with demand on two humanoid models and, on G1, levels off near the value implied by the
 division of peak power in the specification. A whole-body throw does most of its positive actuator work at the legs and
 reorganises toward the arm or the body when leg or arm capacity is halved. A starting motion computed from the
 specification changes the jump strategy that a fixed-budget search finds, in two simulators and on two robots.

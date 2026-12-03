@@ -8,7 +8,7 @@ files it references, are collected at \url{https://github.com/rohit-ravi2/gris-p
 
 The registry's grades are: A, corrected plant, start pose passing the static certificate, validity gates,
 seed-replicated, measured at a faithful 1\,ms step; B, validated with incomplete robustness; C, analytic only;
-D, historical and invalid (none is used). Addendum rows carry a status (Supported, Partially supported,
+D, historical and invalid (none is used). ``Corrected plant'' here means the torque-driven model after corrections (i) and (ii) of Appendix~\ref{app:corr}; it predates the actuator-envelope audit, correction (iii). A grade-A result can therefore have been obtained under the original envelope, and such results are used only as comparisons between conditions run on that plant. Addendum rows carry a status (Supported, Partially supported,
 Unsupported, Falsified, Not tested) in place of a grade. All grades concern simulation.
 
 \subsection{The actuator-envelope audit}\label{app:audit}
@@ -21,8 +21,7 @@ retracted as not realisable by the declared actuators, and the brake of Eq.~\eqr
 added to every rollout. The registry row lists as superseded ``any pre-audit speed/height figure in this registry''.
 In this paper, results obtained before the audit are marked ``original envelope'' (column ``env.'' below: orig.),
 are used for comparisons between conditions run on that plant, and are not presented as attainable under the
-corrected envelope. Whether the registry row should be read as excluding such labelled use is noted for the author
-in the files that accompany the manuscript. The registry gives the wrist ratio as 2.72; a comment in the throw code
+corrected envelope. The registry gives the wrist ratio as 2.72; a comment in the throw code
 gives 3.1.
 
 \subsection{Registry claims used}
@@ -74,7 +73,7 @@ ENV-01 & A (audit) & corrected envelope & \ref{sec:envelope}, \ref{app:audit} & 
 \end{longtable}
 }
 
-\paragraph{Addendum rows used.}
+\paragraph{Addendum rows used}
 \begin{itemize}
 \item Corrected G1 throw is replayable, 15.995\,m/s at 1\,ms and 16.009\,m/s at 0.5\,ms: \emph{Supported}.
 \item Historical 25.2\,m/s throw is valid: \emph{Falsified}.
@@ -95,7 +94,7 @@ legs as arm-led in 3 of 3 seeds and weak arm as body-led in 2 of 3, noting the t
 \item The procedure produces a mechanically appropriate push; a sustained push: \emph{Falsified}.
 \end{itemize}
 
-\subsection{Corrections to the plant and the certificate}
+\subsection{Corrections to the plant and the certificate}\label{app:corr}
 
 Three corrections to the dynamic plant changed earlier numbers. (i) The first dynamic study drove the robot through
 position servos and spawned it at the wrong height; on that model the difference between proximal-strong and
@@ -108,7 +107,7 @@ comparison with simulation: a tilted capsule touching at one end had both ends c
 be attached to a thigh geometry above it (P14). An overestimated capsule footprint inflated the G1 foot support by
 40\,mm before the correction described in Section~\ref{sec:gate1}.
 
-\paragraph{Notes on the sources.}
+\paragraph{Notes on the sources}
 The running, movement, carrying, descent, cell-matrix and activity results are not registry claims and carry no
 registry grade; each is quoted with the labels its source requires, and the items those sources mark as not to be
 quoted are not quoted (no G1 sprint speed at a knee rating of 139\,N\,m, no H1 running speed without its contact

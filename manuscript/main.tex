@@ -34,8 +34,9 @@ New York University, New York, New York 10011, USA}}
 \maketitle
 
 \input{sec/abstract}
-\tableofcontents
-\clearpage
+\begin{IEEEkeywords}
+Humanoid robots, robot motion, body specification, kinetic chains, actuator envelope, trajectory construction, simulation.
+\end{IEEEkeywords}
 
 \input{sec/intro}
 \input{sec/related}
@@ -51,10 +52,10 @@ New York University, New York, New York 10011, USA}}
 The \LaTeX{} source of this report, and the files it references, are collected at
 \url{https://github.com/rohit-ravi2/gris-paper}.
 
-\bibliographystyle{unsrtnat}
+\bibliographystyle{IEEEtranN}
 \bibliography{refs}
 
-\appendix
+\appendices
 \input{sec/poc}
 \input{sec/appB}
 \input{sec/appendix}

@@ -76,10 +76,10 @@ depends on it.
 The task is stated as an effect, and the admissibility conditions as constraints. Three families of objective are
 used.
 
-\paragraph{Maximum effect.} Maximise a scalar physical outcome: jump height $v^2/2g$ from the takeoff speed, or the
+\paragraph{Maximum effect} Maximise a scalar physical outcome: jump height $v^2/2g$ from the takeoff speed, or the
 speed of the palm at release along a direction inside a target cone.
 
-\paragraph{A demanded effect at least cost.} Reach a target value and pay for something physical. For a demanded
+\paragraph{A demanded effect at least cost} Reach a target value and pay for something physical. For a demanded
 takeoff speed $v^\ast$ the jump study minimises $|v-v^\ast|$; a variant also sets the push-off time $T_c$, minimising
 $|v-v^\ast|+2\,|T_{\mathrm{push}}-T_c|$; and a third treats the demand as a constraint and minimises peak normalised
 torque,
@@ -90,7 +90,7 @@ J_{\mathrm{res}}=10\,\bigl(|v-v^\ast|-0.03\bigr)^{+}+\max_{t,j}\frac{|\tau_j(t)|
 following the torque-reserve account of human coordination by Faity et al.\ \citep{faity2021reserve}. For a demanded
 ball speed the throw study minimises positive actuator work subject to reaching the target.
 
-\paragraph{Minimum utilisation.} For descents and recovery the objective is the worst utilisation over the whole
+\paragraph{Minimum utilisation} For descents and recovery the objective is the worst utilisation over the whole
 movement,
 % SOURCE: docs/VIABILITY.md section 4
 \begin{equation}\label{eq:minmax}
@@ -104,18 +104,18 @@ None of the three families contains a reference posture, a joint ordering, a pha
 
 \subsection{Parameterisation and search}\label{sec:search}
 
-\paragraph{Torque knots.} In the jump and throw studies the decision variable is a vector $x\in[-1,1]^{n}$ of torque
+\paragraph{Torque knots} In the jump and throw studies the decision variable is a vector $x\in[-1,1]^{n}$ of torque
 knots. For the jump there are 10 knots per bilateral joint type over a 0.50\,s horizon (22 knots over 1.1\,s in the
 deep-crouch study); for the throw there are 10 knots for each of 17 driven joints over 0.8\,s. Knots are interpolated
 in time, scaled by the joint's rated torque, passed through the actuation lag and clipped by the envelope of
 Section~\ref{sec:envelope}. The rollout is open loop: there is no feedback during the push-off or the release. Joints
 that are not searched are held by a servo, and their work is measured and reported separately.
 
-\paragraph{Sampler.} CMA-ES is run with population 16 and box bounds $[-1,1]$, with initial step size 0.35 for the
+\paragraph{Sampler} CMA-ES is run with population 16 and box bounds $[-1,1]$, with initial step size 0.35 for the
 jump and 0.10 for the throw and the other end-point movements. Budgets are reported with each result as evaluations
 (iterations times population), from 2,400 to 38,400.
 
-\paragraph{Graded penalties.} During the search, validity conditions enter as graded penalties and not as hard
+\paragraph{Graded penalties} During the search, validity conditions enter as graded penalties and not as hard
 rejections, because a hard rejection flattens the objective and leaves the sampler without a direction. After the
 search the best solution is evaluated against the hard gates below, and a solution that fails them is reported as
 invalid and is not repaired.
@@ -144,13 +144,13 @@ A sampling search over open-loop torques finds what is near its starting point. 
 starting motions from the quantities of Section~\ref{sec:spec}. Two are used. Both come from the spec and the model,
 and neither uses human data.
 
-\paragraph{The deep-crouch starting motion (jump).}
+\paragraph{The deep-crouch starting motion (jump)}
 The pose search of Section~\ref{sec:kebound} returns, for the full joint set, a start pose that passes the static
 certificate and an end pose. Interpolating between them gives a reference motion. The search is seeded by tracking
 that reference and then refines freely, at the same total budget as the unseeded search. The seeded and unseeded
 arms differ only in their starting point.
 
-\paragraph{The wind-up starting motion (throw, kick, strike).}
+\paragraph{The wind-up starting motion (throw, kick, strike)}
 For an effect of the form ``move this point fast along direction $d$'', the reference is built from a
 capacity-weighted direction field. Let $J_c(q)$ be the Jacobian of the end point with respect to the driven joints
 with the support feet held stationary: for each joint, the floating-base velocity that keeps the support feet still
@@ -178,7 +178,7 @@ centre-of-mass projection with the swing foot kept on the floor, until the proje
 foot or the certificate fails, and then lifts the swing foot. These preparation steps are derived from the support
 contract; the one-foot case needed them and the two-foot case did not.
 
-\paragraph{What a starting motion establishes.}
+\paragraph{What a starting motion establishes}
 A starting motion changes which solution a fixed-budget search finds. Section~\ref{sec:prior} shows that for the jump
 the change is large and replicated. Whether the capacity weighting $c$ in Eq.~\eqref{eq:windup} is itself necessary
 is not established: in a small exploratory comparison a randomised weighting was competitive.

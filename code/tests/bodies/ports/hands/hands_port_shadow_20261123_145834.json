@@ -22,7 +22,7 @@
    "pen": false
   },
   "scene_identical_to_legacy_cached": [],
-  "scene_written_in": "/home/rohit/work/robot-bodies/v101/models/_derived/hands/shadow_hand_right",
+  "scene_written_in": "~/work/robot-bodies/v101/models/_derived/hands/shadow_hand_right",
   "replay_cube2_zA": {
    "s0/nominal@1ms": {
     "equal": false,

@@ -24,7 +24,7 @@ for fn in ("thumb", "index", "middle"):
     pts = {e: [round(float(x), 4) for x in pad(fn, e)[0]] for e in (0.003, 0.005, 0.01)}
     out["fingers"][fn] = dict(body=mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, b), tip_ax="xyz"[ta], pad_ax="xyz"[pa], lat_ax="xyz"[lat], L=round(Pf["L"], 4), pad_points=pts, geoms=info)
 # real contact points in the graded rollout
-res = "tests/bodies/graded/PB4H/leap_cube2"; tmp = "/home/rohit/scratch/robot-bodies/diag_leap_pad"; os.makedirs(f"{tmp}/{hid}", exist_ok=True)
+res = "tests/bodies/graded/PB4H/leap_cube2"; tmp = os.environ.get("SCRATCH", "/tmp") + "/diag_leap_pad"; os.makedirs(f"{tmp}/{hid}", exist_ok=True)
 shutil.copy(f"{res}/{hid}/plans.json", f"{tmp}/{hid}/plans.json"); z = json.load(open(f"{res}/{hid}/cube2/validation.json"))["z"]
 _step = mujoco.mj_step; C = []; k = [0]
 def step(mm, d, *a):

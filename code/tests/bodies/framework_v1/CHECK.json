@@ -1,5 +1,5 @@
 {
- "framework": "/home/rohit/work/robot-framework/v101/src",
+ "framework": "~/work/robot-framework/v101/src",
  "framework_head": "25a22cd6",
  "made": "2026-11-23 15:16 EST",
  "bodies": {

@@ -1,0 +1,168 @@
+[
+ {
+  "groups": [
+   "hips",
+   "shoulders"
+  ],
+  "held_passive": false,
+  "held_ff": false,
+  "dz": -0.5843898203775376,
+  "cert": "STATIC_FEASIBLE"
+ },
+ {
+  "groups": [
+   "hips",
+   "waist",
+   "shoulders"
+  ],
+  "held_passive": false,
+  "held_ff": true,
+  "dz": -0.003075164561951227,
+  "cert": "STATIC_FEASIBLE"
+ },
+ {
+  "groups": [
+   "elbows"
+  ],
+  "held_passive": true,
+  "held_ff": true,
+  "dz": -0.00014868433421100224,
+  "cert": "STATIC_FEASIBLE"
+ },
+ {
+  "groups": [
+   "ankles",
+   "waist",
+   "elbows"
+  ],
+  "held_passive": true,
+  "held_ff": true,
+  "dz": -0.0009985821874125556,
+  "cert": "STATIC_FEASIBLE"
+ },
+ {
+  "groups": [
+   "ankles",
+   "waist"
+  ],
+  "held_passive": true,
+  "held_ff": true,
+  "dz": -0.0020218360021986292,
+  "cert": "STATIC_FEASIBLE"
+ },
+ {
+  "groups": [
+   "ankles",
+   "knees",
+   "shoulders",
+   "elbows"
+  ],
+  "held_passive": false,
+  "held_ff": false,
+  "dz": -0.5615129379989031,
+  "cert": "STATIC_FEASIBLE"
+ },
+ {
+  "groups": [
+   "knees",
+   "hips",
+   "shoulders"
+  ],
+  "held_passive": false,
+  "held_ff": false,
+  "dz": -0.5568638400178931,
+  "cert": "STATIC_FEASIBLE"
+ },
+ {
+  "groups": [
+   "knees",
+   "waist"
+  ],
+  "held_passive": true,
+  "held_ff": false,
+  "dz": -0.5549601212698227,
+  "cert": "STATIC_FEASIBLE"
+ },
+ {
+  "groups": [
+   "waist",
+   "elbows"
+  ],
+  "held_passive": true,
+  "held_ff": true,
+  "dz": -0.00021893787249682717,
+  "cert": "STATIC_FEASIBLE"
+ },
+ {
+  "groups": [
+   "hips"
+  ],
+  "held_passive": true,
+  "held_ff": true,
+  "dz": -0.0007548509412937943,
+  "cert": "STATIC_FEASIBLE"
+ },
+ {
+  "groups": [
+   "ankles",
+   "shoulders"
+  ],
+  "held_passive": true,
+  "held_ff": true,
+  "dz": -0.0026457837431178577,
+  "cert": "STATIC_FEASIBLE"
+ },
+ {
+  "groups": [
+   "ankles",
+   "knees",
+   "hips",
+   "shoulders"
+  ],
+  "held_passive": true,
+  "held_ff": true,
+  "dz": -0.0017093483161516598,
+  "cert": "STATIC_FEASIBLE"
+ },
+ {
+  "groups": [
+   "shoulders"
+  ],
+  "held_passive": true,
+  "held_ff": true,
+  "dz": -0.0004775809414697685,
+  "cert": "STATIC_FEASIBLE"
+ },
+ {
+  "groups": [
+   "hips",
+   "waist",
+   "elbows"
+  ],
+  "held_passive": false,
+  "held_ff": false,
+  "dz": -0.5186421044118797,
+  "cert": "STATIC_FEASIBLE"
+ },
+ {
+  "groups": [
+   "ankles",
+   "elbows"
+  ],
+  "held_passive": true,
+  "held_ff": true,
+  "dz": -0.002579028152993934,
+  "cert": "STATIC_FEASIBLE"
+ },
+ {
+  "groups": [
+   "ankles",
+   "hips",
+   "waist"
+  ],
+  "held_passive": false,
+  "held_ff": true,
+  "dz": -0.0037147512171014085,
+  "cert": "STATIC_FEASIBLE"
+ }
+]

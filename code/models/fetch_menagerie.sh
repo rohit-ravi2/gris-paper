@@ -4,6 +4,15 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 PIN=$(awk '{print $1}' MENAGERIE_PIN)
+# --minimal: fetch only the two humanoids used in the paper (unitree_g1, unitree_h1, with their LICENSE files) by sparse checkout
+if [ "${1:-}" = "--minimal" ]; then
+  [ -d menagerie/.git ] || git clone -q --filter=blob:none --no-checkout https://github.com/google-deepmind/mujoco_menagerie.git menagerie
+  git -C menagerie sparse-checkout set unitree_g1 unitree_h1
+  git -C menagerie fetch -q origin "$PIN" || true
+  git -C menagerie checkout -q "$PIN"
+  [ -e mujoco_menagerie ] || ln -s menagerie mujoco_menagerie
+  echo "menagerie (sparse: unitree_g1 unitree_h1) at $(git -C menagerie rev-parse HEAD)"; exit 0
+fi
 [ -d menagerie/.git ] || git clone --filter=blob:none https://github.com/google-deepmind/mujoco_menagerie.git menagerie
 git -C menagerie fetch -q origin "$PIN" || true
 git -C menagerie checkout -q "$PIN"

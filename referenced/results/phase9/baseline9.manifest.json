@@ -1,0 +1,10 @@
+{
+ "question": "Q3: native vs mocap-seeded (lambda=0) vs analytic-crouch-prior-seeded refinement, 8 seeds, faithful 1 ms measurement",
+ "n_jobs": 164,
+ "budget": [
+  100,
+  16
+ ],
+ "acceptance": "physics-valid at 1 ms; paired per-clip bootstrap CIs",
+ "git": "8fe8881+dirty"
+}

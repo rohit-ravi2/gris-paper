@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = f"{HERE}/ports/hands"
 from engine import second_hand as SH
 from bodyspec.adapters import hands as A
 sys.path.insert(0, HERE); import run_hands_port as P
-stamp = time.strftime("%Y%m%d_%H%M%S"); res = f"/home/rohit/scratch/robot-bodies/hands_res2_{stamp}"; hid = "shadow_hand_right"
+stamp = time.strftime("%Y%m%d_%H%M%S"); res = f"{os.environ.get('SCRATCH', '/tmp')}/hands_res2_{stamp}"; hid = "shadow_hand_right"
 import numpy, scipy, mujoco
 rep = dict(made=time.strftime("%Y-%m-%d %H:%M %Z"), python=sys.executable, versions=dict(numpy=numpy.__version__, scipy=scipy.__version__, mujoco=mujoco.__version__))
 A.register(hid)
