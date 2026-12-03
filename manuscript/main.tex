@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,booktabs,graphicx,amsmath,amssymb,xcolor,longtable,array,enumitem,tabularx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{authblk}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlist{nosep}
+% \code: verbatim-like monospace for file and function names, with line breaks allowed after / _ . and :
+\ExplSyntaxOn
+\NewDocumentCommand{\code}{m}{%
+  \group_begin:
+  \tl_set:Nx \l_tmpa_tl { \tl_to_str:n {#1} }
+  \regex_replace_all:nnN { ([/_\.:]) } { \1\c{allowbreak} } \l_tmpa_tl
+  \texttt{ \l_tmpa_tl }
+  \group_end:
+}
+\ExplSyntaxOff
+\emergencystretch=2em
+\newcommand{\claim}[1]{\textsc{#1}}
+\newcommand{\tmax}{\tau^{\max}}
+\newcommand{\wmax}{\omega^{\max}}
+\newcommand{\T}{^{\mathsf T}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\title{Constructing Robot Movement from the Body Specification}
+\author[1]{Rohit Ravi}
+\affil[1]{Center for Data Science, Courant Institute of Mathematical Sciences, New York University, New York, New York 10011, USA}
+\date{Draft of 2 December 2026. Not peer reviewed. Simulation only.}
+
+\begin{document}
+\maketitle
+
+\input{sec/abstract}
+\tableofcontents
+\clearpage
+
+\input{sec/intro}
+\input{sec/related}
+\input{sec/spec}
+\input{sec/analytic}
+\input{sec/optim}
+\input{sec/chains}
+\input{sec/further}
+\input{sec/limits}
+
+\section*{Data availability}
+
+The \LaTeX{} source of this report, and the files it references, are collected at
+\url{https://github.com/rohit-ravi2/gris-paper}.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\appendix
+\input{sec/poc}
+\input{sec/appB}
+\input{sec/appendix}
+
+\end{document}

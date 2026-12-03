@@ -1,0 +1,219 @@
+\section{Movement-construction methodology}\label{sec:optim}
+
+Section~\ref{sec:spec} produced quantities that describe a body: an envelope, bounds, a static test, contact
+capacities. None of them is a movement. This section describes how a movement is constructed from them.
+Figure~\ref{fig:flow} shows the flow of information. The spec and the model give the derived quantities; a physical
+goal and a support contract define the task; a search over open-loop joint torques, started from a motion computed
+from the spec, produces a trajectory under the body's own limits; gates that are independent of the objective decide
+whether the trajectory counts; and the organisation of the accepted movement is then measured. Because the ratings
+are entries in a file, the loop can be closed as an experiment: change a capacity, construct again, and compare.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw,rounded corners=2pt,align=left,text width=2.7cm,inner sep=3pt,minimum height=3.1cm,anchor=north},
+  arr/.style={-{Stealth[length=4pt]},semithick}]
+\node[box] (spec) at (0,0) {\textbf{Body}\\[2pt] model file\\ specification:\\ \;ratings with source\\ \;chains, support\\ \;provenance tags};
+\node[box] (der) at (3.3,0) {\textbf{Derived}\\[2pt] actuator envelope\\ work and energy bounds; pose bank\\ static certificate\\ contact capacities};
+\node[box] (con) at (6.6,0) {\textbf{Constructor}\\[2pt] objective: a physical effect\\ starting motion from the spec\\ sampling search over torque knots\\ rollout under the envelope};
+\node[box] (gate) at (9.9,0) {\textbf{Gates}\\[2pt] envelope and rated speed\\ support contract\\ energy closure; per-trajectory bound\\ two timesteps};
+\node[box] (meas) at (13.2,0) {\textbf{Measured}\\[2pt] work shares\\ participation ratio\\ segment-speed peaks and timing\\ binding joint};
+\draw[arr] (spec.east|-0,-1.55) -- (der.west|-0,-1.55);
+\draw[arr] (der.east|-0,-1.55) -- (con.west|-0,-1.55);
+\draw[arr] (con.east|-0,-1.55) -- (gate.west|-0,-1.55);
+\draw[arr] (gate.east|-0,-1.55) -- (meas.west|-0,-1.55);
+\node[draw,rounded corners=2pt,align=center,inner sep=3pt] (goal) at (6.6,1.0) {\textbf{Goal}: effect and support contract};
+\draw[arr] (goal.south) -- (con.north);
+\draw[arr,dashed] (meas.south) -- ++(0,-0.55) -| node[pos=0.25,below]{capacity intervention: change a rating in the specification and construct again} (spec.south);
+\end{tikzpicture}
+\caption{Information flow of the construction method. Solid arrows: one construction. Dashed arrow: the
+capacity-intervention experiments of Section~\ref{sec:chains}, in which a rating is changed and the construction is
+repeated.}\label{fig:flow}
+\end{figure}
+
+The search method in every result of this paper is a sampling optimizer (CMA-ES
+\citep{hansen2001cmaes,hansen2016tutorial}, with the cross-entropy method \citep{rubinstein1999ce} as an independent
+check in one experiment). It is the current constructor, and the argument does not depend on it being the best one.
+A comparison with model-based trajectory optimisation or whole-body predictive control on these tasks is not part of
+this report.
+
+\subsection{Admissible trajectories and the reach-avoid set}\label{sec:viab}
+
+The working definition is that a movement is a dynamically admissible trajectory through the robot's state space,
+and that balance is the continued existence of such a trajectory to a desired stable state. With state $x$,
+admissible inputs $U(x)$ set by the actuators, joint ranges and contacts, a failure set to be avoided and a target
+set of stable standing states, the recoverable set is
+% SOURCE: docs/VIABILITY.md section 1
+\begin{equation}\label{eq:V}
+\mathcal V=\Bigl\{\,x_0:\ \exists\,u(t)\in U(x(t))\ \text{such that}\
+\begin{array}{l}\text{the trajectory from }x_0\text{ is admissible throughout}\\ \text{and reaches a stable standing state}\end{array}\Bigr\}.
+\end{equation}
+This is a reach-avoid set: a viability kernel with a target. It is an established object, from viability theory
+\citep{aubin1991viability} and its use for legged robots \citep{wieber2006viability}, and we use it as a definition
+and claim nothing new in it. It is not computed anywhere in this work. What is computed is a search for one
+admissible trajectory per task.
+
+Two qualifications apply to Eq.~\eqref{eq:V} as written in the project's documents, where the state is
+$x=(q,\dot q)$. First, with an actuation lag the lagged torque is also state, and with intermittent contact the
+contact mode is too; $(q,\dot q)$ is then an incomplete state, and membership of $\mathcal V$ is defined only on the
+augmented state. Second, the project's design for a reduced recoverability test uses centroidal dynamics
+\citep{orin2013centroidal},
+% SOURCE: docs/UNIVERSAL_BALANCE.md (centroidal equations)
+\begin{equation}\label{eq:centroidal}
+m\,\ddot c=\sum_i f_i+m\,g,\qquad \dot L=\sum_i (r_i-c)\times f_i ,
+\end{equation}
+with total mass $m$, centre of mass $c$, centroidal angular momentum $L$ and contact forces $f_i$ at points $r_i$, and
+asks whether a contact schedule, forces inside friction cones and a centroidal trajectory exist that bring the body
+to rest. Equation~\eqref{eq:centroidal} is exact, but the program built on it enumerates a small number of contact
+schedules and approximates reach and actuator limits. The design documents do not establish it as an outer
+approximation of the full-body problem. Infeasibility of that reduced program would therefore be a statement about
+the program and would not by itself prove that no full-body recovery exists. The program is a design assembled from
+capturability analysis \citep{koolen2012capturability,pratt2006capture}, contact-wrench conditions
+\citep{caron2015cwc} and footstep planning \citep{deits2014footstep}; it has not been evaluated and no result here
+depends on it.
+
+\subsection{The objective is a physical effect}\label{sec:objective}
+
+The task is stated as an effect, and the admissibility conditions as constraints. Three families of objective are
+used.
+
+\paragraph{Maximum effect.} Maximise a scalar physical outcome: jump height $v^2/2g$ from the takeoff speed, or the
+speed of the palm at release along a direction inside a target cone.
+
+\paragraph{A demanded effect at least cost.} Reach a target value and pay for something physical. For a demanded
+takeoff speed $v^\ast$ the jump study minimises $|v-v^\ast|$; a variant also sets the push-off time $T_c$, minimising
+$|v-v^\ast|+2\,|T_{\mathrm{push}}-T_c|$; and a third treats the demand as a constraint and minimises peak normalised
+torque,
+% SOURCE: src/branch_i.py solve() (task == "reserve")
+\begin{equation}\label{eq:reserve}
+J_{\mathrm{res}}=10\,\bigl(|v-v^\ast|-0.03\bigr)^{+}+\max_{t,j}\frac{|\tau_j(t)|}{\tmax_j}+\text{penalties},
+\end{equation}
+following the torque-reserve account of human coordination by Faity et al.\ \citep{faity2021reserve}. For a demanded
+ball speed the throw study minimises positive actuator work subject to reaching the target.
+
+\paragraph{Minimum utilisation.} For descents and recovery the objective is the worst utilisation over the whole
+movement,
+% SOURCE: docs/VIABILITY.md section 4
+\begin{equation}\label{eq:minmax}
+\min_{\text{admissible trajectories}}\ \max_{t,\,j}\ \rho_j(t)\qquad
+\text{s.t.}\ \begin{array}{l}\text{full dynamics, actuator and contact limits,}\\ \text{collision, and the terminal set of the task,}\end{array}
+\end{equation}
+with $\rho$ from Eq.~\eqref{eq:rho}. An empty feasible set is reported as such and is not returned as a
+finite-penalty trajectory.
+
+None of the three families contains a reference posture, a joint ordering, a phase structure or a human recording.
+
+\subsection{Parameterisation and search}\label{sec:search}
+
+\paragraph{Torque knots.} In the jump and throw studies the decision variable is a vector $x\in[-1,1]^{n}$ of torque
+knots. For the jump there are 10 knots per bilateral joint type over a 0.50\,s horizon (22 knots over 1.1\,s in the
+deep-crouch study); for the throw there are 10 knots for each of 17 driven joints over 0.8\,s. Knots are interpolated
+in time, scaled by the joint's rated torque, passed through the actuation lag and clipped by the envelope of
+Section~\ref{sec:envelope}. The rollout is open loop: there is no feedback during the push-off or the release. Joints
+that are not searched are held by a servo, and their work is measured and reported separately.
+
+\paragraph{Sampler.} CMA-ES is run with population 16 and box bounds $[-1,1]$, with initial step size 0.35 for the
+jump and 0.10 for the throw and the other end-point movements. Budgets are reported with each result as evaluations
+(iterations times population), from 2,400 to 38,400.
+
+\paragraph{Graded penalties.} During the search, validity conditions enter as graded penalties and not as hard
+rejections, because a hard rejection flattens the objective and leaves the sampler without a direction. After the
+search the best solution is evaluated against the hard gates below, and a solution that fails them is reported as
+invalid and is not repaired.
+
+\subsection{Validity gates}\label{sec:gates}
+
+A trajectory counts as a result only if it passes gates that are independent of the objective:
+\begin{itemize}
+\item the support contract holds: the declared support feet stay loaded (for the throw, no foot unloaded for more
+than 20\,ms in total);
+\item the effect is inside its declared region (for a throw, the release direction is inside the cone);
+\item the actuator envelope holds: torque within Eq.~\eqref{eq:envelope} and, under the corrected envelope, every
+joint within 1.10 times its rated speed;
+\item the energy balance closes: the change in mechanical energy equals actuator work plus constraint and passive
+work within tolerance, and for jumps the per-trajectory bound of Eq.~\eqref{eq:pctv} is not exceeded;
+\item for jumps, the contact energy stays within tolerance and no geometry other than the feet touches the ground;
+\item the result holds when the same commands are replayed at integration steps of 1\,ms and 0.5\,ms.
+\end{itemize}
+The two-timestep gate exists because an open-loop trajectory through contact can exploit one discretisation. The
+static certificate enters through the start pose and the starting motions, which are built under it; it is not
+evaluated at every step of a rollout.
+
+\subsection{Starting motions computed from the spec}\label{sec:priors}
+
+A sampling search over open-loop torques finds what is near its starting point. The construction therefore computes
+starting motions from the quantities of Section~\ref{sec:spec}. Two are used. Both come from the spec and the model,
+and neither uses human data.
+
+\paragraph{The deep-crouch starting motion (jump).}
+The pose search of Section~\ref{sec:kebound} returns, for the full joint set, a start pose that passes the static
+certificate and an end pose. Interpolating between them gives a reference motion. The search is seeded by tracking
+that reference and then refines freely, at the same total budget as the unseeded search. The seeded and unseeded
+arms differ only in their starting point.
+
+\paragraph{The wind-up starting motion (throw, kick, strike).}
+For an effect of the form ``move this point fast along direction $d$'', the reference is built from a
+capacity-weighted direction field. Let $J_c(q)$ be the Jacobian of the end point with respect to the driven joints
+with the support feet held stationary: for each joint, the floating-base velocity that keeps the support feet still
+is solved by least squares, so that leg joints move the end point through the base. Then
+% SOURCE: src/throw.py windup_reference() docstring and direction(); constrained_jacobian()
+\begin{equation}\label{eq:windup}
+u(q)=\frac{c\odot\bigl(J_c(q)\T d\bigr)}{\bigl\|c\odot\bigl(J_c(q)\T d\bigr)\bigr\|},\qquad c_j=\frac{\tmax_j\,\wmax_j}{4},
+\end{equation}
+is the joint-space direction that advances the end point along $d$, weighted by each joint's peak power from
+Eq.~\eqref{eq:ppeak}. The reference is built by two integrations. The \emph{wind-up} integrates $-u$ from the settled
+stance over trunk and arm joints, with the support legs frozen and a margin of 5\% of the range kept at each joint limit, for as long as the
+pose passes the static certificate. The \emph{release path} integrates $+u$ from the stance for as many steps as the
+wind-up took, with the support legs allowed to move by at most 0.30\,rad (0.15 on one-foot support), until the end
+point stops advancing along $d$. The reference runs the wind-up forward from the stance, then back through the stance
+and along the release path. Each segment is given at least the bang-bang traversal time of its most demanding joint,
+% SOURCE: src/throw.py windup_reference() comment "CAPACITY-DERIVED TIMING" and t_min()
+\begin{equation}\label{eq:tmin}
+t_{\min}=1.2\,\max_j\;2\sqrt{\frac{\Delta q_j\,I^{\mathrm{eff}}_j}{\tmax_j}},\qquad I^{\mathrm{eff}}_j=\frac{1}{(M^{-1})_{jj}},
+\end{equation}
+which is the time to accelerate and decelerate through $\Delta q_j$ from rest at rated torque, with a 20\% margin.
+The search then tracks the reference at a searched amplitude and time stretch and refines with torque knots.
+
+For one-foot support (a kick) the procedure first shifts the weight over the support foot, by descent on the
+centre-of-mass projection with the swing foot kept on the floor, until the projection is within 1\,cm of the support
+foot or the certificate fails, and then lifts the swing foot. These preparation steps are derived from the support
+contract; the one-foot case needed them and the two-foot case did not.
+
+\paragraph{What a starting motion establishes.}
+A starting motion changes which solution a fixed-budget search finds. Section~\ref{sec:prior} shows that for the jump
+the change is large and replicated. Whether the capacity weighting $c$ in Eq.~\eqref{eq:windup} is itself necessary
+is not established: in a small exploratory comparison a randomised weighting was competitive.
+
+\subsection{What is supplied and what is found}\label{sec:supplied}
+
+Table~\ref{tab:supplied} separates the inputs to the constructor from the outputs measured on the result. The
+distinction governs how every result in Section~\ref{sec:chains} should be read.
+
+\begin{table}[t]\centering\small
+\caption{Inputs supplied to the constructor, and outputs found by the search and then measured.}\label{tab:supplied}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+\toprule
+supplied & found by the search and then measured \\
+\midrule
+model file, ratings, actuation lag, friction & joint torques as functions of time \\
+the effect: which point, which direction or cone, what to maximise or reach & which joints do positive work, and their shares \\
+the support contract: which feet stay loaded & the timing of segment speed peaks \\
+a start pose that passes the static certificate & the depth of any counter-movement or wind-up actually used \\
+horizon, number of knots, budget, seeds & push-off or release time \\
+validity gates and their thresholds & the binding joint and constraint \\
+optionally, a starting motion computed from the spec & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three supplied items are invented values and can change what is found: the throw's direction cone (elevation
+0--45$^\circ$, azimuth $\pm20^\circ$) and horizon, a 0.35\,rad limit on rotation in flight used in one jump task, and
+the push-off time of the energy bound. The throw maxima lay on the boundary of the cone in every condition of one
+capacity sweep, so a different cone would give different maxima.
+
+\subsection{Feedback where open loop is not enough}\label{sec:feedback}
+
+Open-loop torque knots suffice for a push-off or a release. Movements that must be stabilised afterwards use feedback
+laws whose structure is written by hand and whose parameters are tuned on the body: a landing controller tuned on
+drop tests, and a balance law for walking and carrying that reads the centre of mass from the simulator. We count
+them as part of the implementation, report the movements that depend on them separately
+(Section~\ref{sec:further}, Appendix~\ref{app:eng}), and do not claim that their form was derived from the spec.

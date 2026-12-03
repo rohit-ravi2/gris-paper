@@ -1,0 +1,22 @@
+% hand-maintained wrapper: everything numeric comes from the two generated files
+\input{gen/generated}
+\input{gen/ablation}
+\input{gen/replay}
+\input{gen/nulldepth}
+\input{gen/stage2}
+\input{gen/strict}
+\newcommand{\draftdate}{25 November 2026}
+\newcommand{\pincommit}{3f5ee1f1}
+\newcommand{\nRecheck}{218}
+\newcommand{\stagetwobody}{Two secondary measurements were declared in the frozen protocol, to be run after the grading and
+never to change a label. \textbf{Timestep ladder.} Every certified cell was re-run on instance 1000 at 2\,ms and at 0.25\,ms
+under every declared perturbation. All \stARealN{} certified third-party cells and all \stAToyN{} certified toy cells pass
+every rollout at both rungs. We had expected at least 70\% at 2\,ms and at least 90\% at 0.25\,ms; both expectations were
+met, and far too cautiously. Together with the main run this means that no certified behaviour depends on the integration
+step anywhere between 0.25\,ms and 2\,ms, and that on this population the two-timestep requirement tested nothing that the
+other requirements did not. \textbf{Instance depth.} Every certified third-party cell was re-run on five further held-out
+instances (1003--1007) at both timesteps under every perturbation. \stBPerfect{} of \stBN{} cells (\stBPerfectPct\%) pass
+every one of the new rollouts; pooled over cells, \stBRunsOk{} of \stBRuns{} rollouts pass (\stBRunsPct\%; body-clustered 95\%
+interval \stBRunsLo--\stBRunsHi\%). The cells that lose a rollout sit on \stBNotPerfectBodies{} bodies and none fails every new
+rollout. Expectations were at least 80\% of cells and at least 95\% of rollouts; both were met. A certificate on three
+instances is therefore not a certificate on eight: about one certified cell in nine fails somewhere on five more draws.}

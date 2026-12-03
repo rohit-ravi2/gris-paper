@@ -1,0 +1,592 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,booktabs,graphicx,amsmath,xcolor,longtable,array,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlist{nosep}
+\input{numbers}
+
+\title{A Preregistered Body $\times$ Skill Certification Matrix\\for Constructed Robot Controllers in Simulation}
+\author{Rohit Ravi\\New York University}
+\date{Draft, \draftdate. Not peer reviewed.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Robot benchmarks report how often a controller satisfies a task's success check. They rarely test whether a controller that
+does nothing also satisfies it, or whether a success survives a change of task instance, disturbance or timestep. We describe
+an open framework in which a robot body is a model file plus a short spec, a skill is a physical effect with a goal check, and
+a controller is built from the spec with standard methods, without training. A (body, skill) cell is \emph{certified} if and
+only if every rollout passes on three held-out instances, at two timesteps, under every declared perturbation; two
+do-nothing (null) controllers fail the goal on the nominal rollout of the first instance; and a repeated rollout returns the
+same verdict and metrics. We froze the population, procedure and grader after a development pass and before any held-out
+instance was drawn, then ran all \nCells{} capable cells over \nBodies{} bodies (\nRealBodies{} third-party models) and
+\nSkills{} skills in MuJoCo. \nCertReal{} of \nReal{} third-party cells were certified (\pctCertReal\%; 95\% interval
+\ciTwoLo--\ciTwoHi\% with bodies and skills resampled as clusters), where a single nominal success would have counted
+\ablRealOne. \nVacuousReal{} cells passed every rollout and were also passed by a null controller, all of them standing skills
+on legged robots. The second timestep and the determinism repeat removed no cell. In a post-hoc control, replaying the
+recorded commands without task-level feedback passed every declared perturbation on \rpPertAll{} of the \rpWithPert{} certified
+cells that declare one, so our own perturbation grid is weak evidence of closed-loop robustness. Adding a full null screen,
+five more held-out instances and a graded torque probe leaves \sxProbe{} cells (\sxProbePct\%). The frozen outcome tier,
+``\tier'', depends on a clause loosened before the freeze with development results in view; under its first draft the same
+data grade as ``Fails''. Every cell is published with its first failure reason. The result concerns one simulator and one set
+of model files; the certificate is an empirical test record, not a proof, a hardware claim or a conformity assessment.
+\end{abstract}
+
+\section{Introduction}
+
+A simulated robot benchmark is a set of scenes, a success check for each, and a table of success rates. The table is only as
+good as the check. Recent audits found hand-written success checks that accept incomplete executions and reject valid ones
+\citep{song2026phantom}, benchmarks that a reduced model can solve through shortcuts \citep{jiang2026benchmarking}, and
+continuous-control tasks that are solved by linear policies found with random search, by randomly guessed network weights,
+or by open-loop oscillators \citep{mania2018randomsearch,oller2020rwg,raffin2023openloop}.
+Reported numbers also move with seeds and evaluation protocol \citep{henderson2018matters,agarwal2021precipice}, and
+physics engines differ in how they resolve contact and how well simulated impacts match measured ones
+\citep{erez2015simtools,acosta2022impacts}. Guidance on evaluating robot policies asks authors to report conditions,
+statistics and failure modes \citep{kressgazit2024bestpractices}.
+
+This paper takes the position that a simulated success should be issued as a structured test record with a fixed decision
+rule, which we call a \emph{certificate} (the word is used in a specific, weak sense; Section~\ref{sec:terms}), and that the
+rule should include the controls an experimentalist would ask for:
+\begin{enumerate}
+\item \textbf{Held-out instances.} The task instance (target positions, object sizes and masses, push magnitudes) is drawn from
+declared ranges with a seed that no one has run before.
+\item \textbf{Two timesteps.} Every rollout is run at 1\,ms and at 0.5\,ms, and a cell must pass at both.
+\item \textbf{Declared perturbations.} Every perturbation the skill declares (initial-state noise, object offset, object mass,
+external push) is run at both timesteps.
+\item \textbf{Vacuity nulls.} Two null controllers, one that freezes the initial controls and one that holds the initial joint
+positions, are run on the nominal rollout of the first instance. If either satisfies the goal, the cell is \emph{vacuous} and is not
+certified.
+\item \textbf{Determinism.} One rollout is repeated in-process and must return exactly the same verdict and recorded metrics,
+or the cell is not certified.
+\item \textbf{Actuation realism, reported.} A probe records requested and applied torque per actuator per step against the
+rated limit. Its verdict is reported with every certificate but does not gate (Section~\ref{sec:tg1}), so a certified cell may have
+requested more torque than its actuators are rated for; Table~\ref{tab:tg1} counts those cells.
+\end{enumerate}
+
+We apply this rule to a library that constructs controllers rather than learning them. A body is an MJCF model
+\citep{todorov2012mujoco} plus a YAML spec that names its base, support contacts, end effectors and any limits the model file
+does not carry. A skill is a physical effect (``the object ends at this spot, at rest''; ``the base keeps its stance under a
+push'') with a goal check and a builder that derives a controller from the body: inverse kinematics and joint servos for arms,
+a stance controller for legged bodies, differential-drive kinematics for wheeled bases, a cascaded attitude loop for
+quadrotors. Nothing is trained, and the block of each body spec that is reserved for per-body controller parameters is
+empty in every spec used here. The builders are standard and are not the contribution. Whether such a library covers many
+bodies is an empirical question, and the controllers serve here as the population on which the decision rule is exercised.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item A test-record format and decision rule for simulated robot behaviours that combines null-controller vacuity, a
+two-timestep requirement, declared perturbations, held-out instances and a determinism repeat (Section~\ref{sec:cert}). Each
+ingredient has precedents (Section~\ref{sec:related}); we have not found them combined as a condition for counting a success.
+On this population the ingredients did unequal work: held-out instances, perturbations and the null screen each removed cells,
+while the second timestep and the determinism repeat removed none. We report the last two as controls that came back clean,
+not as tests that discriminated.
+\item A run of the full capable population, \nCells{} cells over \nBodies{} bodies and \nSkills{} skills, on held-out
+instances, with the population, grader and tiers frozen beforehand. The freeze came \emph{after} a development pass on
+separate instances; one tier clause was revised in the light of that pass and the numerical expectations were written after a
+14-cell pilot. Section~\ref{sec:prereg} says exactly what was seen when.
+\item A measurement of what each requirement removes (Section~\ref{sec:results}): \xPctSingleRemoved\% of single nominal
+successes do not survive the rule, and \xPctLeggedVac\% of the legged cells that pass every rollout are also passed by a
+controller that does nothing.
+\item An open-loop replay control (Section~\ref{sec:replay}), run post hoc, which shows that on \rpEverything{} of \rpN{}
+certified cells a blind replay of the recorded commands passes the whole grid. We report this against our own perturbation
+battery.
+\item A failure map: every uncertified cell with its label and first failure reason (released as a table, one row per cell),
+and a diagnosis of the largest failure
+clusters found during development (Section~\ref{sec:failures}).
+\end{itemize}
+We do not claim that the controllers are state of the art, that any certified behaviour transfers to hardware, or that the
+number of certified cells is a count of ``skills''.
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Simulators, model collections and benchmarks.}
+MuJoCo \citep{todorov2012mujoco} and the Menagerie model collection \citep{zakka2022menagerie} supply the simulator and most of
+the bodies used here; Menagerie ships models without skills or tests. Benchmark suites define tasks by reward or success
+functions and report learned-policy performance: the DeepMind Control Suite \citep{tassa2018dmcontrol}, robosuite
+\citep{zhu2020robosuite}, Meta-World \citep{yu2019metaworld}, RLBench \citep{james2019rlbench}, ManiSkill
+\citep{gu2023maniskill2,tao2024maniskill3}, LIBERO \citep{liu2023libero}, CALVIN \citep{mees2021calvin}, BEHAVIOR-1K
+\citep{li2024behavior1k}, RoboCasa \citep{nasiriany2024robocasa}, HumanoidBench \citep{sferrazza2024humanoidbench}, RoboHive
+\citep{kumar2023robohive}, MuJoCo Playground \citep{zakka2025playground}, Isaac Lab \citep{mittal2025isaaclab} and RoboVerse
+\citep{geng2025roboverse}. Several span many embodiments. robosuite is the nearest precedent for composing swappable robots
+with a fixed task set and analytic controllers; there the controllers are an action layer under a policy, and a (robot,
+task) pair is reported as a policy's success rate. To our knowledge none of these suites requires a null controller to fail,
+or a pass at two timesteps, before a success is counted. SIMPLER \citep{li2024simpler} validates simulated evaluation against
+real-robot rankings and RoboArena \citep{atreya2025roboarena} evaluates policies on real robots; both address whether an
+evaluation predicts reality, which our record does not. The Colosseum \citep{pumacay2024colosseum} applies a declared battery of perturbation factors to RLBench tasks. Most of its
+factors are visual or scene changes (colour, texture, lighting, distractors, camera pose) with a few physical ones; it is a
+precedent for a declared factor battery more than for our physical perturbations, and RoboVAST \citep{pasch2026robovast} runs
+declarative scenario campaigns with thousands of configurations and repetitions for navigation stacks, which is the closest
+precedent for a per-configuration pass/fail record at scale. Neither has a null-controller or timestep condition.
+
+\paragraph{Cross-embodiment control.}
+Learned cross-embodiment policies pool data across robots \citep{openx2023rtx,octo2024,doshi2024crossformer,kim2024openvla,black2024pi0}
+or train one controller across morphologies, by conditioning on a description of the body or by randomising it
+\citep{bohlinger2024urma,shafiee2023manyquadrupeds,feng2022genloco,gupta2022metamorph,sferrazza2024bodytransformer}. Our library
+is body-agnostic by construction from a spec instead. The two approaches are complementary: the certificate accepts an external
+policy or trajectory as its subject (Section~\ref{sec:cert}), so a learned policy can be tested against the same rule.
+
+\paragraph{Task specification and constructed controllers.}
+Deriving a controller from a robot description and a task specification is the subject of the task-function approach and
+task-priority control \citep{khatib1987osc,nakamura1987taskpriority,siciliano1991general}, of constraint-based task
+specification in iTaSC and eTaSL \citep{deschutter2007itasc,aertbelien2014etasl}, and of whole-body control
+\citep{sentis2005wbc,escande2014hqp,kuindersma2016atlas}. Our builders are a small, conventional instance of this line
+(resolved-rate inverse kinematics with joint servos, a quasi-static stance controller, differential-drive kinematics, a
+cascaded position and attitude loop for quadrotors of the kind used as the tracking controller in \citep{mellinger2011minsnap}) and claim no advance on it. Rigid-body and optimal-control
+libraries such as Pinocchio, Pink, mink, OCS2 and Crocoddyl
+\citep{carpentier2019pinocchio,caron2026pink,zakka2026mink,farshidian_ocs2,mastalli2019crocoddyl}, task-space inverse dynamics
+as implemented on torque-controlled humanoids \citep{delprete2016tsid}, and
+sampling-based predictive control in MuJoCo \citep{howell2022mjpc,li2025judo} supply the dynamics, solvers and controllers
+from which such behaviours are built for a given robot and task formulation. What we add to this line is not a controller but
+a test: a fixed robustness record issued for every (body, task) pair the library claims to cover.
+
+\paragraph{Robot descriptions.}
+URDF with SRDF semantic annotations, SDFormat, USD and MJCF describe kinematics, dynamics and, in SRDF, groups and end
+effectors \citep{tola2023urdf,sdformat,openusd,mujoco_mjcf}; description collections make many of them loadable from one
+interface \citep{zakka2022menagerie,caron2026robotdescriptions}, and IEEE~1872 standardises a vocabulary for robot parts and
+capabilities \citep{ieee1872}. Our body spec plays the role SRDF plays for URDF, extended with the support mode and its
+contacts, and is not offered as a new description standard.
+
+\paragraph{Skills defined by effect.}
+Defining an action by preconditions and effects is the basis of task planning \citep{fox2003pddl21,garrett2021tamp} and of
+industrial skill models with pre- and postcondition checks \citep{pedersen2016skills,mayr2023skiros2,pantano2022capability}.
+There the postcondition is checked at run time on one deployed system; behaviour trees use condition nodes in the same way
+\citep{colledanchise2018bt}. BEHAVIOR and RLBench define tasks by goal conditions over
+simulator state \citep{srivastava2021behavior,li2024behavior1k,james2019rlbench}; the validity of those conditions is not itself
+tested.
+
+\paragraph{Testing and verification of robot software.}
+Property-based testing of robot actions in randomized simulated scenes \citep{sohail2021pbt} is methodologically the nearest
+work to a per-skill test; it covers one robot and has no vacuity, timestep or determinism requirement. Metamorphic testing
+\citep{lindvall2017metamorphic} and studies of simulation-based testing practice \citep{afzal2021simulation} address the same
+problem for autonomous systems, and scenario languages such as Scenic generate the test scenes \citep{fremont2019scenic}.
+Signal temporal logic gives specifications with quantitative margins \citep{maler2004stl}; falsification and monitoring tools
+search for or detect violations \citep{annpureddy2011staliro,donze2010breach,bartocci2018monitoring}, and recent work tests
+robot controllers against such specifications in simulation, with adaptive experiment design in
+\citep{innes2021stltesting} (see also \citep{mensah2026specola}). Formal verification of robot
+systems is surveyed in \citep{luckcuck2019formal}. Statistical model checking \citep{legay2010smc} is the formal home of
+``pass rate over sampled runs with a statistical bound''; our grid is far too small to support such a bound and we do not
+claim one (Section~\ref{sec:results}). Scenario-based testing and safety cases are established for automated driving
+\citep{riedmaier2020scenario,koopman2019ul4600}, and the response-robot test suites developed at NIST, many of which later became ASTM standard test methods, evaluate
+hardware capability by capability \citep{jacoff2010testsuites}.
+
+\paragraph{The null-controller screen as test adequacy.}
+Asking whether a do-nothing controller passes a success check is a test-oracle question \citep{barr2015oracle}, and it is
+related to mutation analysis, which measures a test by whether it rejects deliberately broken programs \citep{jia2011mutation},
+and to specification gaming in learned systems \citep{amodei2016concrete}. Trivial baselines have been used to expose weak
+benchmarks \citep{mania2018randomsearch,oller2020rwg,raffin2023openloop,jiang2026benchmarking} and audits have found unsound
+success checks \citep{song2026phantom}. Our use differs only in that the null result is part of the decision rule for every
+cell and not a separate audit.
+
+\paragraph{Evaluation rigor.}
+Preregistration separates confirmatory from exploratory analysis \citep{nosek2018preregistration,hofman2023preregistration}; one
+recent robot-learning evaluation states in its abstract that its tests were pre-registered \citep{gao2026headroom}; we have
+not found the practice in the benchmark suites above. Nondeterminism in
+learning pipelines and in GPU simulators has been measured \citep{nagarajan2018deterministic,zhang2026gpusimbench}; we use
+exact repeatability of the verdict and metrics on a CPU simulator as an acceptance condition. Reproducibility checklists for machine learning
+\citep{pineau2021reproducibility} cover much of what our record stores.
+
+\paragraph{Scope of the novelty claim.}
+We searched the benchmark suites cited above and their documentation, and the testing literature cited in this section, for a
+suite that requires a zero-action and a hold-pose controller to fail as a condition of counting a pass, or that requires a
+pass at two integration timesteps. We found none. The search was not systematic (no fixed database list or screening
+protocol), several of the most recent works cited here are preprints that we read at the level of abstract and method section,
+and the claim is therefore ``not found in the works cited'', nothing stronger.
+
+\subsection{Terminology}\label{sec:terms}
+\textbf{Certificate.} The word has established, stronger meanings that we do not intend. In control, a certificate is a barrier
+or Lyapunov function that proves a property of a closed loop \citep{ames2019cbf,dawson2023certificates}. In algorithms, a
+certifying algorithm returns a witness that a simple checker can verify \citep{mcconnell2011certifying}, and proof-carrying
+code ships a machine-checkable proof \citep{necula1997pcc}. In machine learning, certified robustness is a proved bound on a model's output under bounded input changes. In
+industry, certification is a conformity assessment by an accredited body against a standard. \textbf{Ours is none of these.}
+It is a structured, re-checkable record of an empirical test grid with a fixed decision rule, issued by the authors about their
+own software. The only thing the accompanying validator checks is that the recorded verdict follows from the recorded
+rollouts; it does not check that the rollouts happened or that the goal is meaningful. We keep the word because the artefact
+is a per-item document with a decision rule and a list of what it does not cover, and we use ``certified'' only as the name of
+a label of the grader.
+
+\textbf{Null controller.} We mean a controller that does nothing useful: it freezes the initial command or holds the initial
+pose. The term is unrelated to null-space control in redundancy resolution \citep{khatib1987osc,siciliano1991general}.
+
+\textbf{Vacuity.} In model checking, a formula holds vacuously when it is satisfied for reasons unrelated to the behaviour
+it was meant to constrain \citep{beer1997vacuity,kupferman2003vacuity}. We borrow the word for the analogous defect of a goal
+check: it is satisfied on a scene without the controller doing anything.
+
+\section{Framework}
+
+\subsection{Body spec}
+A body is an MJCF file and a YAML spec. The spec names the base type (fixed, floating, mounted) and root body; the support mode
+(fixed base, legged, wheeled, aerial, mounted hand) with its contact bodies or driven wheel joints; the end effectors
+(parallel-jaw gripper with its closing actuators, or fingertips of a dexterous hand); keyframes; and, only where the model file
+does not carry them, cited actuator limits. Everything else is derived from the model: actuator type and limits, the joint
+chain to each effector, mass and inertia, support geometry. A capability set is computed from the spec (for example
+\texttt{arm}, \texttt{grasp}, \texttt{stable\_base}, \texttt{legged}, \texttt{wheeled}, \texttt{aerial}), and a skill is
+instantiated on a body only if the body has the capabilities the skill requires. The reviewed third-party specs have a
+median of 42 non-comment lines (29 to 296). Each has a block reserved for per-body controller parameters; it is empty in
+every spec. Rated torque limits, which the torque probe uses as its denominator, are read from the model file (actuator force
+ranges and gearing); rated speeds are cited from vendor sources in the spec for 16 bodies and marked uncited for the rest. The
+specs were written before the matrix development pass and no spec was edited between that pass and the held-out run (the
+repository history shows this); they were, however, written by the same author as the skills, with earlier smoke tests
+visible. The specs, their history and the derived actuator tables are released.
+
+The population has \nBodies{} bodies: \nToyBodies{} small models written for this project (one per form factor, used as
+software references) and \nRealBodies{} third-party models, almost all from MuJoCo Menagerie, each with a reviewed spec
+(Table~\ref{tab:support}). The third-party models are not redistributed.
+
+\subsection{Skills}
+A skill has a name, an effect from a small vocabulary (relocate, reorient, support, sustained force, impulse, join, separate,
+constrained translation or rotation, and others), a contact mode (none, grasp, push, press, sliding, strike, stance, rolling,
+thrust, \ldots), required capabilities, a parameter set with declared ranges, a list of perturbations, a builder and a goal.
+The builder receives the body and the parameters and returns a scene, an initial state, a controller and the goal. The goal is
+a check on the simulated trajectory and final state, with monitors that run every physics step (for example, ``no robot geom
+other than declared support touches the world'').
+
+The matrix uses the \nSkills{} skills that run on the framework's own backend. They include arm skills (reach, trace a path,
+track a moving target, pick and place, lift and hold, stack, unstack, sort, push, topple, slide a rail, turn a lever, press,
+press a button, tap a sequence, draw a line, wipe, strike, reach around an obstacle), their two-arm, legged-arm and
+mobile-base variants, standing skills for legged bodies (stand under a push, crouch, stand tall, tilt, roll, yaw, shift the
+centre of mass, stand on a slope, lift a foot, step in place), differential-drive and planar-base skills, quadrotor skills and
+two fingertip skills for hands. There is no gait: no walking cell is in the population. Variants that re-host an arm skill on
+another form are separate cells but not separate behaviours, and we therefore never report a count of ``skills''; we report
+cells, and distinct (effect, contact mode) behaviours.
+
+\subsection{Task instances and held-out seeds}
+Each skill declares ranges for its task parameters. An integer instance seed draws one task from those ranges. Instances below
+1000 are development instances. Instances from 1000 are held out: the generator refuses to draw them unless a flag reserved
+for preregistered runs is set. A body may be unable to do a drawn instance (for example a lateral shift beyond its support
+reach); the builder then refuses with the measured reason, and the refusal counts as a failure, not as a skipped cell.
+
+\subsection{The certificate}\label{sec:cert}
+For one (body, skill) pair the certifier runs the grid
+\[\{1\,\text{ms},\ 0.5\,\text{ms}\}\times\{\text{instances } 1000, 1001, 1002\}\times\{\text{every declared perturbation}\},\]
+each rollout in a fresh simulation. A cell is \textbf{certified if and only if} (a) every rollout of the grid reaches the goal
+without a simulation or construction error, (b) each of the two null controllers fails the goal at both timesteps on the nominal rollout of the first instance, and (c) a
+repeated rollout returns exactly the same verdict and recorded metrics. The torque probe does not enter the rule. Condition (a) alone is the
+``grid passed'' flag stored in the JSON document; the grader combines it with (b) and (c) to assign the label. The certificate is a JSON document that records the body (model and spec
+hashes, derived actuator table), the skill card and exact parameters, every rollout (timestep, seed, perturbation, verdict,
+metrics, failure reasons), summary counts by timestep and by perturbation, the torque-probe record, the software environment
+and a list of what the certificate does not cover. A validator re-derives the certified flag from the runs, so an edited flag
+fails validation. The subject of a certificate can also be an external open-loop trajectory or a policy function; the scene,
+initial state, perturbations and goal remain the skill's.
+
+\paragraph{Vacuity.}
+Two null controllers are run on the nominal rollout of the first instance at both timesteps. \texttt{ctrl0} freezes the
+controls the initial state carries. \texttt{hold} servos every joint-driven actuator to its initial position. A cell is
+non-vacuous only if every null fails at every timestep. These two were chosen because they are the two things a controller
+can do while doing nothing: send no new command, or hold still. They detect goals that the initial state, or a body that simply holds still, already satisfies on the nominal scene. Because
+the frozen screen runs the nulls on one instance without perturbations, it does not by itself show that a null fails on the
+other instances or under the declared perturbations; a post-hoc full screen over every instance and perturbation is reported
+in Section~\ref{sec:nulldepth}. The nulls also do not detect a goal that is merely easy; a random-action
+or scripted baseline would be a different, stronger screen and is not part of this rule.
+
+\paragraph{Determinism.}
+One rollout (first instance, 1\,ms, the skill's first declared perturbation) is run twice more in the same process; the
+verdicts and the recorded metric dictionaries must be exactly equal as serialized. Controls and states are not compared
+by the frozen check, and the grader rejects a failed repeat but does not require the field to be present (all \nCells{}
+records of the held-out run carry it). A step-level comparison is reported in Section~\ref{sec:nulldepth}.
+
+\paragraph{Requested-torque probe.}\label{sec:tg1}
+The probe wraps the simulator step read-only and records, for each actuator and step, the torque requested before any clamp
+and the torque applied, against the rated limit. Fixed bars turn this into a verdict: at the limit for longer than 50\,ms, at
+the limit for more than 5\% of the rollout, or a request above 1.5 times rated for more than 5\,ms is FAIL; a peak at or above
+0.90 of rated is PASS-THIN; otherwise PASS-CLEAN. Thrust and site actuators cannot be graded by the probe; a cell with only such actuators is NOT-COVERED, which is not a pass
+(the frozen grader's own column mislabels these cells as PASS-CLEAN; the tables here are recomputed from the run records, as
+recorded in the third addendum). Finger actuators of hands are recorded but not graded. The
+probe is \emph{reported, not gating}. This was decided before this study, after the probe showed that the project's earlier
+humanoid controllers command large start-up overshoots; we keep that decision here and report the census in
+Section~\ref{sec:results} so the reader can apply the stricter rule. The consequence should be stated plainly: the label
+CERTIFIED includes cells whose controller asked for more than 1.5 times the rated torque.
+
+\section{Preregistered protocol}\label{sec:prereg}
+The protocol was committed to the repository before any held-out instance was drawn (commit \texttt{\pincommit}), and after
+the development work described at the end of this section. It is a preregistration of the held-out run, not of the project:
+the tiers and expectations were written by someone who had seen development results on other instances of the same tasks. It
+fixes:
+\begin{itemize}
+\item \textbf{Population.} Every (body, skill) pair where the body meets the skill's capability requirements, enumerated by a
+script at the pinned commit and written to a frozen list: \nCells{} cells. Exclusions were declared in advance: five legacy
+body specs that serve an earlier research harness (the same robots enter through their reviewed specs) and nine legacy skills
+that run on an earlier engine.
+\item \textbf{Procedure.} One fresh process per cell, single-threaded MuJoCo~3.2.7, the grid of Section~\ref{sec:cert}, the two
+nulls, the determinism repeat and the torque probe. No cell is re-run: its first record stands.
+\item \textbf{Grader.} A script frozen at the same commit assigns one label per cell: ERROR (the harness failed), NONDET (repeat
+not equal), CERTIFIED, VACUOUS (grid passed, a null also passed), PARTIAL (pass rate at least 0.70, or every rollout at
+one timestep), REFUSED (every rollout failed at construction) or FAIL.
+\item \textbf{Tiers} on the fraction of third-party-body cells certified: \emph{Strong} at least 50\% with certified cells on
+at least four form factors and at least 25 bodies; \emph{Counts} at least 30\% on at least three form factors; \emph{Needs
+work} 10--30\%; \emph{Fails} below 10\%, or the project's own toy bodies below 65\%.
+\item \textbf{Expectations.} Numerical predictions for the certified rates, the ordering of form factors, vacuity, the held-out
+versus development gap, determinism and the torque census (Table~\ref{tab:expect}). They were written after a 14-cell pilot
+and are informed guesses, not blind predictions.
+\item \textbf{Stop rules.} A cell killed by the memory cap stops its lane for diagnosis; more than five NONDET cells stop
+grading; a per-cell wall limit turns a timeout into an ERROR label, not a retry.
+\end{itemize}
+
+\paragraph{What was seen before the freeze.}
+Development used instance seeds below 1000 only: a 14-cell pilot, one pass over all \nCells{} cells at seed 0 without nulls
+(249 of \devRealN{} third-party cells passing, 38.8\%), and a recheck of \nRecheck{} cells after the fixes of
+Section~\ref{sec:failures}. The development baseline used below, \devRealPct{}\% (\devRealPass{} of \devRealN{}), is the
+first pass with the rechecked cells substituted; it is a mixed record from two code states, with nulls not run. The
+expectations were written after the pilot and before the full development pass finished; we report them unedited.
+
+\paragraph{Changes before the freeze, and errata after it.}
+Three things changed between the first draft of the protocol and the freeze, all recorded in the frozen document. (i) The toy
+clause of the \emph{Fails} tier was lowered from 80\% to 65\% after the development pass put the toy bodies at \devToyPct\%
+before the null screen; the original bar was three points below the observed value and the author judged that it would
+not survive the null screen and held-out instances. That is a threshold moved with data in view. This change decides the tier reported below
+(Section~\ref{sec:results}). The third-party bars were not changed. (ii) The per-cell
+and per-lane wall limits were raised after the development pass took longer than projected. (iii) Two secondary measurements
+(Section~\ref{sec:stage2}) were added. After the freeze three dated addenda were filed, each committed before the data it concerns. The first corrects the pilot
+count (the protocol says 7 of 14 cells certified; the records show 6 of 14) and declares the decomposition of
+Table~\ref{tab:ablation} as post hoc. The second declares the open-loop replay control. The third corrects a reporting error
+in the frozen grader's torque-probe column (no label is affected), states the tier under the first-draft toy bar, and
+declares the full null screen and the step-level determinism check. The lanes ran with a cell limit of 3600\,s and a lane
+limit of 48\,h, as the protocol states; the driver's built-in defaults are lower.
+
+\paragraph{Fixes made during development.}
+The seed-0 development pass exposed two clusters of failures that we fixed in the library before the freeze, without adding
+any per-body or per-cell parameter (Section~\ref{sec:failures}). One task parameter changed for all bodies: the strike-force
+band of the tap skill was raised. The \nRecheck{} cells that the fixes could affect were re-run at seed 0: 18 went from fail to
+pass and none from pass to fail. The remaining cells were not re-run on the fixed code; their development record is from the
+earlier commit. The development pass rate quoted above combines the two.
+
+\section{Results}\label{sec:results}
+
+\subsection{Headline}
+All \nCells{} cells were run once on held-out instances 1000--1002; the run took \wallHours{} CPU-hours with a peak resident
+memory of \peakRssGB{}\,GB for a single cell. \nCertReal{} of the \nReal{} third-party cells are CERTIFIED (\pctCertReal\%).
+A further \nPartialReal{} are PARTIAL, \nVacuousReal{} VACUOUS, \nRefusedReal{} REFUSED, \nFailReal{} FAIL, \nNondetReal{}
+NONDET and \nErrorReal{} ERROR. The toy bodies certify on \nCertToy{} of \nToy{} cells (\pctCertToy\%). Certified third-party
+cells cover \nRealBodiesCert{} of \nRealBodies{} bodies, \nFormsCert{} form factors, \nSkillsCertReal{} of the \nSkills{}
+skill entries (\nSkillsCertTwo{} of them on two or more bodies) and \nBehavCertReal{} of \nBehavReal{} distinct (effect,
+contact mode) behaviours. Under the frozen tier rule the outcome is ``\tier''. The tier depends on the toy clause that was loosened before the freeze:
+the toy rate of \pctCertToy\% is above the frozen 65\% bar and below the first-draft 80\% bar, so under the first draft the
+same data would be graded ``Fails'' through the toy clause, whatever the third-party rate. Both readings are correct
+descriptions of the record; the third-party rate itself does not depend on the choice. Table~\ref{tab:support} gives the breakdown by
+form factor and Figure~\ref{fig:matrix} the full matrix.
+
+Coverage is uneven. Fixed-base arms certify on \xCertFixedBase{} of \xNFixedBase{} cells (\xPctFixedBase\%), quadrotors on
+\xCertAerial{} of \xNAerial{}, legged bodies on \xCertLegged{} of \xNLegged{} (\xPctLegged\%), mounted hands on \xCertMounted{}
+of \xNMounted{} and wheeled bases on \xCertWheeled{} of \xNWheeled{} (\xPctWheeled\%). Bipeds certify on \xCertBipedCells{}
+of \xNBipedCells{} cells. \xNZeroBodies{} third-party bodies have no certified cell (\xZeroBodies). The headline rate is
+therefore mostly a statement about arms: a library with the same arm skills and no legged or wheeled support at all would
+report a higher fraction on a smaller population.
+
+\tabsupport
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{gen/fig/matrix.pdf}
+\caption{The matrix. One column per body, grouped by form factor; one row per skill. Blank: the body lacks a capability the
+skill requires (not a cell).}\label{fig:matrix}\end{figure}
+
+\subsection{Uncertainty}
+The Wilson interval for the third-party certified fraction is \ciRealLo--\ciRealHi\%. It treats cells as independent, which
+they are not: cells share bodies and skills, and one construction bug removes a whole row or column. Resampling bodies with
+all their cells (10\,000 draws) gives \ciBootLo--\ciBootHi\%; resampling bodies and skills together, so that a cell is weighted by
+the product of its body's and its skill's draw counts, gives \ciTwoLo--\ciTwoHi\%, which is the interval we quote. The per-form
+intervals in Table~\ref{tab:support} are Wilson intervals and are too narrow for the same reason. None of these intervals describes a population of robots; the bodies
+are a convenience sample of the models that were available with a permissive licence. For a single certified cell, passing all
+$n$ rollouts bounds the per-rollout failure rate, for rollouts drawn like those in the grid, only below about $3/n$ (95\%, rule
+of three); with the median of \medRuns{} rollouts per certified cell that bound is \ubMedRuns\%. A certificate is evidence that
+a behaviour exists and is not an artefact of one instance, one timestep or an idle goal. It is not a reliability figure.
+
+\subsection{What each requirement removes}
+Table~\ref{tab:ablation} reads the per-rollout records again under weaker rules (a post-hoc analysis). \ablRealOne{}
+third-party cells pass a single nominal rollout at 1\,ms. Requiring all three held-out instances leaves \ablRealInst{}; adding
+the declared perturbations leaves \ablRealPert{}; adding the second timestep leaves \ablRealDt{}; requiring both nulls to fail
+and the repeat to be equal leaves the \ablRealNull{} certified cells; applying the torque probe as a gate would leave
+\ablRealTg{}.
+
+Three observations. First, \xSingleRemoved{} of the \ablRealOne{} single successes (\xPctSingleRemoved\%) are not certified:
+a table of single nominal successes would report \xPctOne\% where the rule reports \pctCertReal\%. Second, the null screen
+matters where it would be expected to and nowhere else. Every one of the \nVacuous{} vacuous cells (\nVacuousReal{}
+third-party, on \xVacRealBodies{} bodies) is a standing skill on a legged body (\xVacSkills): of the \xLeggedGridPass{}
+third-party legged cells that pass every rollout, \xLeggedVac{} (\xPctLeggedVac\%) are also passed by a null. A quadruped whose
+joints are held at the initial pose withstands the declared push and stays inside the declared roll or height band, so the
+constructed stance controller has demonstrated nothing on those cells. In \xVacBothNulls{} of the \nVacuous{} cells both nulls
+pass; in \xVacHoldOnly{} the hold-pose null passes and the frozen-command null does not, and in \xVacCtrlOnly{} the reverse. One of
+the vacuous cells is vacuous only at the 0.5\,ms step. No arm, hand, wheeled or aerial cell is vacuous. Third, the second
+timestep removed nothing, and neither did the determinism repeat (no cell was NONDET). \xDtCoarseOnly{} third-party cells pass every rollout at 1\,ms and fail one at 0.5\,ms; \xDtFineOnly{} cells pass
+every rollout at 0.5\,ms and fail some at 1\,ms; the per-timestep pass counts differ on \xDtDiffer{} cells in all. On this
+population, with these controllers and this simulator, halving the timestep was close to a redundant requirement. We report
+that plainly because we expected otherwise; Section~\ref{sec:stage2} extends the ladder in both directions.
+
+\tabablation
+
+\subsection{Expectations}
+Table~\ref{tab:expect} compares the expectations frozen with the protocol against the outcome; \nExpHit{} of \nExp{} binary
+expectations came out as stated. This is not a confirmatory score: two of the eight were close to certain when written (that
+some cell would be vacuous, which the development record already showed, and that few cells would be non-deterministic), the expectations were written after a pilot and with
+development experience of the same tasks, and two of them were already doubtful on the development record when the protocol
+was frozen (the frozen document says so). The held-out certified rate on third-party cells differs from the seed-0 development pass
+rate by \devHeldGap{} points (development minus held-out). Of the cells that passed in development, \nDevPassHeldCert{} are
+certified and \nDevPassHeldNot{} are not; \nDevFailHeldCert{} cells that failed in development are certified on held-out
+instances.
+
+\tabexpect
+
+\subsection{Torque probe}
+Table~\ref{tab:tg1} gives the probe verdicts among certified third-party cells. \nProbeNoFailReal{} certified cells
+(\pctProbeNoFailReal\% of all third-party cells) have no probe failure. \nProbeNotCovered{} of those have only thrust or site
+actuators and were not graded by the probe at all; \nProbeGradedReal{} (\pctProbeGradedReal\%) were graded and did not fail.
+A reader who requires demonstrated actuator admissibility should use the last number.
+
+\tabtgone
+
+\subsection{Secondary measurements}\label{sec:stage2}
+\stagetwobody
+
+\subsection{Full null screen and step-level determinism}\label{sec:nulldepth}
+The frozen screen runs the nulls on one instance without perturbations, and the frozen repeat compares verdicts and
+metrics. Both are narrower than they sound. After the held-out run, and declared in the third addendum before its data, we
+ran each null on all three instances under every declared perturbation at 1\,ms (\ndNullRuns{} null rollouts over the \ndN{}
+cells that passed the whole grid), and ran the skill's own controller twice on the nominal rollout while hashing the control
+vector, joint positions and joint velocities at every control call.
+
+On \ndRealCertNull{} of the \ndRealCert{} certified third-party cells (\ndRealCertNullPct\%) a null passes some rollout that the
+frozen screen did not run. All are one skill (\ndHitSkills) on \ndHitForms{} bodies, and all the null passes are on
+instance \ndHitInstances{}, where on \ndHitNominal{} of the \ndRealCertNull{} cells the null meets the drawn target on the unperturbed scene. Under the full screen
+\ndRealFull{} of \nReal{} third-party cells (\ndRealFullPct\%) would be certified; \ndToyCertNull{} of \ndToyCert{} certified toy
+cells are affected in the same way. We expected at most 5\% and the expectation held, but the lesson is the same as in
+the frozen screen: the defect sits in standing skills on legged bodies, and a one-instance screen misses a part of it.
+\ndVacAgain{} of the \ndVac{} cells labelled vacuous show a null pass again at the frozen slot; the other is the cell that is
+vacuous only at 0.5\,ms, which this screen did not run. The two step-level digests are identical on all \ndTrajN{} cells,
+so the determinism result holds at the level of every control and state sample, not only of the metrics. These numbers are
+post hoc and change no label.
+
+\subsection{Open-loop replay: do the perturbations require feedback?}\label{sec:replay}
+The null screen asks whether a goal can be met by doing nothing. A second question is whether the declared perturbations can
+be met without reacting to them. After the held-out run we added a control for this, declared in a dated addendum before any
+of its rollouts. For each of the \rpN{} certified third-party cells we recorded the command vector that the skill's own
+controller sent on the nominal rollout of instance 1000 at 1\,ms, and replayed it with a zero-order hold and no task-level
+feedback: on the same nominal scene at both timesteps, and under each declared perturbation at 1\,ms. For position-servo
+actuators the recorded command is a setpoint, so the joint-level servo loop of the model remains closed; everything above it
+is open.
+
+The replay reproduces the nominal success on \rpSame{} of \rpN{} cells, as it should, and at the finer timestep on \rpFine{}.
+\rpNoPert{} cells declare no perturbation. Of the \rpWithPert{} that do, the replay passes \emph{every} declared perturbation on
+\rpPertAll{} (\rpPertAllPct\%). Counting perturbed rollouts and not cells, the replay passes: \rpByPert. Only \rpNeedFb{} of \rpN{} certified cells
+contain a rollout that the blind replay fails (by form, \rpNeedFbByForm; skills \rpNeedFbSkills). We had expected the
+replay to pass all perturbations on at most 60\% of cells; that expectation failed by a wide margin.
+
+The reading is uncomfortable and we state it directly. On \rpEverything{} of the \rpN{} certified cells, the perturbation part
+of the grid did not show that the controller reacts to anything: object offsets of millimetres to a few centimetres, mass
+changes and initial-state noise fall inside the goal tolerances or are absorbed by joint servos, and a fixed command sequence
+passes them. On those cells ``certified'' means that a repeatable motion reaches the goal on three task instances and
+tolerates the declared disturbances; it does not mean that task-level feedback was demonstrated. The cells where feedback
+is demonstrated are mostly legged balance skills and quadrotor hovering, with one arm cell. The perturbation battery, like
+the goal checks, is a test that needed testing, and the open-loop replay is a third null that a stricter rule should
+include: a perturbation that a blind replay survives is not evidence of closed-loop robustness. The replay is not part of
+the frozen rule and changes no label.
+
+\subsection{Stricter readings of the same records}\label{sec:strict}
+Table~\ref{tab:strict} stacks the measurements of this section on the headline. Requiring in addition that no null passes
+anywhere, that five more held-out instances all pass, and that the torque probe graded the cell without a failure leaves
+\sxProbe{} of \sxN{} third-party cells (\sxProbePct\%) on \sxProbeBodies{} bodies. Among those, a feedback-free replay
+fails some rollout on \sxFb{} cells. The preregistered number is the first row. We give the others because a reader who
+asks ``how many of these would survive what you later learned to check'' is asking a fair question, and the answer is
+about seven in ten.
+
+\tabstrict
+
+
+\section{Failure map}\label{sec:failures}
+
+Every cell is listed with its label, probe verdict and first failure reason, unabridged, in the released table
+\texttt{cells\_reasons.csv}; the same reasons are in the \texttt{why} field of \texttt{grade.json}. Table~\ref{tab:reasons}
+groups the reasons after replacing numbers by a placeholder and truncating long strings; Figure~\ref{fig:bodies} shows the labels per body.
+
+\tabreasons
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{gen/fig/bodies.pdf}
+\caption{Labels per body, third-party bodies first.}\label{fig:bodies}\end{figure}
+
+\paragraph{Refusals.}
+A REFUSED cell is one where the builder declined every rollout with a measured reason: a target outside the arm's reach from
+its fixed mount, a lateral shift larger than the support polygon, no reachable spot from which to push. These are failures in
+our count. They are also the library reporting that the body, as modelled, cannot do the drawn task, which is information a
+success rate does not carry.
+
+\paragraph{Clusters diagnosed in development.}
+Two clusters were traced to defects in the library and fixed before the freeze. (1) On wheeled bases, driven wheels were not
+counted as support, so the goal monitor that forbids unintended ground contact failed every rollout; wheel radius and actuator
+gearing were also assumed instead of read from the model, and scene objects were placed relative to the world origin and not
+the floor. (2) In contact skills, the height of the contacting tip was taken from a bounding approximation, and the tap skill's
+position servo lagged its trajectory; exact tip geometry and a velocity feed-forward term fixed nine cells at seed 0 (a count from the development notes, as
+are the dropout duration and base speed quoted below; they are not regenerated from the held-out records).
+
+\paragraph{Known failures left in.}
+We did not change goals to make cells pass. Wiping and line drawing certify on \xSlideCert{} of \xSlideN{} third-party cells:
+the contact force drops out for 2--4\,ms at a time while sliding, and the goal requires the force to stay in band at every
+step. This may be a property of the position-servo contact strategy or of the goal, and we leave the goal as written. On
+wheeled bases most cells are refused or fail for reasons of the body as modelled or of the library: arm tasks drawn outside
+the reach of an arm on a parked base are refused, one base tops out at 0.10\,m/s against a task horizon written for faster
+bases, one has no traction on its drive wheels in the stock model, one has fixed wheels that cannot turn the base, and the
+omnidirectional base is refused because the library has only differential-drive kinematics. Bipeds are limited to standing
+skills, and most of those fail on the humanoids when the stance controller cannot hold the feet in the target posture.
+
+\paragraph{From development to held-out instances.}
+Of the \devRealPass{} third-party cells that passed at development seed 0, \nDevPassHeldCert{} are certified. \xGapVac{} are
+vacuous, which the development pass could not show because it ran no nulls. \xGapN{} fail, are partial or are refused on
+held-out instances, and \xGapLegged{} of those are legged cells (body roll, centre-of-mass shift, yaw and foot lifts) that
+passed on the one development instance and fail on at least one held-out draw. The comparison is not clean: the development
+baseline is a mixed record from two code states, without nulls, on one instance and not three. The gap is consistent with
+over-fit to the development instance, and it cannot be separated here from those other differences.
+
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Simulation only.} Contact, friction and actuator dynamics are whatever the model file says. No sim-to-real claim
+is made. Motor bandwidth, thermal limits, backlash and sensor noise are absent unless the model includes them.
+\item \textbf{The certificate covers its grid.} Three instances, two timesteps and the declared perturbations are a small
+sample. ``Certified'' means all of those rollouts passed; it bounds the per-rollout failure rate only loosely
+(Section~\ref{sec:results}).
+\item \textbf{The perturbations are weak.} A feedback-free replay passes every declared perturbation on most certified cells
+(Section~\ref{sec:replay}). Perturbation magnitudes were declared per skill by the author and were not calibrated against
+the goal tolerances.
+\item \textbf{State feedback.} Controllers read simulator state. There is no perception and no state estimation.
+\item \textbf{The author wrote both the controllers and the goals.} The vacuity nulls guard against goals that nothing-doing
+satisfies; they do not guard against a goal that is too easy for a real controller. Goals and thresholds are published with
+each certificate.
+\item \textbf{The frozen null screen is one instance.} A full screen removes \ndRealCertNull{} more cells
+(Section~\ref{sec:nulldepth}); the headline count uses the frozen screen.
+\item \textbf{The nulls are two.} A cell labelled non-vacuous has excluded two specific do-nothing controllers, not all trivial
+controllers.
+\item \textbf{Torque realism is reported, not required.} Readers who require it should use the stricter column in
+Table~\ref{tab:tg1}.
+\item \textbf{Coverage of behaviour.} There is no gait, no generic dexterous grasp, no drive-then-manipulate sequence for
+wheeled mobile manipulators, and manipulation skills assume a top-down approach with a parallel-jaw gripper.
+\item \textbf{Single simulator version.} MuJoCo~3.2.7 on one CPU architecture. Bitwise repeatability is not claimed across
+versions or machines.
+\item \textbf{Not a skill count.} Cells that re-host one behaviour on another form are counted as cells. Counting rules for
+``skills'' are not settled and no such count is claimed.
+\end{itemize}
+
+\section{Data and code availability}
+
+The framework source, body specs, skill definitions, the per-cell runner, lane driver, grader and paper generator, the frozen
+protocol with its addenda, the frozen cell list, every certificate of the held-out run (one JSON document per cell with all
+rollouts), the graded matrix (\texttt{grade.json}, \texttt{MATRIX.md}, \texttt{matrix.csv}), the records of the secondary and
+post-hoc measurements and the development records are in the project repository. The protocol, cell list, procedure and
+grader are those of the pinned commit \texttt{\pincommit}; the run records, the three addenda and the post-hoc tools are in
+later commits of the same history, each lane recording the commit it ran at, and the frozen files are unchanged between
+them. The repository is not yet public, so none of this can be checked by a reader of this draft. The third-party robot models are not redistributed; a
+script fetches MuJoCo Menagerie at the commit recorded in each body spec. Every measured number, table and figure in this paper is
+generated from the run records by released scripts (one for the main tables and figures, one for the decomposition, and one
+per secondary measurement); protocol constants quoted in the text (timesteps, instance seeds, probe bars, tier bars) and the
+development counts are typed by hand and listed in an audit file with their sources. One cell can be reproduced with one
+command; the median cell of the held-out run took 41\,s on one desktop CPU core and the slowest 10 minutes. A public release location will be added on posting. The grader keeps the last record of a cell if a lane file
+contains two; the held-out lane files contain exactly one record for each of the \nCells{} cells.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\appendix
+\section{Per-cell results}\label{app:cells}
+
+\tabbodies
+
+\tabskills
+
+\end{document}

@@ -1,0 +1,671 @@
+\begin{thebibliography}{80}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Todorov et~al.(2012)Todorov, Erez, and Tassa]{todorov2012mujoco}
+Emanuel Todorov, Tom Erez, and Yuval Tassa.
+\newblock {MuJoCo: A physics engine for model-based control}.
+\newblock In \emph{2012 IEEE/RSJ International Conference on Intelligent Robots
+  and Systems}, pages 5026--5033, 2012.
+\newblock \doi{10.1109/IROS.2012.6386109}.
+\newblock URL \url{https://doi.org/10.1109/IROS.2012.6386109}.
+
+\bibitem[Tedrake and {the Drake Development Team}(2019)]{tedrake2019drake}
+Russ Tedrake and {the Drake Development Team}.
+\newblock {Drake}: Model-based design and verification for robotics, 2019.
+\newblock URL \url{https://drake.mit.edu}.
+\newblock Software; citation as given on the project page.
+
+\bibitem[Zakka et~al.(2022)Zakka, Tassa, and {MuJoCo Menagerie
+  Contributors}]{zakka2022menagerie}
+Kevin Zakka, Yuval Tassa, and {MuJoCo Menagerie Contributors}.
+\newblock {MuJoCo Menagerie}: A collection of high-quality simulation models
+  for {MuJoCo}, 2022.
+\newblock URL \url{https://github.com/google-deepmind/mujoco_menagerie}.
+\newblock Software; citation as given in the repository README.
+
+\bibitem[Zakka et~al.(2025)Zakka, Tabanpour, Liao, Haiderbhai, Holt, Luo,
+  Allshire, Frey, Sreenath, Kahrs, et~al.]{zakka2025playground}
+Kevin Zakka, Baruch Tabanpour, Qiayuan Liao, Mustafa Haiderbhai, Samuel Holt,
+  Jing~Yuan Luo, Arthur Allshire, Erik Frey, Koushil Sreenath, Lueder~A. Kahrs,
+  et~al.
+\newblock {MuJoCo Playground}.
+\newblock \emph{arXiv preprint arXiv:2502.08844}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.08844}.
+
+\bibitem[Erez et~al.(2015)Erez, Tassa, and Todorov]{erez2015simtools}
+Tom Erez, Yuval Tassa, and Emanuel Todorov.
+\newblock {Simulation tools for model-based robotics: Comparison of Bullet,
+  Havok, MuJoCo, ODE and PhysX}.
+\newblock In \emph{2015 IEEE International Conference on Robotics and
+  Automation (ICRA)}, pages 4397--4404, 2015.
+\newblock \doi{10.1109/ICRA.2015.7139807}.
+\newblock URL \url{https://doi.org/10.1109/ICRA.2015.7139807}.
+
+\bibitem[Acosta et~al.(2021)Acosta, Yang, and Posa]{acosta2022impacts}
+Brian Acosta, William Yang, and Michael Posa.
+\newblock {Validating Robotics Simulators on Real-World Impacts}.
+\newblock \emph{arXiv preprint arXiv:2110.00541}, 2021.
+\newblock URL \url{https://arxiv.org/abs/2110.00541}.
+\newblock IROS and RA-L 2022.
+
+\bibitem[Tola and Corke(2023)]{tola2023urdf}
+Daniella Tola and Peter Corke.
+\newblock {Understanding URDF: A Survey Based on User Experience}.
+\newblock \emph{arXiv preprint arXiv:2302.13442}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2302.13442}.
+
+\bibitem[{Google DeepMind}(2021)]{mujoco_mjcf}
+{Google DeepMind}.
+\newblock {MuJoCo} documentation: {XML} reference ({MJCF}), 2021.
+\newblock URL \url{https://mujoco.readthedocs.io/en/stable/XMLreference.html}.
+\newblock Software documentation; year is that of the open-source release (not
+  stated on the page opened).
+
+\bibitem[Khatib(1987)]{khatib1987osc}
+O.~Khatib.
+\newblock {A unified approach for motion and force control of robot
+  manipulators: The operational space formulation}.
+\newblock \emph{IEEE Journal on Robotics and Automation}, 3\penalty0
+  (1):\penalty0 43--53, 1987.
+\newblock \doi{10.1109/JRA.1987.1087068}.
+\newblock URL \url{https://doi.org/10.1109/JRA.1987.1087068}.
+
+\bibitem[Nakamura et~al.(1987)Nakamura, Hanafusa, and
+  Yoshikawa]{nakamura1987taskpriority}
+Yoshihiko Nakamura, Hideo Hanafusa, and Tsuneo Yoshikawa.
+\newblock {Task-Priority Based Redundancy Control of Robot Manipulators}.
+\newblock \emph{The International Journal of Robotics Research}, 6\penalty0
+  (2):\penalty0 3--15, 1987.
+\newblock \doi{10.1177/027836498700600201}.
+\newblock URL \url{https://doi.org/10.1177/027836498700600201}.
+
+\bibitem[Siciliano and Slotine(1991)]{siciliano1991general}
+Bruno Siciliano and Jean-Jacques~E. Slotine.
+\newblock {A general framework for managing multiple tasks in highly redundant
+  robotic systems}.
+\newblock In \emph{Fifth International Conference on Advanced Robotics (ICAR)},
+  pages 1211--1216, 1991.
+\newblock \doi{10.1109/ICAR.1991.240390}.
+
+\bibitem[De~Schutter et~al.(2007)De~Schutter, De~Laet, Rutgeerts, Decr{\'e},
+  Smits, Aertbeli{\"e}n, Claes, and Bruyninckx]{deschutter2007itasc}
+Joris De~Schutter, Tinne De~Laet, Johan Rutgeerts, Wilm Decr{\'e}, Ruben Smits,
+  Erwin Aertbeli{\"e}n, Kasper Claes, and Herman Bruyninckx.
+\newblock {Constraint-based Task Specification and Estimation for Sensor-Based
+  Robot Systems in the Presence of Geometric Uncertainty}.
+\newblock \emph{The International Journal of Robotics Research}, 26\penalty0
+  (5):\penalty0 433--455, 2007.
+\newblock \doi{10.1177/027836490707809107}.
+
+\bibitem[Aertbeli{\"e}n and De~Schutter(2014)]{aertbelien2014etasl}
+Erwin Aertbeli{\"e}n and Joris De~Schutter.
+\newblock {eTaSL/eTC: A constraint-based task specification language and robot
+  controller using expression graphs}.
+\newblock In \emph{IEEE/RSJ International Conference on Intelligent Robots and
+  Systems (IROS)}, pages 1540--1546, 2014.
+\newblock \doi{10.1109/IROS.2014.6942760}.
+
+\bibitem[Sentis and Khatib(2005)]{sentis2005wbc}
+Luis Sentis and Oussama Khatib.
+\newblock {Synthesis of whole-body behaviors through hierarchical control of
+  behavioral primitives}.
+\newblock \emph{International Journal of Humanoid Robotics}, 2\penalty0
+  (4):\penalty0 505--518, 2005.
+\newblock \doi{10.1142/S0219843605000594}.
+\newblock URL \url{https://doi.org/10.1142/S0219843605000594}.
+
+\bibitem[Escande et~al.(2014)Escande, Mansard, and Wieber]{escande2014hqp}
+Adrien Escande, Nicolas Mansard, and Pierre-Brice Wieber.
+\newblock {Hierarchical quadratic programming: Fast online humanoid-robot
+  motion generation}.
+\newblock \emph{The International Journal of Robotics Research}, 33\penalty0
+  (7):\penalty0 1006--1028, 2014.
+\newblock \doi{10.1177/0278364914521306}.
+\newblock URL \url{https://doi.org/10.1177/0278364914521306}.
+
+\bibitem[Kuindersma et~al.(2016)Kuindersma, Deits, Fallon, Valenzuela, Dai,
+  Permenter, Koolen, Marion, and Tedrake]{kuindersma2016atlas}
+Scott Kuindersma, Robin Deits, Maurice Fallon, Andrés Valenzuela, Hongkai Dai,
+  Frank Permenter, Twan Koolen, Pat Marion, and Russ Tedrake.
+\newblock {Optimization-based locomotion planning, estimation, and control
+  design for the atlas humanoid robot}.
+\newblock \emph{Autonomous Robots}, 40\penalty0 (3):\penalty0 429--455, 2016.
+\newblock \doi{10.1007/s10514-015-9479-3}.
+\newblock URL \url{https://doi.org/10.1007/s10514-015-9479-3}.
+
+\bibitem[Prete et~al.(2016)Prete, Mansard, Ramos, Stasse, and
+  Nori]{delprete2016tsid}
+Andrea~Del Prete, Nicolas Mansard, Oscar~E. Ramos, Olivier Stasse, and
+  Francesco Nori.
+\newblock {Implementing Torque Control with High-Ratio Gear Boxes and Without
+  Joint-Torque Sensors}.
+\newblock \emph{International Journal of Humanoid Robotics}, 13\penalty0
+  (1):\penalty0 1550044, 2016.
+\newblock \doi{10.1142/S0219843615500449}.
+\newblock URL \url{https://doi.org/10.1142/S0219843615500449}.
+
+\bibitem[Carpentier et~al.(2019)Carpentier, Saurel, Buondonno, Mirabel,
+  Lamiraux, Stasse, and Mansard]{carpentier2019pinocchio}
+Justin Carpentier, Guilhem Saurel, Gabriele Buondonno, Joseph Mirabel, Florent
+  Lamiraux, Olivier Stasse, and Nicolas Mansard.
+\newblock {The Pinocchio C++ library : A fast and flexible implementation of
+  rigid body dynamics algorithms and their analytical derivatives}.
+\newblock In \emph{2019 IEEE/SICE International Symposium on System Integration
+  (SII)}, pages 614--619, 2019.
+\newblock \doi{10.1109/SII.2019.8700380}.
+\newblock URL \url{https://doi.org/10.1109/SII.2019.8700380}.
+
+\bibitem[Posa et~al.(2014)Posa, Cantu, and Tedrake]{posa2014contact}
+Michael Posa, Cecilia Cantu, and Russ Tedrake.
+\newblock A direct method for trajectory optimization of rigid bodies through
+  contact.
+\newblock \emph{The International Journal of Robotics Research}, 33\penalty0
+  (1):\penalty0 69--81, 2014.
+\newblock \doi{10.1177/0278364913506757}.
+
+\bibitem[Mordatch et~al.(2012)Mordatch, Todorov, and
+  Popovi{\'c}]{mordatch2012cio}
+Igor Mordatch, Emanuel Todorov, and Zoran Popovi{\'c}.
+\newblock Discovery of complex behaviors through contact-invariant
+  optimization.
+\newblock \emph{ACM Transactions on Graphics}, 31\penalty0 (4):\penalty0 1--8,
+  2012.
+\newblock \doi{10.1145/2185520.2185539}.
+
+\bibitem[Tassa et~al.(2012)Tassa, Erez, and Todorov]{tassa2012synthesis}
+Yuval Tassa, Tom Erez, and Emanuel Todorov.
+\newblock Synthesis and stabilization of complex behaviors through online
+  trajectory optimization.
+\newblock In \emph{2012 IEEE/RSJ International Conference on Intelligent Robots
+  and Systems}, pages 4906--4913, 2012.
+\newblock \doi{10.1109/IROS.2012.6386025}.
+
+\bibitem[Dai et~al.(2014)Dai, Valenzuela, and Tedrake]{dai2014centroidal}
+Hongkai Dai, Andres Valenzuela, and Russ Tedrake.
+\newblock Whole-body motion planning with centroidal dynamics and full
+  kinematics.
+\newblock In \emph{2014 IEEE-RAS International Conference on Humanoid Robots},
+  pages 295--302, 2014.
+\newblock \doi{10.1109/HUMANOIDS.2014.7041375}.
+
+\bibitem[Kim(2011)]{kim2011throwing}
+Joo~H. Kim.
+\newblock Optimization of throwing motion planning for whole-body humanoid
+  mechanism: Sidearm and maximum distance.
+\newblock \emph{Mechanism and Machine Theory}, 46\penalty0 (4):\penalty0
+  438--453, 2011.
+\newblock \doi{10.1016/j.mechmachtheory.2010.11.019}.
+
+\bibitem[Ruscelli et~al.(2022)Ruscelli, Laurenzi, Tsagarakis, and
+  Mingo~Hoffman]{ruscelli2022horizon}
+Francesco Ruscelli, Arturo Laurenzi, Nikos~G. Tsagarakis, and Enrico
+  Mingo~Hoffman.
+\newblock Horizon: A trajectory optimization framework for robotic systems.
+\newblock \emph{Frontiers in Robotics and AI}, 9:\penalty0 899025, 2022.
+\newblock \doi{10.3389/frobt.2022.899025}.
+
+\bibitem[Farshidian et~al.(2017)]{farshidian_ocs2}
+Farbod Farshidian et~al.
+\newblock {OCS2}: An open source library for optimal control of switched
+  systems, 2017.
+\newblock URL \url{https://github.com/leggedrobotics/ocs2}.
+\newblock Software; citation as given in the repository README, which states no
+  year (year here is approximate).
+
+\bibitem[Mastalli et~al.(2019)Mastalli, Budhiraja, Merkt, Saurel, Hammoud,
+  Naveau, Carpentier, Righetti, Vijayakumar, and
+  Mansard]{mastalli2019crocoddyl}
+Carlos Mastalli, Rohan Budhiraja, Wolfgang Merkt, Guilhem Saurel, Bilal
+  Hammoud, Maximilien Naveau, Justin Carpentier, Ludovic Righetti, Sethu
+  Vijayakumar, and Nicolas Mansard.
+\newblock {Crocoddyl: An Efficient and Versatile Framework for Multi-Contact
+  Optimal Control}.
+\newblock \emph{arXiv preprint arXiv:1909.04947}, 2019.
+\newblock URL \url{https://arxiv.org/abs/1909.04947}.
+\newblock ICRA 2020.
+
+\bibitem[Carlo et~al.(2018)Carlo, Wensing, Katz, Bledt, and
+  Kim]{dicarlo2018convexmpc}
+Jared~Di Carlo, Patrick~M. Wensing, Benjamin Katz, Gerardo Bledt, and Sangbae
+  Kim.
+\newblock {Dynamic Locomotion in the MIT Cheetah 3 Through Convex
+  Model-Predictive Control}.
+\newblock In \emph{2018 IEEE/RSJ International Conference on Intelligent Robots
+  and Systems (IROS)}, pages 1--9, 2018.
+\newblock \doi{10.1109/IROS.2018.8594448}.
+\newblock URL \url{https://doi.org/10.1109/IROS.2018.8594448}.
+
+\bibitem[Kim et~al.(2019)Kim, Di~Carlo, Katz, Bledt, and Kim]{kim2019wbic}
+Donghyun Kim, Jared Di~Carlo, Benjamin Katz, Gerardo Bledt, and Sangbae Kim.
+\newblock Highly dynamic quadruped locomotion via whole-body impulse control
+  and model predictive control.
+\newblock arXiv preprint arXiv:1909.06586, 2019.
+
+\bibitem[Sleiman et~al.(2021)Sleiman, Farshidian, Minniti, and
+  Hutter]{sleiman2021unified}
+Jean-Pierre Sleiman, Farbod Farshidian, Maria~Vittoria Minniti, and Marco
+  Hutter.
+\newblock A unified {MPC} framework for whole-body dynamic locomotion and
+  manipulation.
+\newblock \emph{IEEE Robotics and Automation Letters}, 6\penalty0 (3):\penalty0
+  4688--4695, 2021.
+\newblock \doi{10.1109/LRA.2021.3068908}.
+
+\bibitem[Wensing et~al.(2024)Wensing, Posa, Hu, Escande, Mansard, and
+  Del~Prete]{wensing2023survey}
+Patrick~M. Wensing, Michael Posa, Yue Hu, Adrien Escande, Nicolas Mansard, and
+  Andrea Del~Prete.
+\newblock Optimization-based control for dynamic legged robots.
+\newblock \emph{IEEE Transactions on Robotics}, 40:\penalty0 43--63, 2024.
+\newblock \doi{10.1109/TRO.2023.3324580}.
+
+\bibitem[Howell et~al.(2022)Howell, Gileadi, Tunyasuvunakool, Zakka, Erez, and
+  Tassa]{howell2022mjpc}
+Taylor Howell, Nimrod Gileadi, Saran Tunyasuvunakool, Kevin Zakka, Tom Erez,
+  and Yuval Tassa.
+\newblock {Predictive Sampling: Real-time Behaviour Synthesis with MuJoCo}.
+\newblock \emph{arXiv preprint arXiv:2212.00541}, 2022.
+\newblock URL \url{https://arxiv.org/abs/2212.00541}.
+
+\bibitem[Li et~al.(2025)Li, Hung, Ames, Wang, Cleac'h, and
+  Culbertson]{li2025judo}
+Albert~H. Li, Brandon Hung, Aaron~D. Ames, Jiuguang Wang, Simon~Le Cleac'h, and
+  Preston Culbertson.
+\newblock {Judo: A User-Friendly Open-Source Package for Sampling-Based Model
+  Predictive Control}.
+\newblock \emph{arXiv preprint arXiv:2506.17184}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2506.17184}.
+\newblock RSS 2025 workshop.
+
+\bibitem[Akki and Chen(2025)]{akki2025mpcvsrl}
+Shivayogi Akki and Tan Chen.
+\newblock {Benchmarking Model Predictive Control and Reinforcement Learning
+  Based Control for Legged Robot Locomotion in MuJoCo Simulation}.
+\newblock \emph{arXiv preprint arXiv:2501.16590}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2501.16590}.
+
+\bibitem[Lembono et~al.(2020)Lembono, Paolillo, Pignat, and
+  Calinon]{lembono2020memory}
+Teguh~Santoso Lembono, Antonio Paolillo, Emmanuel Pignat, and Sylvain Calinon.
+\newblock Memory of motion for warm-starting trajectory optimization.
+\newblock \emph{IEEE Robotics and Automation Letters}, 5\penalty0 (2):\penalty0
+  2594--2601, 2020.
+\newblock \doi{10.1109/LRA.2020.2972893}.
+
+\bibitem[Hansen and Ostermeier(2001)]{hansen2001cmaes}
+Nikolaus Hansen and Andreas Ostermeier.
+\newblock Completely derandomized self-adaptation in evolution strategies.
+\newblock \emph{Evolutionary Computation}, 9\penalty0 (2):\penalty0 159--195,
+  2001.
+\newblock \doi{10.1162/106365601750190398}.
+
+\bibitem[Hansen(2016)]{hansen2016tutorial}
+Nikolaus Hansen.
+\newblock The {CMA} evolution strategy: A tutorial.
+\newblock arXiv preprint arXiv:1604.00772, 2016.
+
+\bibitem[Rubinstein(1999)]{rubinstein1999ce}
+Reuven Rubinstein.
+\newblock The cross-entropy method for combinatorial and continuous
+  optimization.
+\newblock \emph{Methodology and Computing in Applied Probability}, 1\penalty0
+  (2):\penalty0 127--190, 1999.
+\newblock \doi{10.1023/A:1010091220143}.
+
+\bibitem[Mania et~al.(2018)Mania, Guy, and Recht]{mania2018randomsearch}
+Horia Mania, Aurelia Guy, and Benjamin Recht.
+\newblock {Simple random search provides a competitive approach to
+  reinforcement learning}.
+\newblock \emph{arXiv preprint arXiv:1803.07055}, 2018.
+\newblock URL \url{https://arxiv.org/abs/1803.07055}.
+
+\bibitem[Raffin et~al.(2023)Raffin, Sigaud, Kober, Albu-Schäffer, Silvério,
+  and Stulp]{raffin2023openloop}
+Antonin Raffin, Olivier Sigaud, Jens Kober, Alin Albu-Schäffer, João
+  Silvério, and Freek Stulp.
+\newblock {An Open-Loop Baseline for Reinforcement Learning Locomotion Tasks}.
+\newblock \emph{arXiv preprint arXiv:2310.05808}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.05808}.
+
+\bibitem[Henderson et~al.(2018)Henderson, Islam, Bachman, Pineau, Precup, and
+  Meger]{henderson2018matters}
+Peter Henderson, Riashat Islam, Philip Bachman, Joelle Pineau, Doina Precup,
+  and David Meger.
+\newblock {Deep Reinforcement Learning that Matters}.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+  32, 2018.
+\newblock URL \url{https://arxiv.org/abs/1709.06560}.
+\newblock AAAI 2018, doi:10.1609/aaai.v32i1.11694.
+
+\bibitem[Peng et~al.(2018)Peng, Abbeel, Levine, and van~de
+  Panne]{peng2018deepmimic}
+Xue~Bin Peng, Pieter Abbeel, Sergey Levine, and Michiel van~de Panne.
+\newblock {DeepMimic}: Example-guided deep reinforcement learning of
+  physics-based character skills.
+\newblock \emph{ACM Transactions on Graphics}, 37\penalty0 (4):\penalty0 1--14,
+  2018.
+\newblock \doi{10.1145/3197517.3201311}.
+
+\bibitem[Radosavovic et~al.(2024)Radosavovic, Xiao, Zhang, Darrell, Malik, and
+  Sreenath]{radosavovic2024humanoid}
+Ilija Radosavovic, Tete Xiao, Bike Zhang, Trevor Darrell, Jitendra Malik, and
+  Koushil Sreenath.
+\newblock Real-world humanoid locomotion with reinforcement learning.
+\newblock \emph{Science Robotics}, 9\penalty0 (89):\penalty0 eadi9579, 2024.
+\newblock \doi{10.1126/scirobotics.adi9579}.
+
+\bibitem[He et~al.(2025)He, Gao, Xiao, Zhang, Wang, Wang, Luo, He, Sobanbabu,
+  Pan, Yi, Qu, Kitani, Hodgins, Fan, Zhu, Liu, and Shi]{he2025asap}
+Tairan He, Jiawei Gao, Wenli Xiao, Yuanhang Zhang, Zi~Wang, Jiashun Wang,
+  Zhengyi Luo, Guanqi He, Nikhil Sobanbabu, Chaoyi Pan, Zeji Yi, Guannan Qu,
+  Kris Kitani, Jessica Hodgins, Linxi Fan, Yuke Zhu, Changliu Liu, and Guanya
+  Shi.
+\newblock {ASAP}: Aligning simulation and real-world physics for learning agile
+  humanoid whole-body skills.
+\newblock In \emph{Robotics: Science and Systems XXI}, 2025.
+\newblock \doi{10.15607/RSS.2025.XXI.066}.
+
+\bibitem[Araujo et~al.(2025)Araujo, Ze, Xu, Wu, and Liu]{araujo2025gmr}
+Joao~Pedro Araujo, Yanjie Ze, Pei Xu, Jiajun Wu, and C.~Karen Liu.
+\newblock {Retargeting Matters: General Motion Retargeting for Humanoid Motion
+  Tracking}.
+\newblock \emph{arXiv preprint arXiv:2510.02252}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.02252}.
+
+\bibitem[Harvey et~al.(2020)Harvey, Yurick, Nowrouzezahrai, and
+  Pal]{harvey2020lafan}
+F{\'e}lix~G. Harvey, Mike Yurick, Derek Nowrouzezahrai, and Christopher Pal.
+\newblock Robust motion in-betweening.
+\newblock \emph{ACM Transactions on Graphics}, 39\penalty0 (4), 2020.
+\newblock \doi{10.1145/3386569.3392480}.
+
+\bibitem[{Open X-Embodiment Collaboration} et~al.(2023){Open X-Embodiment
+  Collaboration}, O'Neill, Rehman, Gupta, Maddukuri, Gupta, Padalkar, Lee,
+  Pooley, Gupta, et~al.]{openx2023rtx}
+{Open X-Embodiment Collaboration}, Abby O'Neill, Abdul Rehman, Abhinav Gupta,
+  Abhiram Maddukuri, Abhishek Gupta, Abhishek Padalkar, Abraham Lee, Acorn
+  Pooley, Agrim Gupta, et~al.
+\newblock {Open X-Embodiment: Robotic Learning Datasets and RT-X Models}.
+\newblock \emph{arXiv preprint arXiv:2310.08864}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.08864}.
+
+\bibitem[{Octo Model Team} et~al.(2024){Octo Model Team}, Ghosh, Walke,
+  Pertsch, Black, Mees, Dasari, Hejna, Kreiman, Xu, et~al.]{octo2024}
+{Octo Model Team}, Dibya Ghosh, Homer Walke, Karl Pertsch, Kevin Black, Oier
+  Mees, Sudeep Dasari, Joey Hejna, Tobias Kreiman, Charles Xu, et~al.
+\newblock {Octo: An Open-Source Generalist Robot Policy}.
+\newblock \emph{arXiv preprint arXiv:2405.12213}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2405.12213}.
+
+\bibitem[Kim et~al.(2024)Kim, Pertsch, Karamcheti, Xiao, Balakrishna, Nair,
+  Rafailov, Foster, Lam, Sanketi, et~al.]{kim2024openvla}
+Moo~Jin Kim, Karl Pertsch, Siddharth Karamcheti, Ted Xiao, Ashwin Balakrishna,
+  Suraj Nair, Rafael Rafailov, Ethan Foster, Grace Lam, Pannag Sanketi, et~al.
+\newblock {OpenVLA: An Open-Source Vision-Language-Action Model}.
+\newblock \emph{arXiv preprint arXiv:2406.09246}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.09246}.
+
+\bibitem[Black et~al.(2024)Black, Brown, Driess, Esmail, Equi, Finn, Fusai,
+  Groom, Hausman, Ichter, et~al.]{black2024pi0}
+Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea
+  Finn, Niccolo Fusai, Lachy Groom, Karol Hausman, Brian Ichter, et~al.
+\newblock {{$\pi_0$}: A Vision-Language-Action Flow Model for General Robot
+  Control}.
+\newblock \emph{arXiv preprint arXiv:2410.24164}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2410.24164}.
+\newblock RSS 2025.
+
+\bibitem[Bohlinger et~al.(2024)Bohlinger, Czechmanowski, Krupka, Kicki, Walas,
+  Peters, and Tateo]{bohlinger2024urma}
+Nico Bohlinger, Grzegorz Czechmanowski, Maciej Krupka, Piotr Kicki, Krzysztof
+  Walas, Jan Peters, and Davide Tateo.
+\newblock {One Policy to Run Them All: an End-to-end Learning Approach to
+  Multi-Embodiment Locomotion}.
+\newblock \emph{arXiv preprint arXiv:2409.06366}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2409.06366}.
+
+\bibitem[Feng et~al.(2022)Feng, Zhang, Li, Peng, Basireddy, Yue, Song, Yang,
+  Liu, Sreenath, et~al.]{feng2022genloco}
+Gilbert Feng, Hongbo Zhang, Zhongyu Li, Xue~Bin Peng, Bhuvan Basireddy, Linzhu
+  Yue, Zhitao Song, Lizhi Yang, Yunhui Liu, Koushil Sreenath, et~al.
+\newblock {GenLoco: Generalized Locomotion Controllers for Quadrupedal Robots}.
+\newblock \emph{arXiv preprint arXiv:2209.05309}, 2022.
+\newblock URL \url{https://arxiv.org/abs/2209.05309}.
+
+\bibitem[Gupta et~al.(2022)Gupta, Fan, Ganguli, and
+  Fei-Fei]{gupta2022metamorph}
+Agrim Gupta, Linxi Fan, Surya Ganguli, and Li~Fei-Fei.
+\newblock {MetaMorph: Learning Universal Controllers with Transformers}.
+\newblock \emph{arXiv preprint arXiv:2203.11931}, 2022.
+\newblock URL \url{https://arxiv.org/abs/2203.11931}.
+\newblock ICLR 2022.
+
+\bibitem[Vukobratovi{\'c} and Borovac(2004)]{vukobratovic2004zmp}
+Miomir Vukobratovi{\'c} and Branislav Borovac.
+\newblock Zero-moment point --- thirty five years of its life.
+\newblock \emph{International Journal of Humanoid Robotics}, 1\penalty0
+  (1):\penalty0 157--173, 2004.
+\newblock \doi{10.1142/S0219843604000083}.
+
+\bibitem[Kajita et~al.(2003)Kajita, Kanehiro, Kaneko, Fujiwara, Harada, Yokoi,
+  and Hirukawa]{kajita2003preview}
+S.~Kajita, F.~Kanehiro, K.~Kaneko, K.~Fujiwara, K.~Harada, K.~Yokoi, and
+  H.~Hirukawa.
+\newblock Biped walking pattern generation by using preview control of
+  zero-moment point.
+\newblock In \emph{2003 IEEE International Conference on Robotics and
+  Automation (ICRA)}, pages 1620--1626, 2003.
+\newblock \doi{10.1109/ROBOT.2003.1241826}.
+
+\bibitem[Pratt et~al.(2006)Pratt, Carff, Drakunov, and
+  Goswami]{pratt2006capture}
+Jerry Pratt, John Carff, Sergey Drakunov, and Ambarish Goswami.
+\newblock Capture point: A step toward humanoid push recovery.
+\newblock In \emph{2006 6th IEEE-RAS International Conference on Humanoid
+  Robots}, pages 200--207, 2006.
+\newblock \doi{10.1109/ICHR.2006.321385}.
+
+\bibitem[Koolen et~al.(2012)Koolen, de~Boer, Rebula, Goswami, and
+  Pratt]{koolen2012capturability}
+Twan Koolen, Tomas de~Boer, John Rebula, Ambarish Goswami, and Jerry Pratt.
+\newblock Capturability-based analysis and control of legged locomotion, {Part}
+  1: Theory and application to three simple gait models.
+\newblock \emph{The International Journal of Robotics Research}, 31\penalty0
+  (9):\penalty0 1094--1113, 2012.
+\newblock \doi{10.1177/0278364912452673}.
+
+\bibitem[Caron et~al.(2015)Caron, Pham, and Nakamura]{caron2015cwc}
+Stephane Caron, Quang-Cuong Pham, and Yoshihiko Nakamura.
+\newblock Stability of surface contacts for humanoid robots: Closed-form
+  formulae of the {Contact Wrench Cone} for rectangular support areas.
+\newblock In \emph{2015 IEEE International Conference on Robotics and
+  Automation (ICRA)}, pages 5107--5112, 2015.
+\newblock \doi{10.1109/ICRA.2015.7139910}.
+
+\bibitem[Orin et~al.(2013)Orin, Goswami, and Lee]{orin2013centroidal}
+David~E. Orin, Ambarish Goswami, and Sung-Hee Lee.
+\newblock Centroidal dynamics of a humanoid robot.
+\newblock \emph{Autonomous Robots}, 35\penalty0 (2--3):\penalty0 161--176,
+  2013.
+\newblock \doi{10.1007/s10514-013-9341-4}.
+
+\bibitem[Deits and Tedrake(2014)]{deits2014footstep}
+Robin Deits and Russ Tedrake.
+\newblock Footstep planning on uneven terrain with mixed-integer convex
+  optimization.
+\newblock In \emph{2014 IEEE-RAS International Conference on Humanoid Robots},
+  pages 279--286, 2014.
+\newblock \doi{10.1109/HUMANOIDS.2014.7041373}.
+
+\bibitem[Aubin(1991)]{aubin1991viability}
+Jean-Pierre Aubin.
+\newblock \emph{Viability Theory}.
+\newblock Birkh{\"a}user, Boston, 1991.
+\newblock ISBN 0-8176-3571-8.
+
+\bibitem[Wieber(2008)]{wieber2006viability}
+Pierre-Brice Wieber.
+\newblock Viability and predictive control for safe locomotion.
+\newblock In \emph{2008 IEEE/RSJ International Conference on Intelligent Robots
+  and Systems}, pages 1103--1108, 2008.
+\newblock \doi{10.1109/IROS.2008.4651022}.
+
+\bibitem[Ames et~al.(2019)Ames, Coogan, Egerstedt, Notomista, Sreenath, and
+  Tabuada]{ames2019cbf}
+Aaron~D. Ames, Samuel Coogan, Magnus Egerstedt, Gennaro Notomista, Koushil
+  Sreenath, and Paulo Tabuada.
+\newblock {Control Barrier Functions: Theory and Applications}.
+\newblock \emph{arXiv preprint arXiv:1903.11199}, 2019.
+\newblock URL \url{https://arxiv.org/abs/1903.11199}.
+
+\bibitem[Dawson et~al.(2023)Dawson, Gao, and Fan]{dawson2023certificates}
+Charles Dawson, Sicun Gao, and Chuchu Fan.
+\newblock {Safe Control With Learned Certificates: A Survey of Neural Lyapunov,
+  Barrier, and Contraction Methods for Robotics and Control}.
+\newblock \emph{IEEE Transactions on Robotics}, 39\penalty0 (3):\penalty0
+  1749--1767, 2023.
+\newblock \doi{10.1109/TRO.2022.3232542}.
+\newblock URL \url{https://doi.org/10.1109/TRO.2022.3232542}.
+
+\bibitem[Yoshikawa(1985)]{yoshikawa1985manipulability}
+Tsuneo Yoshikawa.
+\newblock Manipulability of robotic mechanisms.
+\newblock \emph{The International Journal of Robotics Research}, 4\penalty0
+  (2):\penalty0 3--9, 1985.
+\newblock \doi{10.1177/027836498500400201}.
+
+\bibitem[Khatib(1995)]{khatib1995inertial}
+Oussama Khatib.
+\newblock Inertial properties in robotic manipulation: An object-level
+  framework.
+\newblock \emph{The International Journal of Robotics Research}, 14\penalty0
+  (1):\penalty0 19--36, 1995.
+\newblock \doi{10.1177/027836499501400103}.
+
+\bibitem[Walker(1994)]{walker1994impact}
+Ian~D. Walker.
+\newblock Impact configurations and measures for kinematically redundant and
+  multiple armed robot systems.
+\newblock \emph{IEEE Transactions on Robotics and Automation}, 10\penalty0
+  (5):\penalty0 670--683, 1994.
+\newblock \doi{10.1109/70.326571}.
+
+\bibitem[Alexander(1995)]{alexander1995jump}
+R.~McN. Alexander.
+\newblock Leg design and jumping technique for humans, other vertebrates and
+  insects.
+\newblock \emph{Philosophical Transactions of the Royal Society of London.
+  Series B: Biological Sciences}, 347\penalty0 (1321):\penalty0 235--248, 1995.
+\newblock \doi{10.1098/rstb.1995.0024}.
+
+\bibitem[Pandy et~al.(1990)Pandy, Zajac, Sim, and Levine]{pandy1990jump}
+Marcus~G. Pandy, Felix~E. Zajac, Eunsup Sim, and William~S. Levine.
+\newblock An optimal control model for maximum-height human jumping.
+\newblock \emph{Journal of Biomechanics}, 23\penalty0 (12):\penalty0
+  1185--1198, 1990.
+\newblock \doi{10.1016/0021-9290(90)90376-E}.
+
+\bibitem[Bobbert and Van~Soest(1994)]{bobbert1994strength}
+Maarten~F. Bobbert and Arthur~J. Van~Soest.
+\newblock Effects of muscle strengthening on vertical jump height: a simulation
+  study.
+\newblock \emph{Medicine and Science in Sports and Exercise}, 26\penalty0
+  (8):\penalty0 1012--1020, 1994.
+\newblock \doi{10.1249/00005768-199408000-00013}.
+
+\bibitem[Bobbert et~al.(1996)Bobbert, Gerritsen, Litjens, and
+  Van~Soest]{bobbert1996cmj}
+Maarten~F. Bobbert, Karin G.~M. Gerritsen, Maria C.~A. Litjens, and Arthur~J.
+  Van~Soest.
+\newblock Why is countermovement jump height greater than squat jump height?
+\newblock \emph{Medicine \& Science in Sports \& Exercise}, 28\penalty0
+  (11):\penalty0 1402--1412, 1996.
+\newblock \doi{10.1097/00005768-199611000-00009}.
+
+\bibitem[Putnam(1993)]{putnam1993sequential}
+Carol~A. Putnam.
+\newblock Sequential motions of body segments in striking and throwing skills:
+  Descriptions and explanations.
+\newblock \emph{Journal of Biomechanics}, 26\penalty0 (Suppl. 1):\penalty0
+  125--135, 1993.
+\newblock \doi{10.1016/0021-9290(93)90084-R}.
+
+\bibitem[Faity et~al.(2021)Faity, Mottet, Pla, and Froger]{faity2021reserve}
+Germain Faity, Denis Mottet, Simon Pla, and J{\'e}r{\^o}me Froger.
+\newblock The reserve of joint torque determines movement coordination.
+\newblock \emph{Scientific Reports}, 11\penalty0 (1):\penalty0 23008, 2021.
+\newblock \doi{10.1038/s41598-021-02338-4}.
+
+\bibitem[Winter(2009)]{winter2009biomechanics}
+David~A. Winter.
+\newblock \emph{Biomechanics and Motor Control of Human Movement}.
+\newblock Wiley, 4 edition, 2009.
+\newblock \doi{10.1002/9780470549148}.
+
+\bibitem[de~Leva(1996)]{deleva1996inertia}
+Paolo de~Leva.
+\newblock Adjustments to {Zatsiorsky-Seluyanov's} segment inertia parameters.
+\newblock \emph{Journal of Biomechanics}, 29\penalty0 (9):\penalty0 1223--1230,
+  1996.
+\newblock \doi{10.1016/0021-9290(95)00178-6}.
+
+\bibitem[Anderson et~al.(2007)Anderson, Madigan, and
+  Nussbaum]{anderson2007torque}
+Dennis~E. Anderson, Michael~L. Madigan, and Maury~A. Nussbaum.
+\newblock Maximum voluntary joint torque as a function of joint angle and
+  angular velocity: Model development and application to the lower limb.
+\newblock \emph{Journal of Biomechanics}, 40\penalty0 (14):\penalty0
+  3105--3113, 2007.
+\newblock \doi{10.1016/j.jbiomech.2007.03.022}.
+
+\bibitem[Kyne and Cronin(2025)]{kyne2025jump}
+Hamish Kyne and John~B. Cronin.
+\newblock Beyond jump height: A comparison of concentric variables in the squat
+  jump, countermovement jump and drop jump for athletic profiling.
+\newblock \emph{Sports}, 13\penalty0 (11):\penalty0 379, 2025.
+\newblock \doi{10.3390/sports13110379}.
+
+\bibitem[Li et~al.(2024)Li, Zhang, Wong, Gokmen, Srivastava, Martín-Martín,
+  Wang, Levine, Ai, Martinez, et~al.]{li2024behavior1k}
+Chengshu Li, Ruohan Zhang, Josiah Wong, Cem Gokmen, Sanjana Srivastava, Roberto
+  Martín-Martín, Chen Wang, Gabrael Levine, Wensi Ai, Benjamin Martinez,
+  et~al.
+\newblock {BEHAVIOR-1K: A Human-Centered, Embodied AI Benchmark with 1,000
+  Everyday Activities and Realistic Simulation}.
+\newblock \emph{arXiv preprint arXiv:2403.09227}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2403.09227}.
+\newblock preliminary version at CoRL 2022.
+
+\bibitem[Liu et~al.(2023)Liu, Zhu, Gao, Feng, Liu, Zhu, and
+  Stone]{liu2023libero}
+Bo~Liu, Yifeng Zhu, Chongkai Gao, Yihao Feng, Qiang Liu, Yuke Zhu, and Peter
+  Stone.
+\newblock {LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot
+  Learning}.
+\newblock \emph{arXiv preprint arXiv:2306.03310}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2306.03310}.
+
+\bibitem[Nasiriany et~al.(2024)Nasiriany, Maddukuri, Zhang, Parikh, Lo, Joshi,
+  Mandlekar, and Zhu]{nasiriany2024robocasa}
+Soroush Nasiriany, Abhiram Maddukuri, Lance Zhang, Adeet Parikh, Aaron Lo,
+  Abhishek Joshi, Ajay Mandlekar, and Yuke Zhu.
+\newblock {RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist
+  Robots}.
+\newblock \emph{arXiv preprint arXiv:2406.02523}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.02523}.
+\newblock RSS 2024.
+
+\bibitem[Sferrazza et~al.(2024)Sferrazza, Huang, Lin, Lee, and
+  Abbeel]{sferrazza2024humanoidbench}
+Carmelo Sferrazza, Dun-Ming Huang, Xingyu Lin, Youngwoon Lee, and Pieter
+  Abbeel.
+\newblock {HumanoidBench: Simulated Humanoid Benchmark for Whole-Body
+  Locomotion and Manipulation}.
+\newblock \emph{arXiv preprint arXiv:2403.10506}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2403.10506}.
+
+\end{thebibliography}

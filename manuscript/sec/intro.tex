@@ -1,0 +1,86 @@
+\section{Introduction and scientific questions}\label{sec:intro}
+
+\subsection{The question}
+
+The question behind this work came from the tennis serve. A serve is commonly described as fast at the racket because of what happens far
+from the racket: the legs push, the hips and trunk turn, and the arm arrives last. Nobody designs that sequence joint
+by joint. It is what a body with strong legs, a heavy trunk and a light, fast arm does when the goal is speed at the
+end of the arm. That observation suggests a question that can be asked of a robot. If the body is known, its masses,
+its geometry and what each actuator can do, and the goal is stated physically, how much of the movement is already
+determined?
+
+A robot is a good place to ask it. In an animal the capacities of the body are fixed and only partly known. In a
+robot model they are numbers in a file: a rated torque and a rated speed for every joint. They can be read, and they
+can be changed. The dependence of a movement's organisation on the body's capacities then becomes an experiment:
+halve the strength of the legs, construct the movement again, and see what the body does instead.
+
+Current practice mostly answers a different question. A humanoid robot is given a movement by an engineer who writes
+a controller for it, by a policy trained against a shaped reward, or by human motion that is retargeted and tracked.
+Each works, and each supplies the form of the movement from outside: in the controller's structure, the reward's
+terms, or the recording. This paper takes the other route. It derives what can be derived from the body's
+description, constructs movement from a physical goal under the body's own limits, and measures how the result
+depends on the body.
+
+\subsection{Scientific questions}
+
+\begin{enumerate}
+\item[Q1.] \emph{What does a body's specification determine before any movement is searched?} Which quantities
+follow from the ratings and the model alone, under what assumptions is each a bound, and what does each leave open?
+(Section~\ref{sec:spec}.)
+\item[Q2.] \emph{Can that information be used to construct movement?} Given only a physical effect and the body's
+limits, does a search produce coordinated whole-body movement, and do starting motions computed from the
+specification change what it finds? (Sections~\ref{sec:optim} and \ref{sec:prior}.)
+\item[Q3.] \emph{How do the body's capacities organise the movement?} How does the set of joints that share the work
+change with the demand placed on the body, and with the capacities when they are changed in the specification?
+(Sections~\ref{sec:pr}--\ref{sec:construct}.)
+\end{enumerate}
+
+\subsection{Approach and contributions}
+
+A body is described by a simulator model file and a short specification that adds what the model file does not
+carry: actuator ratings with their sources, kinematic chains, and the support mode. A movement is constructed from
+that description and a physical goal. There are no demonstrations and no learned policy. The software is called
+Generalized Robotic Intelligence Software (GRIS) and is a proof-of-concept implementation.
+
+The contributions are as follows.
+
+\begin{enumerate}
+\item \emph{A body specification with provenance, and the mathematics derived from it}
+(Section~\ref{sec:spec}): the actuator envelope; a hierarchy of bounds on joint work with explicit assumptions,
+including a proof of the conditional bound for the linear envelope and its relation to the peak-power bound; the
+takeoff-energy bound, with its four uses (per-trajectory bound, conditional pose-pair bound, sampled frontier
+estimate, global ceiling) kept logically separate; a static-equilibrium certificate with a statement of what it
+certifies; and the joint loads induced by a contact.
+\item \emph{A construction method} (Section~\ref{sec:optim}) in which the objective is a physical effect, the
+constraints are the body's actuator envelope and contact limits, validity is decided by gates independent of the
+objective, and starting motions are computed from the derived quantities.
+\item \emph{Measurements of how capacity organises movement} (Section~\ref{sec:chains}). Recruitment of joint groups
+in a jump rises with the demanded takeoff speed on two humanoid models and, on G1, levels off near the value implied by
+the division of peak power in the specification. A whole-body throw does most of its positive actuator work at the legs while the hand's speed at
+release is carried mostly by the joint velocities of the arm and trunk, and halving leg or arm capacity reorganises the division of work. A
+starting motion computed from the specification changes the jump strategy found at a fixed budget, in two simulators
+and on two robots.
+\item \emph{Further constructed movements and an engineering record} (Section~\ref{sec:further},
+Appendix~\ref{app:eng}): kicks and strikes from the same procedure, movements at published ratings, running, and the cross-body demonstrations of the implementation.
+\end{enumerate}
+
+\subsection{Scope}
+
+All results are from simulation in MuJoCo \citep{todorov2012mujoco}, the physics simulator developed and maintained
+by Google DeepMind, with one result replicated in Drake \citep{tedrake2019drake}; no hardware experiment was run.
+Use of these simulators and of publicly released robot models implies no endorsement by, or affiliation with, their
+developers or the robots' manufacturers. The graded results concern two humanoid models from one manufacturer and a
+small set of tasks. The paper measures how recruitment depends on demand and capacity and does not propose a law for
+it. The constructor is a simple sampling optimizer, and several values are limited by the search. Each result is
+reported with the evidence grade it carries in the project's internal record and with the actuator model it was
+obtained under; Section~\ref{sec:limits} collects the limitations and Appendix~\ref{app:claims} gives the provenance
+of every number.
+
+\subsection{Organisation}
+
+Section~\ref{sec:related} places the work against the literature. Section~\ref{sec:spec} gives the specification and
+the derived mathematics, and Section~\ref{sec:optim} the construction method. Section~\ref{sec:chains} is the main
+empirical section. Section~\ref{sec:further} reports further movements. Sections~\ref{sec:limits} and
+\ref{sec:conclusion} discuss and conclude. Appendix~\ref{app:eng} holds the engineering demonstrations,
+Appendix~\ref{app:deriv} the derivations and the map from equations to code, and Appendix~\ref{app:claims} the claim
+registry, audits and sources.

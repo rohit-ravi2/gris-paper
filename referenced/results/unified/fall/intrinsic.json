@@ -1,0 +1,620 @@
+[
+ {
+  "posture": "stand (settled)",
+  "BW_N": 327.1,
+  "links": [
+   {
+    "body": "pelvis",
+    "geom": 3,
+    "r": 0.07,
+    "chain_len": 0,
+    "capacity_bw": {
+     "down(-z)": 16.769,
+     "fwd(+x)": 2.471,
+     "back(-x)": 2.471,
+     "left(+y)": 2.527,
+     "right(-y)": 2.527
+    },
+    "weakest_joint": {
+     "down(-z)": "left_shoulder_roll_joint",
+     "fwd(+x)": "waist_pitch_joint",
+     "back(-x)": "waist_pitch_joint",
+     "left(+y)": "waist_roll_joint",
+     "right(-y)": "waist_roll_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": null,
+     "fwd(+x)": null,
+     "back(-x)": null,
+     "left(+y)": null,
+     "right(-y)": null
+    },
+    "m_eff_kg": {
+     "down(-z)": 29.3,
+     "fwd(+x)": 11.43,
+     "back(-x)": 11.43,
+     "left(+y)": 12.54,
+     "right(-y)": 12.54
+    }
+   },
+   {
+    "body": "left_hip_roll_link",
+    "geom": 6,
+    "r": 0.1,
+    "chain_len": 2,
+    "capacity_bw": {
+     "down(-z)": 4.298,
+     "fwd(+x)": 1.582,
+     "back(-x)": 1.582,
+     "left(+y)": 3.874,
+     "right(-y)": 3.874
+    },
+    "weakest_joint": {
+     "down(-z)": "waist_roll_joint",
+     "fwd(+x)": "left_shoulder_pitch_joint",
+     "back(-x)": "left_shoulder_pitch_joint",
+     "left(+y)": "waist_roll_joint",
+     "right(-y)": "waist_roll_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 5.922,
+     "fwd(+x)": 4.87,
+     "back(-x)": 4.87,
+     "left(+y)": 10.624,
+     "right(-y)": 10.624
+    },
+    "m_eff_kg": {
+     "down(-z)": 13.8,
+     "fwd(+x)": 5.68,
+     "back(-x)": 5.68,
+     "left(+y)": 13.23,
+     "right(-y)": 13.23
+    }
+   },
+   {
+    "body": "left_hip_yaw_link",
+    "geom": 8,
+    "r": 0.131,
+    "chain_len": 3,
+    "capacity_bw": {
+     "down(-z)": 3.9,
+     "fwd(+x)": 1.719,
+     "back(-x)": 1.719,
+     "left(+y)": 3.552,
+     "right(-y)": 3.552
+    },
+    "weakest_joint": {
+     "down(-z)": "left_hip_pitch_joint",
+     "fwd(+x)": "left_shoulder_pitch_joint",
+     "back(-x)": "left_shoulder_pitch_joint",
+     "left(+y)": "left_hip_roll_joint",
+     "right(-y)": "left_hip_roll_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 2.48,
+     "fwd(+x)": 1.17,
+     "back(-x)": 1.17,
+     "left(+y)": 1.896,
+     "right(-y)": 1.896
+    },
+    "m_eff_kg": {
+     "down(-z)": 11.49,
+     "fwd(+x)": 6.36,
+     "back(-x)": 6.36,
+     "left(+y)": 5.12,
+     "right(-y)": 5.12
+    }
+   },
+   {
+    "body": "left_knee_link",
+    "geom": 10,
+    "r": 0.12,
+    "chain_len": 4,
+    "capacity_bw": {
+     "down(-z)": 4.22,
+     "fwd(+x)": 1.556,
+     "back(-x)": 1.556,
+     "left(+y)": 1.923,
+     "right(-y)": 1.923
+    },
+    "weakest_joint": {
+     "down(-z)": "waist_roll_joint",
+     "fwd(+x)": "left_hip_pitch_joint",
+     "back(-x)": "left_hip_pitch_joint",
+     "left(+y)": "left_hip_roll_joint",
+     "right(-y)": "left_hip_roll_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 3.193,
+     "fwd(+x)": 0.682,
+     "back(-x)": 0.682,
+     "left(+y)": 1.185,
+     "right(-y)": 1.185
+    },
+    "m_eff_kg": {
+     "down(-z)": 11.62,
+     "fwd(+x)": 4.79,
+     "back(-x)": 4.79,
+     "left(+y)": 4.92,
+     "right(-y)": 4.92
+    }
+   },
+   {
+    "body": "left_ankle_roll_link",
+    "geom": 16,
+    "r": 0.102,
+    "chain_len": 6,
+    "capacity_bw": {
+     "down(-z)": 4.136,
+     "fwd(+x)": 0.777,
+     "back(-x)": 0.777,
+     "left(+y)": 1.11,
+     "right(-y)": 1.11
+    },
+    "weakest_joint": {
+     "down(-z)": "left_ankle_pitch_joint",
+     "fwd(+x)": "left_hip_pitch_joint",
+     "back(-x)": "left_hip_pitch_joint",
+     "left(+y)": "waist_roll_joint",
+     "right(-y)": "waist_roll_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 4.074,
+     "fwd(+x)": 0.424,
+     "back(-x)": 0.424,
+     "left(+y)": 0.777,
+     "right(-y)": 0.777
+    },
+    "m_eff_kg": {
+     "down(-z)": 3.53,
+     "fwd(+x)": 1.29,
+     "back(-x)": 1.29,
+     "left(+y)": 1.67,
+     "right(-y)": 1.67
+    }
+   },
+   {
+    "body": "right_hip_roll_link",
+    "geom": 20,
+    "r": 0.1,
+    "chain_len": 2,
+    "capacity_bw": {
+     "down(-z)": 4.312,
+     "fwd(+x)": 1.58,
+     "back(-x)": 1.58,
+     "left(+y)": 3.874,
+     "right(-y)": 3.874
+    },
+    "weakest_joint": {
+     "down(-z)": "waist_roll_joint",
+     "fwd(+x)": "right_shoulder_pitch_joint",
+     "back(-x)": "right_shoulder_pitch_joint",
+     "left(+y)": "waist_roll_joint",
+     "right(-y)": "waist_roll_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 5.922,
+     "fwd(+x)": 4.87,
+     "back(-x)": 4.87,
+     "left(+y)": 10.624,
+     "right(-y)": 10.624
+    },
+    "m_eff_kg": {
+     "down(-z)": 13.81,
+     "fwd(+x)": 5.68,
+     "back(-x)": 5.68,
+     "left(+y)": 13.23,
+     "right(-y)": 13.23
+    }
+   },
+   {
+    "body": "right_hip_yaw_link",
+    "geom": 22,
+    "r": 0.131,
+    "chain_len": 3,
+    "capacity_bw": {
+     "down(-z)": 3.899,
+     "fwd(+x)": 1.718,
+     "back(-x)": 1.718,
+     "left(+y)": 3.552,
+     "right(-y)": 3.552
+    },
+    "weakest_joint": {
+     "down(-z)": "right_hip_pitch_joint",
+     "fwd(+x)": "right_shoulder_pitch_joint",
+     "back(-x)": "right_shoulder_pitch_joint",
+     "left(+y)": "right_hip_roll_joint",
+     "right(-y)": "right_hip_roll_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 2.48,
+     "fwd(+x)": 1.17,
+     "back(-x)": 1.17,
+     "left(+y)": 1.896,
+     "right(-y)": 1.896
+    },
+    "m_eff_kg": {
+     "down(-z)": 11.49,
+     "fwd(+x)": 6.36,
+     "back(-x)": 6.36,
+     "left(+y)": 5.11,
+     "right(-y)": 5.11
+    }
+   },
+   {
+    "body": "right_knee_link",
+    "geom": 24,
+    "r": 0.12,
+    "chain_len": 4,
+    "capacity_bw": {
+     "down(-z)": 4.233,
+     "fwd(+x)": 1.556,
+     "back(-x)": 1.556,
+     "left(+y)": 1.923,
+     "right(-y)": 1.923
+    },
+    "weakest_joint": {
+     "down(-z)": "waist_roll_joint",
+     "fwd(+x)": "right_hip_pitch_joint",
+     "back(-x)": "right_hip_pitch_joint",
+     "left(+y)": "right_hip_roll_joint",
+     "right(-y)": "right_hip_roll_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 3.193,
+     "fwd(+x)": 0.682,
+     "back(-x)": 0.682,
+     "left(+y)": 1.185,
+     "right(-y)": 1.185
+    },
+    "m_eff_kg": {
+     "down(-z)": 11.62,
+     "fwd(+x)": 4.79,
+     "back(-x)": 4.79,
+     "left(+y)": 4.92,
+     "right(-y)": 4.92
+    }
+   },
+   {
+    "body": "right_ankle_roll_link",
+    "geom": 30,
+    "r": 0.102,
+    "chain_len": 6,
+    "capacity_bw": {
+     "down(-z)": 4.136,
+     "fwd(+x)": 0.777,
+     "back(-x)": 0.777,
+     "left(+y)": 1.11,
+     "right(-y)": 1.11
+    },
+    "weakest_joint": {
+     "down(-z)": "right_ankle_pitch_joint",
+     "fwd(+x)": "right_hip_pitch_joint",
+     "back(-x)": "right_hip_pitch_joint",
+     "left(+y)": "waist_roll_joint",
+     "right(-y)": "waist_roll_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 4.074,
+     "fwd(+x)": 0.424,
+     "back(-x)": 0.424,
+     "left(+y)": 0.777,
+     "right(-y)": 0.777
+    },
+    "m_eff_kg": {
+     "down(-z)": 3.53,
+     "fwd(+x)": 1.29,
+     "back(-x)": 1.29,
+     "left(+y)": 1.67,
+     "right(-y)": 1.67
+    }
+   },
+   {
+    "body": "torso_link",
+    "geom": 37,
+    "r": 0.15,
+    "chain_len": 3,
+    "capacity_bw": {
+     "down(-z)": 8.079,
+     "fwd(+x)": 2.97,
+     "back(-x)": 2.97,
+     "left(+y)": 3.873,
+     "right(-y)": 3.873
+    },
+    "weakest_joint": {
+     "down(-z)": "waist_pitch_joint",
+     "fwd(+x)": "right_shoulder_pitch_joint",
+     "back(-x)": "right_shoulder_pitch_joint",
+     "left(+y)": "left_shoulder_roll_joint",
+     "right(-y)": "left_shoulder_roll_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 7.289,
+     "fwd(+x)": 1.102,
+     "back(-x)": 1.102,
+     "left(+y)": 1.101,
+     "right(-y)": 1.101
+    },
+    "m_eff_kg": {
+     "down(-z)": 28.16,
+     "fwd(+x)": 11.68,
+     "back(-x)": 11.68,
+     "left(+y)": 15.19,
+     "right(-y)": 15.19
+    }
+   },
+   {
+    "body": "left_shoulder_yaw_link",
+    "geom": 42,
+    "r": 0.1,
+    "chain_len": 6,
+    "capacity_bw": {
+     "down(-z)": 1.281,
+     "fwd(+x)": 1.338,
+     "back(-x)": 1.338,
+     "left(+y)": 0.818,
+     "right(-y)": 0.818
+    },
+    "weakest_joint": {
+     "down(-z)": "waist_roll_joint",
+     "fwd(+x)": "left_shoulder_pitch_joint",
+     "back(-x)": "left_shoulder_pitch_joint",
+     "left(+y)": "left_shoulder_roll_joint",
+     "right(-y)": "left_shoulder_roll_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 0.89,
+     "fwd(+x)": 0.601,
+     "back(-x)": 0.601,
+     "left(+y)": 0.671,
+     "right(-y)": 0.671
+    },
+    "m_eff_kg": {
+     "down(-z)": 9.18,
+     "fwd(+x)": 3.34,
+     "back(-x)": 3.34,
+     "left(+y)": 4.61,
+     "right(-y)": 4.61
+    }
+   },
+   {
+    "body": "left_elbow_link",
+    "geom": 44,
+    "r": 0.08,
+    "chain_len": 7,
+    "capacity_bw": {
+     "down(-z)": 1.131,
+     "fwd(+x)": 0.487,
+     "back(-x)": 0.487,
+     "left(+y)": 0.398,
+     "right(-y)": 0.398
+    },
+    "weakest_joint": {
+     "down(-z)": "waist_roll_joint",
+     "fwd(+x)": "left_shoulder_pitch_joint",
+     "back(-x)": "left_shoulder_pitch_joint",
+     "left(+y)": "left_shoulder_roll_joint",
+     "right(-y)": "left_shoulder_roll_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 0.786,
+     "fwd(+x)": 0.331,
+     "back(-x)": 0.331,
+     "left(+y)": 0.361,
+     "right(-y)": 0.361
+    },
+    "m_eff_kg": {
+     "down(-z)": 7.92,
+     "fwd(+x)": 2.28,
+     "back(-x)": 2.28,
+     "left(+y)": 2.67,
+     "right(-y)": 2.67
+    }
+   },
+   {
+    "body": "left_wrist_pitch_link",
+    "geom": 47,
+    "r": 0.07,
+    "chain_len": 9,
+    "capacity_bw": {
+     "down(-z)": 0.986,
+     "fwd(+x)": 0.278,
+     "back(-x)": 0.278,
+     "left(+y)": 0.256,
+     "right(-y)": 0.256
+    },
+    "weakest_joint": {
+     "down(-z)": "waist_roll_joint",
+     "fwd(+x)": "left_shoulder_pitch_joint",
+     "back(-x)": "left_shoulder_pitch_joint",
+     "left(+y)": "left_shoulder_roll_joint",
+     "right(-y)": "left_shoulder_roll_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 0.685,
+     "fwd(+x)": 0.216,
+     "back(-x)": 0.216,
+     "left(+y)": 0.241,
+     "right(-y)": 0.241
+    },
+    "m_eff_kg": {
+     "down(-z)": 4.73,
+     "fwd(+x)": 1.28,
+     "back(-x)": 1.28,
+     "left(+y)": 1.4,
+     "right(-y)": 1.4
+    }
+   },
+   {
+    "body": "left_wrist_yaw_link",
+    "geom": 50,
+    "r": 0.076,
+    "chain_len": 10,
+    "capacity_bw": {
+     "down(-z)": 0.354,
+     "fwd(+x)": 0.106,
+     "back(-x)": 0.106,
+     "left(+y)": 0.14,
+     "right(-y)": 0.14
+    },
+    "weakest_joint": {
+     "down(-z)": "left_wrist_pitch_joint",
+     "fwd(+x)": "left_wrist_pitch_joint",
+     "back(-x)": "left_wrist_pitch_joint",
+     "left(+y)": "left_wrist_yaw_joint",
+     "right(-y)": "left_wrist_yaw_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 0.348,
+     "fwd(+x)": 0.102,
+     "back(-x)": 0.102,
+     "left(+y)": 0.14,
+     "right(-y)": 0.14
+    },
+    "m_eff_kg": {
+     "down(-z)": 2.0,
+     "fwd(+x)": 0.33,
+     "back(-x)": 0.33,
+     "left(+y)": 0.35,
+     "right(-y)": 0.35
+    }
+   },
+   {
+    "body": "right_shoulder_yaw_link",
+    "geom": 54,
+    "r": 0.1,
+    "chain_len": 6,
+    "capacity_bw": {
+     "down(-z)": 1.28,
+     "fwd(+x)": 1.341,
+     "back(-x)": 1.341,
+     "left(+y)": 0.818,
+     "right(-y)": 0.818
+    },
+    "weakest_joint": {
+     "down(-z)": "waist_roll_joint",
+     "fwd(+x)": "right_shoulder_pitch_joint",
+     "back(-x)": "right_shoulder_pitch_joint",
+     "left(+y)": "right_shoulder_roll_joint",
+     "right(-y)": "right_shoulder_roll_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 0.89,
+     "fwd(+x)": 0.601,
+     "back(-x)": 0.601,
+     "left(+y)": 0.671,
+     "right(-y)": 0.671
+    },
+    "m_eff_kg": {
+     "down(-z)": 9.17,
+     "fwd(+x)": 3.34,
+     "back(-x)": 3.34,
+     "left(+y)": 4.61,
+     "right(-y)": 4.61
+    }
+   },
+   {
+    "body": "right_elbow_link",
+    "geom": 56,
+    "r": 0.08,
+    "chain_len": 7,
+    "capacity_bw": {
+     "down(-z)": 1.13,
+     "fwd(+x)": 0.487,
+     "back(-x)": 0.487,
+     "left(+y)": 0.398,
+     "right(-y)": 0.398
+    },
+    "weakest_joint": {
+     "down(-z)": "waist_roll_joint",
+     "fwd(+x)": "right_shoulder_pitch_joint",
+     "back(-x)": "right_shoulder_pitch_joint",
+     "left(+y)": "right_shoulder_roll_joint",
+     "right(-y)": "right_shoulder_roll_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 0.786,
+     "fwd(+x)": 0.331,
+     "back(-x)": 0.331,
+     "left(+y)": 0.361,
+     "right(-y)": 0.361
+    },
+    "m_eff_kg": {
+     "down(-z)": 7.91,
+     "fwd(+x)": 2.28,
+     "back(-x)": 2.28,
+     "left(+y)": 2.67,
+     "right(-y)": 2.67
+    }
+   },
+   {
+    "body": "right_wrist_pitch_link",
+    "geom": 59,
+    "r": 0.07,
+    "chain_len": 9,
+    "capacity_bw": {
+     "down(-z)": 0.986,
+     "fwd(+x)": 0.278,
+     "back(-x)": 0.278,
+     "left(+y)": 0.256,
+     "right(-y)": 0.256
+    },
+    "weakest_joint": {
+     "down(-z)": "waist_roll_joint",
+     "fwd(+x)": "right_shoulder_pitch_joint",
+     "back(-x)": "right_shoulder_pitch_joint",
+     "left(+y)": "right_shoulder_roll_joint",
+     "right(-y)": "right_shoulder_roll_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 0.685,
+     "fwd(+x)": 0.216,
+     "back(-x)": 0.216,
+     "left(+y)": 0.241,
+     "right(-y)": 0.241
+    },
+    "m_eff_kg": {
+     "down(-z)": 4.73,
+     "fwd(+x)": 1.28,
+     "back(-x)": 1.28,
+     "left(+y)": 1.4,
+     "right(-y)": 1.4
+    }
+   },
+   {
+    "body": "right_wrist_yaw_link",
+    "geom": 62,
+    "r": 0.076,
+    "chain_len": 10,
+    "capacity_bw": {
+     "down(-z)": 0.354,
+     "fwd(+x)": 0.106,
+     "back(-x)": 0.106,
+     "left(+y)": 0.14,
+     "right(-y)": 0.14
+    },
+    "weakest_joint": {
+     "down(-z)": "right_wrist_pitch_joint",
+     "fwd(+x)": "right_wrist_pitch_joint",
+     "back(-x)": "right_wrist_pitch_joint",
+     "left(+y)": "right_wrist_yaw_joint",
+     "right(-y)": "right_wrist_yaw_joint"
+    },
+    "capacity_pelvis_bw": {
+     "down(-z)": 0.348,
+     "fwd(+x)": 0.102,
+     "back(-x)": 0.102,
+     "left(+y)": 0.14,
+     "right(-y)": 0.14
+    },
+    "m_eff_kg": {
+     "down(-z)": 2.0,
+     "fwd(+x)": 0.33,
+     "back(-x)": 0.33,
+     "left(+y)": 0.35,
+     "right(-y)": 0.35
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,161 @@
+\section{Related work and novelty}\label{sec:related}
+
+The parts of this work have long histories. This section places each part against the literature it draws on and says
+where the present work adds nothing. Only works whose bibliographic records were verified are cited; the verification
+log is kept with the manuscript.
+
+\subsection{Simulators, models and descriptions}
+
+MuJoCo \citep{todorov2012mujoco} is the simulator for every result here, and most robot models come from the MuJoCo
+Menagerie collection \citep{zakka2022menagerie}, which distributes models without skills or tests. MuJoCo Playground
+\citep{zakka2025playground} builds learning environments on the same models. Drake \citep{tedrake2019drake} is used for
+one cross-simulator replication. Simulators differ in how they resolve contact, and comparisons of engines
+\citep{erez2015simtools} and of simulated against measured impacts \citep{acosta2022impacts} are background for two rules
+of this work: every result must hold at two integration timesteps, and impact magnitudes are not quoted as properties
+of a movement. Robot
+description formats (URDF and its semantic extensions, and MuJoCo's MJCF) carry kinematics, inertia and joint limits
+\citep{tola2023urdf,mujoco_mjcf}. The body specification of Section~\ref{sec:spec} adds to a model file what these
+formats do not carry or carry inconsistently: actuator ratings with their provenance, kinematic chains by name, and the
+support mode. It plays the role that a semantic description plays for URDF, and it is not offered as a description
+standard.
+
+\subsection{Controllers constructed from a robot description and a task}
+
+Deriving a controller from a description of the robot and a specification of the task is an established line: the
+operational-space formulation \citep{khatib1987osc}, task-priority redundancy resolution
+\citep{nakamura1987taskpriority,siciliano1991general}, constraint-based task specification in iTaSC and eTaSL
+\citep{deschutter2007itasc,aertbelien2014etasl}, and whole-body control by prioritised or hierarchical optimisation
+\citep{sentis2005wbc,escande2014hqp,kuindersma2016atlas,delprete2016tsid}. Libraries such as Pinocchio
+\citep{carpentier2019pinocchio} supply the rigid-body algorithms these controllers need. The spec-built controllers of
+Section~\ref{sec:actuators} (resolved-rate inverse kinematics with joint servos, a quasi-static stance controller) are small
+conventional instances of this line and claim no advance on it.
+
+That line constructs a controller for a task whose form is given: a trajectory to follow, a frame to place, a force to
+apply. The present work is concerned with the step before, where the task is an outcome (speed at a point, height of a
+jump) and the form of the movement is what is sought.
+
+\subsection{Trajectory optimisation and predictive control through contact}
+
+Finding a whole-body movement from an objective and a dynamic model is the subject of trajectory optimisation. Direct
+methods that optimise through contact without a fixed contact schedule \citep{posa2014contact,mordatch2012cio},
+iterative methods run online as model-predictive control on humanoid models \citep{tassa2012synthesis}, and planning
+with centroidal dynamics together with full kinematics \citep{dai2014centroidal} all produce multi-contact movements
+without demonstrations. Mordatch, Todorov and Popovi\'c \citep{mordatch2012cio} showed that getting up, crawling,
+climbing and other behaviours can be discovered for different morphologies, with no motion capture, by optimising
+contact variables jointly with the trajectory. Kim \citep{kim2011throwing} formulated sidearm and maximum-distance
+throwing for a whole-body humanoid mechanism as an optimisation problem. General-purpose software such as Horizon
+\citep{ruscelli2022horizon}, OCS2 and Crocoddyl \citep{farshidian_ocs2,mastalli2019crocoddyl} transcribe such
+problems for fixed- and floating-base robots with contact switching. Whole-body and convex model-predictive control
+now run on legged hardware \citep{dicarlo2018convexmpc,kim2019wbic,sleiman2021unified}; Wensing et al.\ survey the
+field \citep{wensing2023survey}. Sampling-based predictive control in MuJoCo \citep{howell2022mjpc,li2025judo} is the
+closest in mechanism to the sampler used here, and a recent benchmark compares predictive control and reinforcement
+learning for legged locomotion in MuJoCo \citep{akki2025mpcvsrl}.
+
+Because non-convex trajectory optimisation depends on its initial guess, a second line supplies initial guesses from
+experience. Lembono et al.\ \citep{lembono2020memory} build a memory of motion from a database of previously
+computed robot paths and learn a map from task to path that warm-starts the optimizer.
+
+The present work relates to both lines and differs from them in what it asks. Those works optimise a movement from a
+model and a goal, or warm-start the optimisation from a memory of earlier motions. This work derives analytic
+quantities and starting motions from the body's specification, with no stored motions, and studies how changing the
+actuator capacities in that specification changes the chain that is constructed. It makes no algorithmic claim. Its
+constructor is a derivative-free search over open-loop torque knots, simpler than the methods above, and those
+methods have not been run on these tasks as part of this report; a stronger optimizer would fit in the same
+construction and would probably change several of the reported magnitudes. What is specific here is around the
+optimizer: constraints that are the body's actuator envelope read from a specification, including the speed limits
+that a torque-only formulation omits; analytic bounds with explicit assumptions used to check and to seed the
+search; and capacity treated as an experimental variable.
+
+\subsection{Derivative-free search and trivial baselines}
+
+The covariance-matrix-adaptation evolution strategy \citep{hansen2001cmaes,hansen2016tutorial} and the cross-entropy
+method \citep{rubinstein1999ce} are standard derivative-free optimizers. Simple random search has been shown to be
+competitive with reinforcement learning on continuous-control benchmarks \citep{mania2018randomsearch}, and open-loop
+oscillators to be a strong baseline for locomotion tasks \citep{raffin2023openloop}. Those results are a warning that
+applies here in both directions: a search that succeeds may be telling us that the task is easy, and seed-to-seed
+variation can exceed the effects under study \citep{henderson2018matters}. Section~\ref{sec:chains} reports seed counts
+and intervals for that reason, and marks as limited by the search the values that a different starting point improved.
+
+\subsection{Learned control, motion imitation and cross-embodiment policies}
+
+Reinforcement learning with motion imitation produces dynamic skills in simulation and on hardware:
+DeepMimic \citep{peng2018deepmimic} tracks reference clips with a learned policy; recent humanoid work trains locomotion
+at scale and transfers it to real robots \citep{radosavovic2024humanoid}, and aligns simulated and real dynamics for
+agile whole-body skills \citep{he2025asap}. These methods obtain the form of the movement from human recordings, which
+must be retargeted to the robot's proportions and limits; retargeting quality has been shown to matter for tracking
+\citep{araujo2025gmr}. The human-motion comparisons of Section~\ref{sec:prior} use clips from the LAFAN1 data
+\citep{harvey2020lafan}. Our finding there is modest and compatible with this literature: a human clip is a usable seed
+and a costly constraint for a robot whose proportions and actuators differ from a human's.
+
+A separate line trains one policy across many bodies, by pooling data across robots
+\citep{openx2023rtx,octo2024,kim2024openvla,black2024pi0} or by conditioning on or randomising the morphology
+\citep{bohlinger2024urma,feng2022genloco,gupta2022metamorph}. The present work is body-agnostic in a different sense:
+the same code reads a different specification. The two approaches are complementary, and nothing here is compared
+against a learned policy.
+
+\subsection{Balance, capturability and viability}
+
+The zero-moment point \citep{vukobratovic2004zmp} and its use in preview control of walking \citep{kajita2003preview},
+the capture point \citep{pratt2006capture} and capturability analysis \citep{koolen2012capturability}, contact-wrench
+conditions for multi-contact stability \citep{caron2015cwc}, centroidal dynamics \citep{orin2013centroidal}, and
+footstep planning by mixed-integer optimisation \citep{deits2014footstep} are the established tools for deciding
+whether and how a legged robot can remain upright. Viability theory \citep{aubin1991viability} gives the general
+definition of the set of states from which failure can be avoided, and Wieber applied it to legged locomotion with
+predictive control \citep{wieber2006viability}. Control barrier functions \citep{ames2019cbf} and learned certificates
+\citep{dawson2023certificates} are related ways of enforcing or certifying set invariance.
+
+Section~\ref{sec:viab} restates the reach-avoid definition and describes a planned reduced recoverability program
+assembled from the tools above. Neither is new. The static certificate of Section~\ref{sec:gate1} is a standard
+static-equilibrium linear program with a linearised friction cone; its role in this work is practical, in that it
+removed a class of start poses that cannot be held and that the energy score had been preferring.
+
+\subsection{Capability measures from the dynamics}
+
+Measures of what a mechanism can do at a configuration have a long history in manipulation: the manipulability
+ellipsoid \citep{yoshikawa1985manipulability}, operational-space inertia and the effective mass seen at a contact point
+\citep{khatib1995inertial}, and impact measures for redundant manipulators \citep{walker1994impact}. The effective mass
+of Eq.~\eqref{eq:meff} is Khatib's quantity for a floating-base body. The internal-torque capacity of
+Eq.~\eqref{eq:cap}, which asks at what contact force the first joint reaches its rating when the joints hold and the
+body responds rigidly, is in the same family; we have not found it stated in this form for humanoid falls, and we make
+no priority claim, since the search was not systematic.
+
+\subsection{Biomechanics of jumping and throwing}
+
+The questions asked in Section~\ref{sec:chains} were asked of human and animal bodies first. Alexander showed with a
+simple model how leg design and jumping technique interact \citep{alexander1995jump}. Pandy et al.\ formulated the
+vertical jump as an optimal-control problem on a musculoskeletal model \citep{pandy1990jump}. Bobbert and colleagues
+showed by simulation that strengthening muscles without re-tuning control can lower jump height
+\citep{bobbert1994strength}, and analysed why a counter-movement jump exceeds a squat jump \citep{bobbert1996cmj}.
+Putnam reviewed the proximal-to-distal sequencing of segment motions in striking and throwing
+\citep{putnam1993sequential}. Faity et al.\ proposed that the reserve of joint torque determines how movement is
+coordinated \citep{faity2021reserve}, an idea used directly in one of our objectives (Eq.~\ref{eq:reserve}). The planar
+human model of this work takes segment parameters from Winter \citep{winter2009biomechanics} (de Leva's
+adjusted parameters \citep{deleva1996inertia} are a common alternative), joint torque surfaces from Anderson et al.\
+\citep{anderson2007torque}, and its validation target from Kyne and Cronin \citep{kyne2025jump}.
+
+The relation of the present work to this literature is that of a borrower. The energy-bound reasoning of
+Section~\ref{sec:kebound} is the textbook work--energy argument with an actuator envelope. The idea that sequencing
+follows from the distribution of mass and strength along a chain is Putnam's subject. What a robot adds is a body whose
+actuator limits are known numbers and can be changed at will, which makes the dependence of technique on capacity an
+experiment (Section~\ref{sec:construct}). The robot results also disagree with the human ones in a specific way: the
+counter-movement advantage does not appear with this actuator model (Section~\ref{sec:gatea}).
+
+\subsection{Task suites}
+
+Appendix~\ref{app:eng} mentions household-activity definitions from BEHAVIOR-1K \citep{li2024behavior1k}, LIBERO
+\citep{liu2023libero} and RoboCasa \citep{nasiriany2024robocasa}; HumanoidBench \citep{sferrazza2024humanoidbench} is a
+related suite for humanoid learning. Those suites are designed to evaluate policies under their own protocols. Our use
+of their task definitions is internal development evidence under our own proxies and is not a result on any of those
+benchmarks.
+
+\subsection{Scope of the novelty claim}
+
+We claim no new optimizer, no new balance criterion and no new dynamics formulation. Constructing whole-body
+movement by optimisation from a model and a goal is established, as is warm-starting from prior motions. To our
+knowledge the following combination has not been reported, and we state it with the caveat that our literature
+search was not systematic: a single body specification with tagged provenance from which analytic work and energy
+bounds, static feasibility, contact-induced joint loads and starting motions are all derived; the use of those
+quantities to check and seed a search whose only objective is a physical effect; and the use of the specification's
+actuator capacities as an experimental variable, with the resulting change in the organisation of the movement
+measured. If any element of that combination has clear precedent we have missed, the claim should be narrowed
+accordingly.

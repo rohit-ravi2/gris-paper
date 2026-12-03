@@ -1,0 +1,167 @@
+\section{Derivations}\label{app:deriv}
+
+\subsection{Proof of Proposition 1}\label{app:prop1}
+
+Take the flat envelope, $f\equiv1$, and write $g(\omega)=\omega(1-\omega/\wmax)^{+}$ for $\omega\ge0$. By
+Eq.~\eqref{eq:pointwise}, $W^+\le\tmax\int_0^Tg(|\omega|)\,dt$.
+
+\emph{The concave majorant.} On $[0,\wmax]$, $g$ is a concave parabola with maximum $\wmax/4$ at $\wmax/2$; beyond
+$\wmax$ it is zero. A concave function on $[0,\infty)$ that is bounded below is non-decreasing, so any concave
+function above $g$ is at least $\wmax/4$ for $\omega\ge\wmax/2$ and at least $g$ before. The function $\hat g$ of
+Eq.~\eqref{eq:jensen} meets both with equality and is concave (it is increasing and concave up to $\wmax/2$, where
+its slope reaches zero, and constant afterwards), so it is the smallest concave function above $g$.
+
+\emph{Jensen's inequality.} Since $g\le\hat g$ and $\hat g$ is concave,
+\[
+\frac1T\int_0^Tg(|\omega|)\,dt\;\le\;\frac1T\int_0^T\hat g(|\omega|)\,dt\;\le\;\hat g\!\left(\frac1T\int_0^T|\omega|\,dt\right)=\hat g\!\left(\frac LT\right),
+\]
+which is Eq.~\eqref{eq:jensen}.
+
+\emph{(a)} Under (A1), $L=\Delta\theta$, so $L/T=u\,\wmax$. If $u\le\tfrac12$ then $\hat g(L/T)=g(L/T)$ and
+$W^+\le\tmax\,T\,(\Delta\theta/T)(1-u)=\tmax\,\Delta\theta\,(1-u)=W^{\mathrm{cond}}$.
+
+\emph{(b)} Under (A2), $|\omega|$ takes values in $[0,\wmax]$, where $g$ itself is concave, so Jensen's inequality
+applies to $g$ directly: $W^+\le\tmax\,T\,g(L/T)$. With (A1), $L=\Delta\theta$ and the right-hand side is
+$W^{\mathrm{cond}}$ for every $u\in[0,1]$. Without (A1), $L\ge\Delta\theta$; if $u\ge\tfrac12$ then
+$L/T\ge\Delta\theta/T\ge\wmax/2$, and $g$ is decreasing on $[\wmax/2,\wmax]$, so $g(L/T)\le g(\Delta\theta/T)$ and
+again $W^+\le W^{\mathrm{cond}}$.
+
+\emph{(c)} Under (A2), $\Delta\theta\le L\le T\wmax$, so $u\le1$. \hfill$\square$
+
+\emph{Sharpness.} A sweep at the constant speed $\Delta\theta/T$ with the torque on the envelope has
+$W^+=W^{\mathrm{cond}}$ for $u\le1$, so the conditional bound cannot be improved under these assumptions. For
+$u<\tfrac12$ without (A1), Eq.~\eqref{eq:jensen} allows $L/T$ up to $\wmax/2$ and gives the power bound of
+Eq.~\eqref{eq:wpow}.
+
+\subsection{The conditional expression with an angle-dependent shape}\label{app:fangle}
+
+For a shape $f$ that is not constant, the expression in Eq.~\eqref{eq:wcond} is $(1-u)\int\tmax f\,d\theta$. The
+following example shows that it is not an upper bound in general. Let $f=1$ on one half of the excursion and
+$f=\phi<1$ on the other half. Equation~\eqref{eq:wcond} gives $\tfrac12(1+\phi)\,\tmax\,\Delta\theta\,(1-u)$. Now
+consider a monotone, speed-limited sweep that crosses the weak half at the rated speed $\wmax$, doing no work
+there and using time $uT/2$, and crosses the strong half at constant speed in the remaining time $T(1-u/2)$, that
+is, at speed $\wmax\,u/(2-u)$. Its work is
+\[
+W^+=\tmax\,\frac{\Delta\theta}{2}\Bigl(1-\frac{u}{2-u}\Bigr)=\tmax\,\Delta\theta\,\frac{1-u}{2-u},
+\]
+which exceeds the value of Eq.~\eqref{eq:wcond} whenever $2\phi/(1+\phi)<u<1$. The example uses a piecewise-constant
+shape; we have not quantified the effect for the cosine shape of Eq.~\eqref{eq:fangle} with the human spec's
+parameters. A valid bound is obtained by replacing $f$ by its supremum $\bar f$ over the sweep and applying
+Proposition~1: $W^+\le\tmax\,\bar f\,\Delta\theta\,(1-u)$. The planar-human numbers in this paper use the
+implementation's expression and are labelled heuristic.
+
+\subsection{A one-joint model of the arm ceiling in the throw}\label{sec:otherpred}
+
+Before the capacity sweep of the arm-alone throw, a prediction was written down from the following model. The
+throwing arm is one effective joint with inertia $I$ that accelerates from rest through a fixed sweep $\Theta$ under
+the driving envelope of Eq.~\eqref{eq:envelope}, with arm torque scaled by a factor $k$:
+$I\,\omega\,d\omega=k\,\tmax(1-\omega/\wmax)\,d\theta$. Integrating over the sweep,
+$\int_0^{\omega_f}\omega\,d\omega/(1-\omega/\wmax)=k\,\tmax\Theta/I$, and with $u=\omega_f/\wmax$,
+% SOURCE: docs/historical/PREDICTION_P12.md ("f(u) = -u - ln(1 - u) = k C"); intermediate integration and the content of C reconstructed in this paper
+\begin{equation}\label{eq:p12}
+-u-\ln(1-u)=k\,C,\qquad u=\frac{v}{v_{\mathrm{cap}}},\qquad C=\frac{\tmax\,\Theta}{I\,{\wmax}^{2}} ,
+\end{equation}
+where $v_{\mathrm{cap}}$ is the palm speed with the joint at rated speed. The source document states the model and
+the final relation; the integration step and the expression for $C$ are reconstructed here. $C$ was calibrated once
+from the ceiling at $k=1$. The predicted ceiling ratios were 0.72--0.73 at $k=0.5$ and 1.36--1.37 at $k=2$; the
+measured ratios, counted at the 1\,ms timestep under the original envelope, were 0.90 [0.78, 1.06] and 1.29 [1.17, 1.50]. By the rule fixed in advance the prediction is
+refuted: the weak arm shows no capacity dependence beyond 15\%, while the strong arm falls inside the predicted band.
+The diagnosis recorded afterwards is that the maxima lay on the boundary of the direction cone in every condition
+and that the weak arm compensated with longer pushes, neither of which a fixed-sweep model can express.
+
+\subsection{Stride model for running}\label{app:sprint}
+
+For a candidate speed, the stride model asks whether any stride (contact time $t_c$, flight time $t_f$, stance hip
+height, stance compression) is feasible for the actuators. Stance is a planar leg with the foot pinned and a
+half-sine vertical force whose impulse per step is $Mg(t_c+t_f)$, directed along the hip--ankle line; joint torques
+are $\tau=J\T F$ and joint speeds follow from the kinematics, all checked against Eq.~\eqref{eq:envelope} and the
+1.10 speed gate. Swing is a minimum-time move of lumped segment inertias under the same envelope. There is no closed
+form: the output is a grid search. Trunk pitch and angular-momentum balance, arm swing, ankle push-off limits, foot
+slip, impact losses and lateral dynamics are not modelled, and each omission makes the model optimistic. An earlier implementation of this model contained a sign error in the
+horizontal ground force and an imposed cadence cap; the speed ceilings it produced were withdrawn and are not quoted.
+For walking the over-prediction is a factor of 1.39 for G1 and 1.62 for H1.
+
+\subsection{Rocking model for a load on the head}\label{app:headcarry}
+
+For a load of mass $m$ resting on the head at one contact point, with its centre of mass a height $h$ above the
+contact, moment of inertia $I_a$ and head radius of curvature $R_a$ about axis $a$, the load rocks with a mode that
+diverges at rate $\lambda_a$ when $h>R_a$. Requiring that the arms can return the load from anywhere within an
+allowed offset $e_{\max}$ gives
+% SOURCE: src/engine/dynpred_headcarry.py module docstring (D1)
+\begin{equation}\label{eq:headcarry}
+\lambda_a=\sqrt{\frac{g\,(h-R_a)}{\rho_a^{2}}},\quad \rho_a^{2}=\frac{I_a}{m}+h^{2},\qquad
+m^{\max}_a=\frac{M^{\mathrm{arm}}_a\,h}{g\,(h-R_a)\,e_{\max}} ,
+\end{equation}
+where $M^{\mathrm{arm}}_a$ is the largest corrective moment the two palms can apply, the solution of a linear
+program over palm contact forces and arm joint torques inside the envelope at the joint speeds needed to follow the
+load. A further condition bounds the shift of the zero-moment point by the authority of the ankles,
+% SOURCE: src/engine/dynpred_headcarry.py module docstring (D3)
+\begin{equation}\label{eq:zmp}
+\Delta x=\frac{m\,e_{\max}+F_{\mathrm{corr}}\,z_{\mathrm{head}}/g}{M+m},\qquad
+|x_{\mathrm{CoP}}-x_{\mathrm{ankle}}|\le\frac{2\,\tmax_{\mathrm{ankle}}}{(M+m)\,g}.
+\end{equation}
+A related budget, recorded in the project's list of derived quantities, is the angular momentum available to a hip
+strategy: waist plus hip pitch torque times the time available, about 4\,kg\,m$^2$/s on G1.
+
+\subsection{Normalisation across bodies}
+
+One analytic study (grade C) swept candidate denominators for collapsing the depth curves of Eq.~\eqref{eq:depth}
+across 80 synthetic bodies. Distal-group power, which had been assumed, was the worst tested (spread 0.7936 against
+0.5909 with no normalisation); the best was a velocity scale built from total torque,
+$\sqrt{2\sum_j\tmax_j\cdot 2\,\mathrm{rad}/M}$ (0.5118), a reduction of 13.4\% relative to no normalisation.
+
+\subsection{Equations and the functions that implement them}\label{app:eqmap}
+
+Table~\ref{tab:eqmap} maps each numbered equation to its source. ``Code'': the equation is what the named function
+computes. ``Document'': the equation is stated in a project document and nothing is added. ``Paper'': a definition
+or derivation made in this paper and not present in the code. File paths are in Appendix~\ref{app:claims}.
+
+{\small
+\begin{longtable}{@{}p{0.07\linewidth}p{0.63\linewidth}p{0.24\linewidth}@{}}
+\caption{Numbered equations and their sources.}\label{tab:eqmap}\\
+\toprule
+eq. & source & status \\
+\midrule
+\endfirsthead
+\toprule
+eq. & source & status \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\eqref{eq:envelope} & \code{branch_i.rollout} and \code{throw.rollout} (envelope applied inline) & code \\
+\eqref{eq:ppeak} & \code{robot_bound.RobotBody.peak_power}; \code{bound} module header & code \\
+\eqref{eq:brake} & \code{branch_i.backemf_brake}; speed gate constant \code{OVERSPEED_TOL} & code \\
+\eqref{eq:fangle} & \code{bound.Body.f_angle}, \code{bound.Body.tau_avail}; \code{human_planar.Human.f_angle} & code \\
+\eqref{eq:pointwise} & consequence of Eq.~\eqref{eq:envelope} & paper \\
+\eqref{eq:wpow} & \code{bound.Body.peak_power} times duration; \code{robot_bound.evaluate} & code; assumption analysis is the paper's \\
+\eqref{eq:wrom} & \code{bound.Body.work_rom}; \code{robot_bound.RobotBody.work_rom} & code \\
+\eqref{eq:wcond} & \code{robot_bound.RobotBody.work_conditional}; \code{bound.Body.work_conditional} & code; proof for the flat case is the paper's; heuristic for angle-dependent shape \\
+\eqref{eq:jensen} & Proposition 1 & paper (Jensen's inequality) \\
+\eqref{eq:fouru} & project findings ledger (first identity); second identity immediate & document \\
+\eqref{eq:wmin} & \code{robot_bound.evaluate}; \code{bound.subset_bound} & code \\
+\eqref{eq:ke} & \code{robot_bound.evaluate}; \code{bound.subset_bound} & code; assumptions (E1)--(E3) stated by the paper \\
+\eqref{eq:bhat} & \code{robot_bound.optimize_subset}; \code{robot_bound.frontier} & code (numerical search) \\
+\eqref{eq:bstar} & definition & paper; not computed \\
+\eqref{eq:mono} & \code{robot_bound.optimize_subset} (argument in its documentation); \code{robot_bound.enforce_monotone} & code \\
+\eqref{eq:depth} & \code{robot_bound.required_depth} & code; inequality is the paper's \\
+\eqref{eq:pctv} & \code{branch_i.rollout}, inner function \code{_finalize} & code \\
+\eqref{eq:lp} & \code{plant.static_certificate} & code \\
+\eqref{eq:leverage} & \code{engine.leverage} module & code \\
+\eqref{eq:tauint}, \eqref{eq:cap}, \eqref{eq:meff} & \code{ufall.intrinsic.analyse} & code; sign discussion is the paper's \\
+\eqref{eq:vuln} & \code{ufall.intrinsic} (definition); \code{ufall.rollability.vuln_map} & code \\
+\eqref{eq:live}, \eqref{eq:realised}, \eqref{eq:rho} & \code{ufall.capacity.Scorer.step}; project viability document & code and document \\
+\eqref{eq:V} & project viability document & document (definition) \\
+\eqref{eq:centroidal} & project balance design document & document \\
+\eqref{eq:reserve} & \code{branch_i.solve} & code \\
+\eqref{eq:minmax} & project viability document & document \\
+\eqref{eq:windup} & \code{throw.windup_reference}; \code{throw.constrained_jacobian} & code \\
+\eqref{eq:tmin} & \code{throw.windup_reference}, inner function \code{t_min} & code \\
+\eqref{eq:pr} & \code{branch_i.rollout}, inner function \code{_pr} & code \\
+\eqref{eq:capshare} & project audit of definitional results & document \\
+\eqref{eq:own} & \code{engine.emergence.analyze} & code \\
+\eqref{eq:tti} & \code{ufall.harness.time_to_impact} & code \\
+\eqref{eq:p12} & project prediction document & document; integration reconstructed by the paper \\
+\eqref{eq:headcarry}, \eqref{eq:zmp} & \code{engine.dynpred_headcarry} module & code documentation \\
+\end{longtable}
+}

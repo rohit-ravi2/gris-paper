@@ -1,0 +1,565 @@
+% Section 3, second half: the derived mathematics. (The \section heading is in spec.tex.)
+
+\subsection{The actuator envelope}\label{sec:envelope}
+
+Joint $j$ has a rated torque $\tmax_j$ and a rated speed $\wmax_j$ from the spec. The plant applies a linear
+torque--speed envelope to torque that drives the joint (torque and velocity of the same sign) and allows the full
+rated torque when the actuator absorbs:
+% SOURCE: src/branch_i.py rollout() (envelope applied inline; helper motor_envelope() has the same driving cap but is not called); src/throw.py rollout(); spec/body.yaml actuation.torque_speed_model (linear)
+\begin{equation}\label{eq:envelope}
+|\tau_j| \;\le\;
+\begin{cases}
+\tmax_j\,\bigl(1-|\dot q_j|/\wmax_j\bigr)^{+}, & \tau_j\,\dot q_j>0 \quad\text{(driving)},\\[2pt]
+\tmax_j, & \tau_j\,\dot q_j\le 0 \quad\text{(absorbing)},
+\end{cases}
+\end{equation}
+where $(x)^+=\max(x,0)$. A driving joint therefore delivers power
+$\tau\dot q\le\tmax\,|\dot q|\,(1-|\dot q|/\wmax)^{+}$, which is largest at $|\dot q|=\wmax/2$:
+% SOURCE: src/bound.py module docstring (POWER bound); src/robot_bound.py RobotBody.peak_power()
+\begin{equation}\label{eq:ppeak}
+P^{\mathrm{peak}}_j \;=\; \frac{\tmax_j\,\wmax_j}{4}.
+\end{equation}
+
+Equation~\eqref{eq:envelope} limits the torque a joint can apply at speed. It does not limit the speed itself: a joint
+with no commanded torque can be carried past its rated speed by the motion of the rest of the body. The plant
+therefore also applies a braking torque above rated speed, independent of the command,
+% SOURCE: src/branch_i.py backemf_brake() (ramp = 0.1); OVERSPEED_TOL = 1.10
+\begin{equation}\label{eq:brake}
+\tau^{\mathrm{brake}}_j \;=\; -\,\tmax_j\,\operatorname{sign}(\dot q_j)\;
+\operatorname{clip}\!\left(\frac{|\dot q_j|-\wmax_j}{0.1\,\wmax_j},\,0,\,1\right),
+\end{equation}
+and a rollout in which any joint exceeds 1.10 times its rated speed is invalid. The brake models a geared brushless
+actuator driven past its no-load speed; it is a declared, conservative model and has not been measured on hardware.
+The brake and the speed gate were added part-way through the project, after a review found joints exceeding rated
+speed in the fastest solutions. We call Eq.~\eqref{eq:envelope} alone the \emph{original envelope} and
+Eqs.~\eqref{eq:envelope}--\eqref{eq:brake} with the speed gate the \emph{corrected envelope}. Each result below says
+which it was obtained under. Speeds measured under the original envelope are simulation measurements on that plant
+and are used here for comparisons between conditions run on it; they are not statements of what the robot attains
+under the corrected envelope.
+
+Commanded torque passes through a first-order lag with exact discretisation,
+$\alpha = 1-e^{-\Delta t/t_{\mathrm{lag}}}$. The jump experiments use $t_{\mathrm{lag}}=40$\,ms, a value inherited
+from the activation lag of the human model and not an electric-actuator measurement; later movement records use
+2\,ms or 10\,ms and say which.
+
+\paragraph{Angle-dependent version.}
+The planar human spec multiplies the torque limit by a shape that depends on joint angle,
+% SOURCE: src/bound.py Body.f_angle(), Body.tau_avail(); src/human_planar.py Human.f_angle(), Human.limits()
+\begin{equation}\label{eq:fangle}
+\begin{aligned}
+\tau^{\mathrm{avail}}_j(\theta,\omega)&=\tmax_j\,f_j(\theta)\,\bigl(1-|\omega|/\wmax_j\bigr)^{+},\\
+f_j(\theta)&=\phi_j+(1-\phi_j)\cos^2\!\Bigl(\tfrac{\pi}{2}\operatorname{clip}\bigl(\tfrac{\theta-\theta^\ast_j}{w_j},\,-1,\,1\bigr)\Bigr),
+\end{aligned}
+\end{equation}
+with peak angle $\theta^\ast_j$, width $w_j$ and floor $\phi_j$ from the spec, so that $\phi_j\le f_j\le1$. For the
+robots the shape is flat, $f_j\equiv 1$: an electric actuator has no muscle length--tension relation, and the
+implementation states this choice explicitly. The sourced human spec replaces the cosine shape by the torque
+surface of Anderson et al.\ \citep{anderson2007torque}.
+
+\subsection{Joint work: a hierarchy of bounds}\label{sec:work}
+
+How much work can one joint deliver during a movement of duration $T$? The answer depends on what is assumed about
+the movement, and the three expressions in the implementation correspond to three levels of assumption. We present
+them as nested bounds, each valid under the assumptions stated with it, and not as alternative regimes.
+
+\paragraph{Setting.}
+Let joint $j$ follow $\theta(t)$ on $[0,T]$ with speed $\omega=\dot\theta$ and torque $\tau$. Its positive mechanical
+work is $W^+=\int_0^T(\tau\omega)^+dt$, and its net work is no larger. Let $\theta^{0}$ and $\theta^{T}$ be the
+endpoint angles, $\theta^{\mathrm{lo}}=\min(\theta^0,\theta^T)$, $\theta^{\mathrm{hi}}=\max(\theta^0,\theta^T)$,
+$\Delta\theta=\theta^{\mathrm{hi}}-\theta^{\mathrm{lo}}$ the excursion, and $L=\int_0^T|\omega|\,dt\ge\Delta\theta$
+the path length. The normalised excursion is
+\[
+u=\frac{\Delta\theta}{T\,\wmax}.
+\]
+Subscripts $j$ are dropped where one joint is discussed. We use three assumptions.
+\begin{description}
+\item[(A0) Envelope.] The torque obeys Eq.~\eqref{eq:envelope}, or Eq.~\eqref{eq:fangle} for an angle-dependent
+shape.
+\item[(A1) Monotone sweep.] $\omega$ does not change sign, so $L=\Delta\theta$ and the joint stays between its
+endpoint angles.
+\item[(A2) Speed-limited.] $|\omega|\le\wmax$ throughout.
+\end{description}
+Under (A0) the driving torque vanishes for $|\omega|\ge\wmax$, so at every instant
+% SOURCE: this paper (pointwise consequence of Eq. envelope/fangle); not in the code
+\begin{equation}\label{eq:pointwise}
+(\tau\omega)^+\;\le\;\tmax\,f(\theta)\,g(|\omega|),\qquad g(\omega)=\omega\,\bigl(1-\omega/\wmax\bigr)^{+}.
+\end{equation}
+
+\paragraph{Level 1: power bound, under (A0) only.}
+Since $g\le\wmax/4$,
+% SOURCE: src/bound.py Body.peak_power() x T_push in subset_bound(); src/robot_bound.py evaluate() (wp)
+\begin{equation}\label{eq:wpow}
+W^+\;\le\;W^{\mathrm{pow}}=T\,\frac{\tmax\,\bar f\,\wmax}{4},\qquad \bar f=\sup_{t\in[0,T]}f(\theta(t))
+\qquad\Bigl(\,=\tfrac14\tmax\wmax\,T \text{ for a robot}\Bigr).
+\end{equation}
+This holds for any motion of duration $T$, with reversals and at any speed. For an angle-dependent shape the supremum
+is over the angles the joint actually visits. The implementation takes the maximum of $f$ over the interval between
+the two endpoint angles; that equals $\bar f$ when the joint stays inside the interval, which (A1) guarantees, and
+can be smaller than $\bar f$ for a path that leaves it.
+
+\paragraph{Level 2: range bound, under (A0) and (A1).}
+Since $g(\omega)\le\omega$, and a monotone sweep visits each angle once,
+% SOURCE: src/bound.py Body.work_rom() (absolute value of a trapezoid integral); src/robot_bound.py RobotBody.work_rom() (tau * |th1 - th0|)
+\begin{equation}\label{eq:wrom}
+W^+\;\le\;W^{\mathrm{rom}}=\int_{\theta^{\mathrm{lo}}}^{\theta^{\mathrm{hi}}}\tmax\,f(\theta)\,d\theta
+\qquad\Bigl(\,=\tmax\,\Delta\theta \text{ for a robot}\Bigr).
+\end{equation}
+The integral is taken between the ordered endpoints, so it does not depend on the direction of the sweep; the
+implementation obtains the same value by taking the absolute value of the integral (human) or of the angle difference
+(robot). Without (A1) the corresponding statement is $W^+\le\tmax\bar f L$, which involves the path length and not
+the excursion.
+
+\paragraph{Level 3: conditional bound.}
+A joint that sweeps $\Delta\theta$ in time $T$ has mean speed $\Delta\theta/T$, and the envelope leaves less torque at
+higher speed. The implementation evaluates the envelope at that mean speed:
+% SOURCE: src/robot_bound.py RobotBody.work_conditional(); src/bound.py Body.work_conditional()
+\begin{equation}\label{eq:wcond}
+W^{\mathrm{cond}}=(1-u)^{+}\int_{\theta^{\mathrm{lo}}}^{\theta^{\mathrm{hi}}}\tmax f(\theta)\,d\theta
+\qquad\Bigl(\,=\tmax\,\Delta\theta\,(1-u)^{+}\text{ for a robot}\Bigr).
+\end{equation}
+The code states that this is an upper bound conditional on the movement finishing in time $T$, and does not give an
+argument. For the flat envelope the following proposition supplies one. It is this paper's, it uses only Jensen's
+inequality, and its proof is in Appendix~\ref{app:deriv}.
+
+\begin{quote}
+\textbf{Proposition 1} (flat envelope, $f\equiv1$). Under (A0), for any motion of duration $T$ and path length $L$,
+% SOURCE: this paper (Jensen's inequality applied to Eq. pointwise; proof in Appendix B); not in the code
+\begin{equation}\label{eq:jensen}
+W^+\;\le\;\tmax\,T\,\hat g\!\left(\frac{L}{T}\right),\qquad
+\hat g(\omega)=\begin{cases} g(\omega), & \omega\le\wmax/2,\\ \wmax/4, & \omega>\wmax/2,\end{cases}
+\end{equation}
+where $\hat g$ is the smallest concave function above $g$. Consequently:
+\begin{enumerate}
+\item[(a)] under (A1) with $u\le\tfrac12$, $W^+\le W^{\mathrm{cond}}$, with no assumption on speed;
+\item[(b)] under (A2), $W^+\le\tmax\,T\,g(L/T)$; hence $W^+\le W^{\mathrm{cond}}$ for every $u\in[0,1]$ under (A1),
+and also without (A1) when $u\ge\tfrac12$;
+\item[(c)] under (A2), no motion has $u>1$.
+\end{enumerate}
+\end{quote}
+
+Three remarks fix the domain of Eq.~\eqref{eq:wcond}.
+
+\emph{Excursion beyond the rated speed.} When $u>1$ the joint cannot complete the sweep in time $T$ without exceeding
+its rated speed, so under (A2) the pose pair is infeasible at that duration. The implementation does not reject such
+a pair; it applies the positive part in Eq.~\eqref{eq:wcond} and credits the joint with zero work.
+
+\emph{Reversals.} For $u<\tfrac12$ a joint that reverses can in principle do more positive work than $W^{\mathrm{cond}}$, up to the
+power bound, by lengthening its path toward $L=T\wmax/2$. The conditional bound is therefore a statement about
+monotone sweeps, which is how a pose pair describes a movement, and not about movements with a counter-movement.
+
+\emph{Angle-dependent shape.} For a non-constant $f$ the factor $(1-u)$ does not separate from the integral, and
+Eq.~\eqref{eq:wcond} is not an upper bound in general: a sweep that moves slowly where $f$ is large and quickly where
+$f$ is small exceeds it (Appendix~\ref{app:deriv} gives a two-speed example). A valid bound under the assumptions of
+Proposition~1 is $\tmax\,\bar f\,\Delta\theta\,(1-u)$, which is larger. For the human spec we therefore treat
+Eq.~\eqref{eq:wcond} as a heuristic estimate, and every human-model number computed with it carries that status.
+
+\paragraph{The hierarchy.}
+For the flat envelope and $0\le u\le1$ the three expressions are ordered. Directly from
+Eqs.~\eqref{eq:wpow}--\eqref{eq:wcond},
+% SOURCE: docs/historical/FINDINGS_LEDGER.md F-001 (ratio of conditional to power-branch work is exactly 4u(1-u)); second ratio is immediate from the flat forms
+\begin{equation}\label{eq:fouru}
+\frac{W^{\mathrm{cond}}}{W^{\mathrm{pow}}}=4\,u\,(1-u)\;\le\;1\quad\text{(equality only at }u=\tfrac12\text{)},
+\qquad
+\frac{W^{\mathrm{cond}}}{W^{\mathrm{rom}}}=1-u\;\le\;1 .
+\end{equation}
+The implementation credits each joint with the smallest of the three,
+% SOURCE: src/robot_bound.py evaluate() (u = min(wr, wp, wc)); src/bound.py subset_bound() (w_u)
+\begin{equation}\label{eq:wmin}
+W_j=\min\bigl(W^{\mathrm{rom}}_j,\;W^{\mathrm{pow}}_j,\;W^{\mathrm{cond}}_j\bigr),
+\end{equation}
+and by Eq.~\eqref{eq:fouru} that is always the conditional expression on a robot: in the monotone, speed-limited
+case the conditional bound is never larger than the peak-power bound, for every excursion, because $4u(1-u)\le1$, and the two
+coincide only when the mean speed equals the speed of peak power. The power and range bounds remain in the code as
+independent checks. Table~\ref{tab:hier} collects the levels. The practical reading is that the tightest expression
+is the one with the most assumptions, and the only one that holds for an arbitrary trajectory is Level~1. All three
+ignore torque-rate limits, thermal limits and the actuation lag, each of which can only lower the deliverable work.
+
+\begin{table}[t]\centering\small
+\caption{Bounds on the positive work of one joint over a movement of duration $T$, for the flat envelope.
+$u=\Delta\theta/(T\wmax)$. Each row requires the assumptions of the rows above it.}\label{tab:hier}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+level & bound on $W^+$ & assumptions; what it applies to \\
+\midrule
+1, power & $\tfrac14\tmax\wmax T$ & (A0). Any trajectory of duration $T$. \\
+2, range & $\tmax\Delta\theta$ & (A0), (A1). Monotone sweeps between two given angles, any duration. \\
+3, conditional & $\tmax\Delta\theta\,(1-u)$ & (A0), (A1), and either $u\le\tfrac12$ or (A2). Monotone sweeps between
+two given angles completed in $T$. Equals $4u(1-u)$ times Level 1 and $(1-u)$ times Level 2. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The takeoff-energy bound and its four statuses}\label{sec:kebound}
+
+\paragraph{Energy account.}
+Let $S$ be the set of joints allowed to actuate, $M$ the total mass, and $\Delta z=z_{\mathrm{com}}(q^T)-z_{\mathrm{com}}(q^0)$
+the rise of the centre of mass between a start pose $q^0$ and an end pose $q^T$, each placed with its lowest
+collision geometry on the ground. Assume
+\begin{description}
+\item[(E1)] the movement starts at rest, so the initial kinetic energy is zero;
+\item[(E2)] contact, joint-limit and passive forces do no net positive work, and no elastic energy stored at the
+start is released (rigid unilateral contact without slip does no work; damping and slip dissipate);
+\item[(E3)] joints outside $S$ are held rigid and do no work.
+\end{description}
+Then the kinetic energy at the end of the push-off is at most the actuator work minus the gain in potential energy,
+and the vertical kinetic energy of the centre of mass is at most the total. With the per-joint work of
+Eq.~\eqref{eq:wmin},
+% SOURCE: src/robot_bound.py evaluate(); src/bound.py subset_bound()
+\begin{equation}\label{eq:ke}
+E^{\mathrm{kin}}_S(q^0,q^T;T)=\sum_{j\in S}W_j-Mg\,\Delta z,\qquad
+B_S(q^0,q^T;T)=\sqrt{\frac{2\,\bigl(E^{\mathrm{kin}}_S\bigr)^{+}}{M}},\qquad h_S=\frac{B_S^{2}}{2g}.
+\end{equation}
+No contact model and no trajectory optimizer enter Eq.~\eqref{eq:ke}.
+
+For a vertical jump the robot bound keeps only joints whose axis is normal to the sagittal plane, with wrists locked
+and bilateral symmetry enforced, because under bilateral symmetry the roll and yaw contributions to vertical motion
+of the centre of mass cancel between left and right. On G1 this gives six joint groups (ankles, knees, hips, waist,
+shoulders, elbows); H1 has no waist pitch group and gives five. The planar human bound uses the same account with the
+shape function of Eq.~\eqref{eq:fangle}, closed-form planar kinematics and a fixed crouch and takeoff pose.
+
+\paragraph{Four objects with four statuses.}
+Equation~\eqref{eq:ke} is used in four ways in this work. They have different logical force and we keep them apart.
+
+\begin{enumerate}
+\item[(i)] \emph{A per-trajectory bound.} Given one simulated trajectory, its measured push-off duration and its
+measured rise, the Level-1 work bound gives a ceiling on that trajectory's takeoff speed
+(Section~\ref{sec:pctv}). This is a rigorous statement about that trajectory under (A0), (E1) and (E2).
+
+\item[(ii)] \emph{A conditional pose-pair bound} $B_S(q^0,q^T;T)$. Given a start pose, an end pose and a duration, it
+bounds the takeoff speed of movements that start at rest in $q^0$, reach $q^T$ at time $T$, and move every joint in
+$S$ monotonically within its rated speed. It says nothing about movements with other end poses, another duration, or
+a counter-movement.
+
+\item[(iii)] \emph{A sampled frontier estimate.} The implementation searches over pose pairs numerically and reports
+the largest value found,
+% SOURCE: src/robot_bound.py optimize_subset() (random scan, L-BFGS-B max-height pose, Nelder-Mead refinement); frontier()
+\begin{equation}\label{eq:bhat}
+\hat B_S(T)=\max_{(q^0,q^T)\in\mathcal P_{\mathrm{found}}}B_S(q^0,q^T;T),
+\end{equation}
+where $\mathcal P_{\mathrm{found}}$ is the finite set of admissible pose pairs the search visited (the \emph{pose
+bank}).
+
+\item[(iv)] \emph{A global ceiling.} The supremum over every admissible pose pair,
+% SOURCE: this paper (definition; not computed in the code)
+\begin{equation}\label{eq:bstar}
+B^\ast_S(T)=\sup_{(q^0,q^T)\in\mathcal P}B_S(q^0,q^T;T)\;\ge\;\hat B_S(T),
+\end{equation}
+would bound every movement in the class of (ii) for any admissible pose pair. It is not computed: the admissible set
+$\mathcal P$ is defined by non-convex constraints and the search gives no certificate of global optimality.
+\end{enumerate}
+
+The inequality in Eq.~\eqref{eq:bstar} is the important one. $\hat B_S$ is a lower estimate of an upper bound. It is
+not itself an upper bound on anything, and a demanded speed above $\hat B_S(T)$ has not been shown to be
+unreachable. In this paper the sampled value is used only in the direction in which it is sound: if
+$\hat B_S(T)\ge D$, then the energy bound does not exclude a takeoff speed $D$ with joint set $S$. Statements that a
+particular trajectory is or is not consistent with the actuator limits rest on (i).
+
+\paragraph{The admissible set and the search.}
+A pose pair is admissible when: the trunk is upright in both poses (cosine between the root's vertical axis and the
+world vertical at least 0.85); in the start pose the centre-of-mass projection lies inside the support rectangle with
+a 15\,mm margin and, once the static certificate of Section~\ref{sec:gate1} was available, the pose passes it;
+$\Delta z\ge0$, which stops a high start and a low end from letting gravity donate energy; and the centre-of-mass
+height is non-decreasing along the straight joint-space path between the poses, which stops a joint from collecting
+work over a large sweep that produces no rise. The search draws random admissible start poses, pairs each with end
+poses interpolated toward the pose of maximum centre-of-mass height, and refines the best pairs by a derivative-free
+local method.
+
+\paragraph{Monotonicity in the joint set.}
+The end pose is left free and is not forced to the maximum reachable height. A larger set $S'\supseteq S$ can then
+hold its extra joints at the standing value in both poses and reproduce any pose pair available to $S$, so
+% SOURCE: src/robot_bound.py optimize_subset() docstring; check_monotone(); enforce_monotone()
+\begin{equation}\label{eq:mono}
+S\subseteq S'\;\Longrightarrow\;B^\ast_S(T)\le B^\ast_{S'}(T).
+\end{equation}
+The sampled values need not satisfy this, since each is a lower estimate. A computed row that violates it is an
+under-converged search, and the implementation lifts such a row to the best value among its subsets; on the two robots
+this lifted one G1 row by 0.106\,m/s and no H1 row.
+
+\paragraph{Sufficient joint sets.}
+The summary the analytic layer reports is the size of the smallest joint set whose sampled value reaches a demanded
+takeoff speed $D$,
+% SOURCE: src/robot_bound.py required_depth()
+\begin{equation}\label{eq:depth}
+\widehat{\operatorname{depth}}(D)=\min\bigl\{\,|S| : \hat B_S(T)\ge D\,\bigr\}\;\ge\;
+\min\bigl\{\,|S| : B^\ast_S(T)\ge D\,\bigr\}.
+\end{equation}
+Because $\hat B_S\le B^\ast_S$, the computed depth can only overstate the depth defined by the global ceiling. A
+computed depth of one is therefore exact in the sense of the bound: one joint group suffices energetically.
+
+\subsection{The per-trajectory check}\label{sec:pctv}
+
+Every simulated jump is checked against status (i). Let $T_{\mathrm{push}}$ be the measured time from the start to
+takeoff, $W_{\mathrm{held}}$ the measured net work of the joints that are held by a servo and not searched, and
+$z_{\mathrm{to}}-z_{\mathrm{start}}$ the measured rise of the centre of mass. With the Level-1 bound for each
+searched joint,
+% SOURCE: src/branch_i.py rollout() -> _finalize(): Pmax, E_avail, v_bound
+\begin{equation}\label{eq:pctv}
+v^{\mathrm{bound}}=\sqrt{\frac{2}{M}\Bigl(T_{\mathrm{push}}\!\!\sum_{j\in\text{searched}}\!\tfrac14\tmax_j\wmax_j
++\max(W_{\mathrm{held}},0)-Mg\,(z_{\mathrm{to}}-z_{\mathrm{start}})\Bigr)^{\!+}} ,
+\end{equation}
+and a rollout whose measured vertical takeoff speed exceeds $v^{\mathrm{bound}}$ by more than $10^{-3}$\,m/s is
+invalid. Takeoff is the instant ground contact is lost with upward velocity, confirmed by sustained flight.
+
+The energy account behind Eq.~\eqref{eq:pctv} contains three terms: an upper bound on the positive work of the searched
+joints, which needs only (A0) and the measured duration; the measured work of the held joints, floored at zero; and
+the measured change in potential energy. It omits the initial kinetic energy, which is zero because each rollout
+starts from a settled pose and a gate rejects any rollout whose largest initial joint speed exceeds 0.05\,rad/s. It omits the work of contact,
+joint-limit, damping and brake forces, which is assumed non-positive; the rollout accumulates these terms
+separately and a second gate requires the energy balance to close within tolerance. And it omits elastic energy:
+the actuator model has no series elasticity, and the energy stored in the compliant ground contact, estimated as half the peak
+ground force times the peak penetration, is held below a tolerance by its own gate. Under these stated conditions
+Eq.~\eqref{eq:pctv} is the defensible trajectory-level bound, and it is the only form of the energy bound that the
+validity gates of Section~\ref{sec:gates} use.
+
+\subsection{What the energy bound resolves}\label{sec:boundnumbers}
+
+\paragraph{Magnitudes.}
+All frontier values quoted here are sampled values $\hat B$ in the sense of Eq.~\eqref{eq:bhat}. With a push-off
+time of 0.25\,s (an invented value: no published push-off duration for a humanoid robot was found) and peak
+ratings, the largest value on the G1 pose bank built under the static certificate is 6.59\,m/s, with 4.75\,m/s at
+0.15\,s and 4.25\,m/s at 0.12\,s. An earlier pose bank, built before the certificate, gave 7.82\,m/s for G1 and
+6.30\,m/s for H1; those poses included crouches that cannot be held (Section~\ref{sec:gate1}). The sampled values
+changed with each rebuild of the pose bank, which is the behaviour expected of a lower estimate and one reason the
+analytic statements carry the lowest evidence grade used in this paper (Appendix~\ref{app:claims}).
+
+\paragraph{Looseness.}
+On G1 the best valid simulated takeoff in the corresponding dynamic study (original envelope) was 2.735\,m/s at a median contact
+duration of 0.148\,s; the pose-pair bound evaluated at that duration is 4.888\,m/s, a ratio of 0.560. The comparison
+has to be made at the measured duration because the bound is conditional on it. On the planar human, at the
+published concentric duration of 0.409\,s, adding the conditional expression lowers the full-body value from
+225.3\,cm to 154.7\,cm of jump height, against a published squat jump of $34.6\pm4.4$\,cm \citep{kyne2025jump}; by
+the remark above the human conditional value is a heuristic, and both figures show mainly how loose a sum of
+uncoupled per-joint ceilings is.
+
+\paragraph{No resolution of recruitment.}
+Figure~\ref{fig:overlay} overlays Eq.~\eqref{eq:depth} on the dynamic results of Section~\ref{sec:pr}. The computed
+depth is 1 for every demanded speed up to 2.25--2.55\,m/s, depending on the push-off time, while the dynamic
+solutions operate at 0.5--2.42\,m/s and spread the work over an effective 2.7 to 4.5 joint groups. The reason is
+structural. Equation~\eqref{eq:ke} is a sum of per-joint ceilings with no coupling, timing or balance, so one strong
+group can supply the energy of the whole dynamic range. The energy bound is a feasibility ceiling and a design-time
+screen, and its pose bank is a source of starting motions (Section~\ref{sec:priors}). It is not a predictor of how
+many joints a movement uses. For the same reason, the observation that knee capacity dominates the sensitivity of
+the computed depth is a property of the additive form of Eq.~\eqref{eq:ke}, in which the knees hold the largest
+share of the G1 sum (0.38), and not a finding about movement.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig/analytic_vs_dynamic_overlay.png}
+\caption{Computed sufficient depth (Eq.~\ref{eq:depth}) against dynamic recruitment on G1. Left: depth as a function
+of demanded takeoff speed for three push-off times, with the dynamic operating range shaded. Right: participation
+ratio of the dynamic solutions against the computed depth.}\label{fig:overlay}
+\end{figure}
+
+\subsection{The static certificate}\label{sec:gate1}
+
+The pose search of Section~\ref{sec:kebound} first guarded balance only with the support-polygon test. The static
+certificate asks the stronger question of whether a pose can be held at rest within torque and friction limits. It
+is a conventional static-equilibrium linear program.
+
+\paragraph{The program.}
+At configuration $q$ with zero velocity and acceleration, let $b(q)$ be the generalised gravity force, $S_a$ the
+actuator selection matrix including gearing, and $J_c$ the Jacobian of candidate ground contact point $c$. With
+contact forces $f_c=(f_{c,n},f_{c,x},f_{c,y})$ in a frame whose first axis is the ground normal, the certificate
+solves
+% SOURCE: src/plant.py static_certificate(); docs/GATE1_STATIC_FEASIBILITY.md section 1
+\begin{equation}\label{eq:lp}
+\begin{aligned}
+s^\ast(q)=\min_{\tau,\,f,\,s}\quad & s\\
+\text{s.t.}\quad & S_a\,\tau+\sum_c J_c\T f_c=b(q),\\
+& |\tau_i|\le s\,\tmax_i\quad\forall i,\\
+& f_{c,n}\ge0,\qquad |f_{c,x}|\le\tfrac{\mu}{\sqrt2}f_{c,n},\qquad |f_{c,y}|\le\tfrac{\mu}{\sqrt2}f_{c,n}\quad\forall c,\qquad s\ge 0 ,
+\end{aligned}
+\end{equation}
+with friction coefficient $\mu=0.9$ by default. A solution with $s^\ast\le1$ means that the modelled pose can be held,
+and $1-s^\ast$ is the torque margin. If the program is infeasible it is solved again with $\mu=10^{6}$ to separate a
+friction failure from a support failure; since $s$ is unbounded above, infeasibility is never a torque effect, and a
+feasible solution with $s^\ast>1$ is a torque failure. The record also holds the support margin (the signed distance
+from the centre-of-mass projection to the convex hull of the contact points) and the equilibrium residual.
+
+\paragraph{Candidate contacts.}
+The contact points are generated from geometry and are not the simulator's instantaneous contact set. Any collision
+geometry within 3\,mm of the ground contributes its support points: for a capsule or cylinder, each axis endpoint that
+itself is within tolerance; for a box, each corner at the ground. The tolerance is needed because a flat foot built
+from several capsules can have some of them a fraction of a millimetre above the plane (0.57\,mm at G1's toe
+capsules), in which case the simulator reports one contact per foot and the support region degenerates to a line.
+Each point is attached to the body of the geometry that generated it.
+
+\paragraph{What the certificate certifies.}
+Equation~\eqref{eq:lp} is a certificate relative to its model, and its two approximations point in opposite
+directions.
+\begin{itemize}
+\item \emph{Friction.} The pyramid $|f_x|,|f_y|\le\mu f_n/\sqrt2$ is inscribed in the cone
+$\sqrt{f_x^2+f_y^2}\le\mu f_n$. Every force the program uses satisfies the true cone, so the friction approximation
+is conservative: it can fail a pose that the cone would hold, and a friction failure of the program is not a proof
+that the pose cannot be held.
+\item \emph{Contact set.} The 3\,mm tolerance can admit a support point that is not in contact. A pass can therefore
+rest on support that is not present.
+\item \emph{Scope.} The program is static. It uses peak torque ratings, rigid point contacts and no dynamics, so a
+pass is necessary for starting a movement from rest in that pose and is not a statement about passing through the
+pose with momentum.
+\end{itemize}
+In this paper ``passes the static certificate'' means that Eq.~\eqref{eq:lp} returned $s^\ast\le1$ for the pose. When
+the wind-up reference of Section~\ref{sec:priors} is built, a pose reported as friction-infeasible is also accepted if
+its support margin is at least 2\,cm.
+
+\paragraph{Agreement with simulation.}
+The certificate was validated at a G1 bent-knee keyframe, where the program returned a total normal force of
+327.08\,N against a body weight of 326.96\,N. After two corrections to contact-point generation, made by comparing
+its verdicts with simulation (Appendix~\ref{app:claims}), it matches simulator statics on G1 and H1, with knee torque
+within 2\% of the realised value. Poses that pass with a support margin of 15\,mm or less can still be rocked over
+as the contact settles. The certificate is a necessary condition and not a sufficient one; this statement carries
+the highest evidence grade used in the paper.
+
+\paragraph{Effect on the pose bank.}
+Table~\ref{tab:gate1} gives the first audit of the pose bank under the certificate. Feasibility was anti-correlated
+with the energy score: the best-scoring pose pair was infeasible on both robots, and every failure (24 on G1, 24 on
+H1) was a centre of mass outside the support, none a torque limit. Infeasible G1 crouches had a median
+centre-of-mass height of 0.347\,m against 0.685\,m for feasible ones. The cause was an overestimated foot support:
+with the contact extent computed from the capsule axis (Section~\ref{sec:actuators}) the support length along the G1
+foot is 0.1650\,m, against 0.2050\,m before. The pose bank was rebuilt with the certificate as a hard constraint on
+the start pose only, since static feasibility is necessary for starting from rest and not for passing through a pose.
+
+\begin{table}[t]\centering\small
+\caption{Static feasibility of the pose bank before the certificate was made a constraint.}\label{tab:gate1}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & G1 & H1 \\
+\midrule
+start pose feasible & 39/63 (62\%) & 7/31 (23\%) \\
+end pose feasible & 38/63 (60\%) & 5/31 (16\%) \\
+median torque margin (feasible) & 0.938 & 0.947 \\
+median energy score, feasible poses & 3.65\,m/s & 1.82\,m/s \\
+median energy score, infeasible poses & 5.59\,m/s & 4.19\,m/s \\
+top 10 by score that are feasible & 3/10 & 0/10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{External loads.}
+The same program with point loads $F_k$ applied at points with Jacobians $J_k$,
+% SOURCE: src/engine/leverage.py module docstring
+\begin{equation}\label{eq:leverage}
+S_a\,\tau+\sum_c J_c\T f_c=b(q)-\sum_k J_k\T F_k ,
+\end{equation}
+gives, for a stated load, the utilisation of every joint and the joint that binds. The largest load a pose can carry
+is found by raising the load until $s^\ast=1$. Appendix~\ref{app:eng} reports how this predictor fared.
+
+\subsection{Loads on the joints from a contact}\label{sec:intrinsic}
+
+The quantities in this section describe what a contact force at a given point does to the joints. They are computed
+from the model and the ratings, with no tuning.
+
+\paragraph{Internal torque under a contact force.}
+Partition the generalised coordinates into the six floating-base coordinates ($b$) and the actuated joints ($a$), and
+write the equation of motion as $M\ddot q+h=S_a\tau+J_c\T f$. A force $f$ at contact point $c$ contributes the
+generalised force $g=J_c\T f$. Suppose the joints are held rigid, so that $\ddot q_a=0$ and the body responds as one
+rigid body, and consider only the contact-induced part (drop $h$). The base rows give $\ddot q_b=M_{bb}^{-1}g_b$, and
+the joint rows give $M_{ab}\ddot q_b=\tau_a+g_a$. Define
+% SOURCE: src/ufall/intrinsic.py module docstring item 1 and analyse() (ti = gf[act] - Mab @ (Mbb_inv @ gf[:nb]))
+\begin{equation}\label{eq:tauint}
+\tau^{\mathrm{int}}=g_a-M_{ab}\,M_{bb}^{-1}\,g_b ,\qquad g=J_c\T f .
+\end{equation}
+Then the actuator torque that keeps the joints rigid against the contact is $\tau_a=-\tau^{\mathrm{int}}$. The
+quantity $\tau^{\mathrm{int}}$ is the contact-induced load on each joint, the part of the generalised contact force
+that is not taken up by accelerating the body as a whole; the torque the actuator must supply to cancel it has the
+opposite sign under this convention. Only magnitudes are used below. Gravity and velocity terms are excluded, so
+Eq.~\eqref{eq:tauint} isolates the load due to the contact.
+
+\paragraph{Load capacity.}
+For a unit force along direction $n$ at a reference point on link $i$, the capacity is the force magnitude at which
+the first joint reaches its rated torque,
+% SOURCE: src/ufall/intrinsic.py module docstring item 1; analyse() (capw); docs/DERIVED_MOVEMENTS.md table row 1
+\begin{equation}\label{eq:cap}
+C_i(n)=\min_{j}\frac{\tmax_j}{\bigl|\tau^{\mathrm{int}}_j(n)\bigr|},
+\end{equation}
+with the minimum over all actuated joints. It is computed in newtons and reported divided by the body weight $Mg$,
+that is, in body weights. The minimum runs over all joints and not only those between the contact and the root,
+because a joint off the contact's chain is loaded inertially: it must accelerate the segment it carries together
+with the rest of the body.
+
+\paragraph{Effective mass.}
+The effective mass seen by a contact along $n$ is
+% SOURCE: src/ufall/intrinsic.py module docstring item 2; analyse() (meff)
+\begin{equation}\label{eq:meff}
+m^{\mathrm{eff}}_i(n)=\frac{1}{n\T J_c\,M^{-1}J_c\T n},
+\end{equation}
+in kilograms. This is the operational-space inertia of the contact point along one direction
+\citep{khatib1995inertial}, a standard quantity. A contact arriving with normal speed $v_n$ delivers an impulse of
+about $m^{\mathrm{eff}}v_n$ if it is inelastic.
+
+\paragraph{Ranking ratio.}
+The implementation ranks links by
+% SOURCE: src/ufall/intrinsic.py module docstring item 3; src/ufall/rollability.py vuln_map()
+\begin{equation}\label{eq:vuln}
+V_i=\frac{m^{\mathrm{eff}}_i}{C_i}\qquad[\text{kg per body weight}],
+\end{equation}
+read as what one touchdown costs against what the link can carry, for a fixed contact time.
+
+\paragraph{Status of the ratio.}
+The two factors of $V_i$ rest on different assumptions. $C_i$ assumes the joints are held rigid.
+$m^{\mathrm{eff}}_i$ in Eq.~\eqref{eq:meff} uses the full inverse inertia $M^{-1}$, which is the response of a body
+whose joints are all free. (The rigid-body counterpart, which the implementation does not compute, would use only the
+base block: $1/(n\T J_{c,b}M_{bb}^{-1}J_{c,b}\T n)$.) Neither assumption describes a servo-held joint during an
+impact. $V_i$ is therefore an empirical ranking under mixed assumptions. It is not a mechanically consistent bound on
+overload or damage, the ratings in it describe what a motor can produce and not what a link, stop or gearbox can
+survive, and nothing in this section establishes that a fall guided by it is safe.
+
+\paragraph{Values on G1.}
+Table~\ref{tab:intrinsic} gives the values for the stock G1 in its settled stance. The pelvis and torso carry many
+body weights of downward load, the arm links about one or less, and the hand link about a third. By the ranking
+ratio the arm links are also the least able to take a touchdown. Tangential capacities are lower than downward ones
+at most links: the ratio of downward to forward capacity is 6.8 at the pelvis, 2.3 to 5.3 at the torso and leg links,
+and 2.3 to 3.5 at the elbow, wrist and hand links, while at the shoulder link the two are about equal (1.28 and
+1.34 body weights) and the lateral capacity of the hip links is close to the downward one. As a qualitative guide
+the table says that a descent should be taken on the pelvis and not on an outstretched hand. The table describes
+one posture, one set of directions and the stock mass. Appendix~\ref{app:eng} reports how far this guide has been
+turned into executed descents.
+
+\begin{table}[t]\centering\small
+\caption{Contact quantities for stock G1, settled stance (body weight 327.1\,N). Capacity $C$ (Eq.~\ref{eq:cap}) in
+body weights for a downward, forward and lateral unit force; effective mass (Eq.~\ref{eq:meff}) in kg for a downward
+contact; the joint that reaches its rating first under the downward load; and $V$ (Eq.~\ref{eq:vuln}) in kg per body
+weight for the downward direction. Left-side links.}\label{tab:intrinsic}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrlr@{}}
+\toprule
+link & $C_\downarrow$ & $C_{\mathrm{fwd}}$ & $C_{\mathrm{side}}$ & $m^{\mathrm{eff}}_\downarrow$ & first joint at rating ($\downarrow$) & $V$ \\
+\midrule
+pelvis & 16.77 & 2.47 & 2.53 & 29.30 & shoulder roll & 1.7 \\
+torso & 8.08 & 2.97 & 3.87 & 28.16 & waist pitch & 3.5 \\
+hip roll link & 4.30 & 1.58 & 3.87 & 13.80 & waist roll & 3.2 \\
+hip yaw link & 3.90 & 1.72 & 3.55 & 11.49 & hip pitch & 2.9 \\
+knee link & 4.22 & 1.56 & 1.92 & 11.62 & waist roll & 2.8 \\
+ankle roll link (foot) & 4.14 & 0.78 & 1.11 & 3.53 & ankle pitch & 0.9 \\
+shoulder yaw link & 1.28 & 1.34 & 0.82 & 9.18 & waist roll & 7.2 \\
+elbow link & 1.13 & 0.49 & 0.40 & 7.92 & waist roll & 7.0 \\
+wrist pitch link & 0.99 & 0.28 & 0.26 & 4.73 & waist roll & 4.8 \\
+wrist yaw link (hand) & 0.35 & 0.11 & 0.14 & 2.00 & wrist pitch & 5.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Utilisation during a movement.}
+During a movement the same construction is evaluated on the measured contact forces at the current posture,
+% SOURCE: src/ufall/capacity.py module docstring and Scorer.step(); docs/DERIVED_MOVEMENTS.md table row "Utilisation (live)"
+\begin{equation}\label{eq:live}
+G(t)=\sum_i J_i(q)\T f_i(t),\qquad
+\tau^{\mathrm{int}}(t)=G_a-M_{ab}(q)\,M_{bb}(q)^{-1}G_b,\qquad
+u^{\mathrm{rigid}}(t)=\max_j\frac{|\tau^{\mathrm{int}}_j(t)|}{\tmax_j},
+\end{equation}
+with the sum over all contacts with the environment. This rigid-response value is recorded but is not what the
+construction scores, because it can understate the load that the simulated joints actually carry. The scored
+quantity is the torque transmitted across each actuated joint, read from the simulator,
+% SOURCE: src/ufall/capacity.py Scorer.step() (across); docs/VIABILITY.md section 2
+\begin{equation}\label{eq:realised}
+\tau^{\mathrm{real}}_a=\tau^{\mathrm{act}}_a+\tau^{\mathrm{pas}}_a+\tau^{\mathrm{lim}}_a
+=\bigl(M\ddot q+h-J_c\T\lambda\bigr)_a ,
+\end{equation}
+where $\tau^{\mathrm{lim}}$ is the joint-limit constraint force mapped through its Jacobian. Because the plant clips
+actuator torque to its rating, an overload can appear in Eq.~\eqref{eq:realised} only as joint-limit torque. The
+utilisation used as an objective in Section~\ref{sec:objective} is
+% SOURCE: docs/VIABILITY.md section 2; src/ufall/capacity.py Scorer (act_peak, qd_peak, limit_peak)
+\begin{equation}\label{eq:rho}
+\rho(t)=\max\Bigl\{\;\frac{|\tau_j|}{\tmax_j},\;\;\frac{|\dot q_j|}{\wmax_j},\;\;\text{contact and joint-limit terms}\Bigr\}.
+\end{equation}
+A value $\rho\le1$ means that no modelled constraint was exceeded. Links, stops and gearboxes have no ratings in the
+spec, so it does not mean that a movement is mechanically safe.

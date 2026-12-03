@@ -1,0 +1,107 @@
+\section{Further constructed movements}\label{sec:further}
+
+Section~\ref{sec:chains} is the paper's main evidence. This section records, more briefly, what the same construction
+produces for other effects and under stricter conditions, and what a different constructor produces for running.
+These results are secondary to the argument. Movements that depend mainly on hand-written feedback (landing,
+carrying a load, controlled descent) are reported in Appendix~\ref{app:eng}.
+
+\subsection{Other effects from the same procedure}\label{sec:kick}
+
+The procedure of Section~\ref{sec:priors} takes an effect (a point, a direction, a quantity to maximise) and a support
+contract. Table~\ref{tab:construct} lists movements obtained by changing only those two inputs, all under the
+corrected envelope. No movement was given a human or hand-authored reference; the reference that is tracked is
+computed from the body. The forward kick and the forward strike were run at the full budget with three seeds and
+are recorded as reproducible techniques on G1. The remaining rows were run at a pilot budget with two seeds and show
+that the procedure executes on a second robot, the other hand and an impact with an object.
+
+\begin{table}[t]\centering\small
+\caption{Movements constructed by one procedure from different effect specifications (corrected envelope; G1 unless
+stated; valid at both timesteps). End-point speed at release by seed; for the kick of a ball, ball speed. Rows marked
+$\dagger$ were run at a pilot budget of 2,400 evaluations and were not re-checked under the stricter gates of
+Section~\ref{sec:m16}; the others were run at 38,400.}\label{tab:construct}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+movement & effect and support & speed by seed (m/s) \\
+\midrule
+kick, forward & speed of the foot; one-foot support & 18.93, 16.24, 13.72 \\
+strike, forward & speed of the empty palm, horizontal; two-foot support & 17.46, 18.43, 17.88 \\
+throw on H1$^\dagger$ & a different robot, same code and effect & 11.02, 10.22 \\
+throw, left hand$^\dagger$ & effect at the other palm & 11.15, 7.40 \\
+kick of a ball$^\dagger$ & ball speed after contact; one-foot support; construction gates only (the kick under the stricter gates is 4.8--4.9\,m/s, Table~\ref{tab:mjobs}) & 10.52, 11.78 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The kick is a ballistic swing of the leg on one-foot support, with foot speeds of 13.7--18.9\,m/s. It needed the
+weight-shift and foot-lift preparation of Section~\ref{sec:priors}. The gates of this procedure end at the effect:
+they do not require the robot to remain standing afterwards.
+
+The effect ``end-point speed along a direction'' covers ballistic movements. It does not cover a movement whose
+effect is a force sustained against a load: a push of a box constructed this way produced a brief impact and not a
+sustained push, and the procedure has no starting motion for that case. At the pilot budget a backhand strike and a throw aimed 30$^\circ$ to the right were not valid (release direction
+outside the cone) and a throw 30$^\circ$ to the left was valid in one of two seeds; transfer to directions and bodies beyond
+those in Table~\ref{tab:construct} has not been evaluated.
+
+\subsection{Movements at published ratings with actuation lag}\label{sec:m16}
+
+A later set of movements was constructed under stricter conditions than those of Section~\ref{sec:chains}: stock
+bodies; published ratings (Section~\ref{sec:ratings}; for H1, hip 200, knee 300 and ankle 40\,N\,m); a 10\,ms
+actuation lag; the corrected envelope; both timesteps; and a robustness label that requires at least 3 of 4
+perturbed replays to remain valid at both timesteps, or at least 12 of 16 where a 16-draw set was run. Each row was re-run by an independent
+verification process. Here the task is an outcome in the world and not an end-point speed.
+Table~\ref{tab:mjobs} summarises the results.
+
+\begin{table}[t]\centering\small
+\caption{Movements at published ratings with a 10\,ms lag, at both timesteps. ``Robust'' means at least 3 of 4
+perturbed replays valid, or at least 12 of 16 on a 16-draw set.}\label{tab:mjobs}
+\begin{tabularx}{\linewidth}{@{}llXX@{}}
+\toprule
+movement & robot & result & conditions attached to the result \\
+\midrule
+kick to a goal & G1 & ball reaches a goal 5\,m away; ball speed 4.83\,m/s (1\,ms) and 4.94\,m/s (0.5\,ms); robust
+16/16 & one of 12 configuration-and-seed combinations is robust; the robot does not remain standing after the kick \\
+throw at a target & G1 & hits within 0.5\,m at 5\,m (20/20; error 0.07--0.11\,m; release 6.4--6.5\,m/s) and at 10\,m
+straight ahead (14/16; 9.39\,m/s) & at 10\,m a separate 4-draw set gave 2/4; grip is a weld without a force limit; ball flight without air; at 15\,m, nominal
+hits at 11.5--11.6\,m/s that are not robust (7/16, 10/16) \\
+walk & G1, H1 & periodic walks at 0.722\,m/s (14/16) and 0.986\,m/s (15/16) & the balance law reads the centre of
+mass from the simulator; G1 falls to lateral pushes toward one side \\
+walk with a load & G1 with hands & walks at 0.75\,m/s with a free 15\,kg load on the head (16/16) & load placed at
+rest; 20\,kg valid but not robust (12/16); 25\,kg not valid \\
+jump onto a box & G1, H1 & not achieved: no landing held on a box of 0.20\,m or more & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The target throw turns the release-speed maximisation of Section~\ref{sec:throw} into an outcome. Its release speeds,
+6.4--11.6\,m/s, are below the 16--22\,m/s of Section~\ref{sec:chains}; the conditions differ in several ways at once
+(lag, ratings, a target, the robustness label, slip and unloading gates), and the record does not attribute the
+difference to any one of them. The walks are periodic double-support gaits with an energy cost of 108\,J/m for G1
+(cost of transport 0.33) and 225.7\,J/m for H1; they come from a hand-structured controller and not from the
+torque-knot search.
+
+\subsection{Running}\label{sec:run}
+
+Running is periodic and needs feedback, and it was built, under the corrected envelope, with a different constructor: a stride scaffold from a
+planar stride model computed from the spec (Appendix~\ref{app:deriv}), a parameterised gait controller, and a ladder
+of increasing target speeds, each searched from the last. These are records of the fastest gaits found and carry no
+evidence grade.
+
+\paragraph{G1 and H1.}
+With G1 at published ratings (knee 120\,N\,m) and a gate requiring at least 40\,ms of flight in every step, the
+fastest valid gait is 3.11\,m/s at a 2\,ms lag. It is a point solution: it survives 3 of 7 perturbations and a second
+seed reaches 2.58\,m/s. At a 10\,ms lag the most robust gait is 2.26\,m/s (6 of 7 perturbations). In every top gait
+the hip pitch, knee and ankle pitch are at a 95th-percentile torque utilisation of 1.0. The spec-level stride model
+finds no feasible stride above 1.4\,m/s at this knee rating, so the faster gaits were found by search from an
+extrapolated scaffold and were not predicted by the model. H1 reaches 3.22\,m/s under a contact time constant of
+0.004\,s; at the simulator's default of 0.02\,s this controller finds no gait, and with 1\% noise on the parameters
+none of 4 replays is valid.
+
+\paragraph{Two bodies added by registration.}
+Apollo and the Booster T1 were added by registration only: a model file, a spec, and table entries for names, ratings, feet, keyframe and contact pairs, with no change to the movement procedures. Both
+pass the standing acceptance test at both timesteps. For Apollo, at a 2\,ms lag, the ladder is valid at measured
+speeds of 1.44 and 2.44\,m/s at both timesteps, and at a 10\,ms lag at 1.87\,m/s; its rated speeds are assumed
+(Section~\ref{sec:ratings}), so this shows that the code finds a gait within the limits written in a new body file
+and is not a statement about the physical robot. For T1, at the ratings in its public model file (knee 60\,N\,m, hip
+pitch 45\,N\,m), the stride model finds no stride at 1.0\,m/s and no running gait was constructed; with torques scaled
+by 1.5 and the ankle also scaled, a gait was valid at 1.15 and 1.64\,m/s at a 2\,ms lag. The vendor publishes a
+knee peak torque of 130\,N\,m, which was not used, so the result concerns the body as described in that file.

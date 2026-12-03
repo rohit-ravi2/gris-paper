@@ -1,0 +1,249 @@
+\section{Extended engineering demonstrations}\label{app:eng}
+
+This appendix is the engineering record of the implementation. It shows that the construction code is driven by the
+specification and runs on bodies it was not written for, and it records the movements that rely mainly on
+conventional or hand-written controllers. None of it is the paper's scientific argument. The counts below are not
+capability results and none is from an official or certified evaluation.
+
+\subsection{A specification, and the capability rules}\label{app:specex}
+
+The reviewed spec for the Franka Emika Panda model from MuJoCo Menagerie \citep{zakka2022menagerie} reads as follows,
+condensed, with the per-joint rated-speed rows and bookkeeping fields omitted:
+{\footnotesize
+\begin{verbatim}
+name: franka_emika_panda
+model:   {mjcf: <model path>, license: Apache-2.0, floor_geom: floor}
+base:    {type: fixed, root_body: link0}
+support: {mode: fixed_base}
+keyframes: [home]
+end_effectors:
+  gripper: {kind: parallel_jaw, body: hand,
+            pads: {left: left_finger, right: right_finger},
+            closing_actuators: [actuator8]}
+tuned: {}
+actuators:
+- name: joint1
+  rated_speed: {value: 2.175, tag: CITED, src: <vendor joint-limits file>}
+\end{verbatim}
+}
+\noindent A legged body adds its support contacts; the Unitree Go2 spec declares a legged support mode, four point
+feet and cited rated speeds. Table~\ref{tab:caps} gives the rules by which capabilities are derived. Generic
+manipulation skills require a stable base; a floating legged body must balance first, which the generic skill library
+does not yet do, and this is why the whole-body humanoid movements of the main text come from the construction
+procedure of Section~\ref{sec:optim}.
+
+\begin{table}[h]\centering\small
+\caption{Capabilities derived from a spec and its model.}\label{tab:caps}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+capability & rule \\
+\midrule
+base type, support mode, actuator types & copied from the spec and the classified actuators \\
+legged, number of legs & support mode legged; number of support contacts \\
+statically stable stance & three or more contacts; or two contacts whose patches give a support-polygon margin of at
+least 1\,cm (then also flat feet) \\
+biped & exactly two support contacts \\
+stable base & fixed, mounted, wheeled or planar base: the base holds still while an arm works \\
+mobile base, wheels & wheeled support (two or more driven wheels) or a planar base \\
+aerial, thrust & aerial support with thrust actuators \\
+arm & an end effector whose chain has at least three actuated joints \\
+effector & a chain of at least two actuated joints, or a dexterous hand with at least two finger actuators \\
+grasp, grasp kind & parallel jaw or dexterous hand with closing actuators \\
+rated speed & at least one actuator has a rated speed \\
+coupled transmission, multiple roots & joint equalities present; more than one robot root \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Conventional controllers from the spec on many bodies}\label{app:matrix}
+
+An internal run, called MATRIX-1 in the project, applied the conventional spec-built controllers of
+Section~\ref{sec:actuators} to a matrix of bodies and skills. It is not an official or externally audited round, and
+its pass label is the output of the project's own grader. It is a separate accomplishment from the construction of
+Section~\ref{sec:chains}: it exercises the spec, the capability rules and the conventional builders, and involves no
+kinetic-chain construction and no gait.
+
+The matrix has 803 cells over 54 bodies and 89 skills; 44 bodies are third-party models and ten are test models. A
+cell is one body--skill pair. The skills are short and defined by an effect: arm skills (reach, trace a path, pick
+and place, stack, push, press a button, wipe, strike), their two-arm, legged-arm and mobile-base variants, standing
+skills for legged bodies, base skills, quadrotor skills and two fingertip skills. A pass requires that the
+constructed controller reach the goal on three held-out task instances, at 1\,ms and 0.5\,ms, under every declared
+perturbation; that two null controllers (zero action and hold-pose) fail the goal; and that a repeated rollout
+return the same verdict and metrics.
+
+Of the 642 cells on third-party bodies, 206 received the pass label (32.1\%; with bodies and skills both resampled
+as clusters the interval is 20.6--44.7\%), 17 were partial, 19 were vacuous (a null controller also passed), 142 were
+refused by the capability rules and 258 failed. On the test bodies 117 of 161 cells passed. At least one cell passed
+on 29 of the 44 third-party bodies, across five form factors. The run used MuJoCo 3.2.7 and 13.2 CPU-hours.
+
+Three further instances of ``the same code on a new spec'' appear in the paper: the landing controller on H1 with
+its own drop tuning (Section~\ref{app:landing}); the H1 throw from the effect specification used for G1
+(Table~\ref{tab:construct}); and the registration of Apollo and T1 for running (Section~\ref{sec:run}), where for T1
+the constructor reported that no stride was feasible at the stated ratings instead of returning a gait that violated
+them.
+
+\subsection{Household activities on G1}\label{app:activities}
+
+A planner composes long activities on G1 from existing constructed skills (walk, place, wipe, press, shovel), reading
+task definitions from three public suites: BEHAVIOR-1K \citep{li2024behavior1k}, LIBERO \citep{liu2023libero} and
+RoboCasa \citep{nasiriany2024robocasa}. As of 1 December 2026, 916 of the 1,192 activities that were run have a
+recorded pass (BEHAVIOR-1K 577 of 740; LIBERO 109 of 130; RoboCasa 230 of 322); 1,306 of 1,519 task definitions
+translate into a plan.
+
+These counts carry the labels the project's scoreboard attaches to them. They are development evidence at a 1\,ms
+step only; no activity has been run at both timesteps. Success is judged by labelled proxies defined by the project,
+so they are not results on those benchmarks, and they are not certified. They are compositions of existing skills
+and are not evidence of generalized robotic intelligence. Table~\ref{tab:segments} gives the record by skill. Skills
+whose effect is a placement or a brief contact pass; skills that need a sustained, constrained interaction with an
+articulated object (a door, a drawer, a peg, a threaded cap) do not yet.
+
+\begin{table}[h]\centering\small
+\caption{Skills inside the G1 activities: passes over runs, and the most common failure class. Development evidence
+at 1\,ms with labelled proxies, as of 1 December 2026.}\label{tab:segments}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+skill & passed / run & most common failure class \\
+\midrule
+wipe & 460/460 & \\
+press button & 119/119 & \\
+placement & 678/741 & relay; tipped while walking; no reachable layout \\
+shovel and deliver & 380/445 & too few grains delivered \\
+open door & 0/88 & door not rotated \\
+ring over peg & 0/36 & construction refused \\
+drawer close & 0/9 & arm or body pushed the part \\
+drawer open & 0/6 & arm or body pushed the part \\
+slide rail & 1/7 & rail not slid \\
+unscrew cap & 0/4 & construction refused \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Landing}\label{app:landing}
+
+The landing controller is a hand-written feedback law for flight and touchdown with four aims: soles parallel to the
+ground at touchdown, an absorbing crouch, a vertical trunk, and the capture point \citep{pratt2006capture} kept over
+the feet. Its parameters are tuned for each robot on drop tests. On drop tests G1 lands 29 of 30 tuning cases, and
+on held-out drops 19 of 20 at 1\,ms and 17 of 20 at 0.5\,ms. All landing results below were obtained under the
+original envelope with unlagged landing servos, and carry grade B.
+
+\emph{G1.} The deep-crouch jump of Section~\ref{sec:prior} lands with this controller in 5 of 6 seeds at both
+timesteps, at takeoff speeds of 2.5--3.6\,m/s. The procedure is part of the result: a warm start from a jump that
+had already landed at 1\,ms, an objective scored on the worse of the two timesteps, and a takeoff-speed floor of
+2.0\,m/s. The landed jumps do not keep the 0.10\,rad joint-stop margin (exceeded by 0.16--0.20\,rad) and they
+saturate the friction cone during push-off, and further search under either constraint did not remove this; a
+starting motion that respects those constraints is the open next step.
+
+\emph{H1.} The same code with H1's kinematics and its own 25-iteration drop tuning lands 11 of 12 H1 jumps at both
+timesteps (held-out H1 drops: 13 of 16). With the G1 procedure, H1 lands deep-crouch jumps (crouch depth
+20--27\,cm) in 5 of 6 seeds at 2.08--2.34\,m/s, against an unlanded best of 2.55\,m/s, and needs the warm start.
+
+Table~\ref{tab:disturb} gives the response to disturbances. Under the later conditions of
+Section~\ref{sec:m16} (published ratings, 10\,ms lag, corrected envelope), landing on a box was not achieved, and a
+lag-aware re-tuning of the landing controller is open.
+
+\begin{table}[h]\centering\small
+\caption{Landed jumps under disturbance: cases survived. Push magnitudes in body weights (BW). Original
+envelope.}\label{tab:disturb}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+disturbance & G1 & H1 \\
+\midrule
+push in flight, 0.15 BW & 4/20 & 10/20 \\
+push in flight, $\ge$0.30 BW & 0/20 & 0/20 \\
+push at touchdown, 0.15 BW & 19/20 & 19/20 \\
+push at touchdown, 0.30 BW & 10/20 & 14/20 \\
+push at touchdown, 0.45 BW & 5/20 & 9/20 \\
+friction 0.6 & 0/5 & 5/5 \\
+friction 1.2 & 1/5 & 4/5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Carrying a load}\label{sec:carry}
+
+A load placed on the head rests on a small patch and rolls off unless something corrects it. The construction asks
+what the spec says about the largest load that can be held: the static program of Eq.~\eqref{eq:leverage} for the
+torques, and the rocking model of Appendix~\ref{app:deriv} for stability, with the arms supplying the corrective
+moment.
+
+\emph{Standing.} On a stock G1 with hands (34.4\,kg), under a 10\,ms lag, the arm-balance law holds a 32\,kg box for
+10\,s and is robust on new perturbation draws, with foot travel at most 0.5\,mm and pelvis drift at most 8.8\,mm.
+A flat 56\,kg crate is held but is not robust. With the law switched off and everything else unchanged, the same
+loads drop in 0.9--3.7\,s. Under a lag-aware stand at a 20\,ms lag a 44\,kg load is held robustly, with a peak knee
+torque of 103\,N\,m (the plant for that run carries the model file's knee rating of 139\,N\,m). The conditions
+attached to these results: the stand needs a cap on its servo gains, which is a controller choice; the load is
+placed at rest; the maxima are lower bounds, since nothing above them was searched; and loads found without lag do
+not survive a lag, so lag has to be part of the search.
+
+\emph{Walking.} Table~\ref{tab:mjobs}: 15\,kg at 0.75\,m/s, robust; 20\,kg valid and not robust; with the law off
+the load drops in 0.56--0.63\,s.
+
+\emph{Prediction from the spec.} Ten predictions for the load and sprint cases were written down before the
+searches (Table~\ref{tab:score}). On the lenient reading two were within a factor of 1.5 of what was found, four
+missed and four were undetermined; on the strict reading one, seven and two. In the later movements of
+Section~\ref{sec:m16} the predictors named the binding joint and missed capacity magnitudes by factors of 1.4 to
+2.3, in both directions. A revised head-carry predictor with a waist term, designed after the outcomes were seen,
+is not counted as prediction.
+
+\begin{table}[h]\centering\small
+\caption{Specification-level predictions written before the search, against what the search found. ``Found'' values
+at zero lag are marked.}\label{tab:score}
+\begin{tabularx}{\linewidth}{@{}Xlll@{}}
+\toprule
+case & predicted & found & within $1.5\times$ \\
+\midrule
+head, tall cylinder & 11.3\,kg & [24, 34) kg (zero lag) & no \\
+head, flat crate & 84.9\,kg & [63, 85) kg (zero lag) & yes; different binding mechanism \\
+sled push, friction 0.6 & 9.0\,kg & $\ge$9.0\,kg & undetermined \\
+sled pull, friction 0.6 & 48\,kg & 24\,kg & undetermined \\
+sled push, friction 0.25 & 52.5\,kg & none valid & no \\
+sled pull, friction 0.25 & 82.5\,kg & none valid & no \\
+H1 sprint, 10\,ms lag & 3.4\,m/s & 3.66 at contact constant 0.004; none at default & only at 0.004 \\
+head, medium box & 26.7\,kg & $\ge$34.7\,kg robust (zero lag) & undetermined, or no \\
+sled push, friction 0.5 & 15.0\,kg & 7.5\,kg (protocol gate only; fails the support gate) & undetermined, or no \\
+sled push, friction 0.3 & 39.5\,kg & none valid & no \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Controlled descent}\label{sec:fall}
+
+Table~\ref{tab:intrinsic} ranks where contact may be taken. As a baseline, G1 falling from 17 development
+disturbances under three passive policies (rigid, soft and limp joints) exceeded its modelled limits in 17, 16 and
+17 of 17 falls, with a median worst utilisation of 10.5, 8.1 and 6.9 times rating.
+
+\emph{Deciding to descend.} The rule compares two times. The time to impact of the head is the positive root of
+% SOURCE: src/ufall/harness.py time_to_impact(); docs/DERIVED_MOVEMENTS.md table row "Time to impact"
+\begin{equation}\label{eq:tti}
+z+v_z\,t+\tfrac12 a\,t^{2}=0,\qquad a=\min(a_z^{\mathrm{meas}},-g),
+\end{equation}
+from the head's measured height $z$ and vertical velocity $v_z$. The time to reach a protective posture is computed
+by a probe simulation with gravity and contacts switched off, under the controller's gains and with torques clipped
+to rating. The descent is committed when balance is lost and the time to impact is no greater than the reach time.
+This rule is recorded as giving 0--1 false commits in 34 cases.
+
+\emph{Constructing the descent.} The descent is searched as two keyframe postures under the objective of
+Eq.~\eqref{eq:minmax}. On 19 development cases the result was no head contact in any, all at rest at the end, one
+with worst utilisation under 1.0 and 18 between 1.09 and 1.91. Those scores used a tabulated capacity that reads
+lower than the realised joint load of Eq.~\eqref{eq:realised}, so they are not directly comparable with the
+baseline. On a later 18-case set, 6 descents reached the modelled limit of 1.0 at both timesteps. Because links are
+unrated, a utilisation of 1.0 does not bound link loads: one descent scored at 1.0 put 6.1\,kN (18.6 body weights)
+on a hip link. Recovery of balance from a failed state, and getting up from the ground, have not been constructed.
+The study covers G1 only. Table~\ref{tab:rho} lists the terms of the utilisation.
+
+\begin{table}[h]\centering\small
+\caption{Terms of the utilisation $\rho$ of Eq.~\eqref{eq:rho} and their status.}\label{tab:rho}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+term & status \\
+\midrule
+actuator torque against rating & modelled; clipped to rating in the plant, so it never reads above 1 by itself \\
+joint-limit torque & modelled; read from the simulator's limit constraint forces \\
+joint speed against rating & modelled \\
+head contact & a declared rule (sensor payload) \\
+rigid-response value $u^{\mathrm{rigid}}$ & recorded, not scored \\
+per-link normal force & recorded; links are unrated \\
+thermal and torque-rate limits & not modelled \\
+\bottomrule
+\end{tabularx}
+\end{table}

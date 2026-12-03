@@ -1,0 +1,115 @@
+\section{The body specification and the derived mathematics}\label{sec:spec}
+
+This section defines the input to every construction in the paper and writes out what is computed from it before any
+trajectory is searched. Sections~\ref{sec:twofiles}--\ref{sec:ratings} describe the specification.
+Sections~\ref{sec:envelope}--\ref{sec:intrinsic} derive the analytic quantities: the actuator envelope, a hierarchy of
+bounds on joint work and takeoff energy, a static-equilibrium certificate, and the load a contact places on the
+joints. For each quantity we state the assumptions under which it is a bound, and we separate what the implementation
+computes from what this paper adds as justification. Appendix~\ref{app:deriv} gives the longer derivations and maps
+each numbered equation to the function that implements it.
+
+\subsection{Two files}\label{sec:twofiles}
+
+A body is described by a pair of files: a simulator model file (MuJoCo's MJCF format) and a short text file that we
+call the body specification, or spec. The implementation (a Python package named \texttt{movement\_law}; the software as
+a whole is called GRIS) follows one rule. Everything the model file already declares is derived from the compiled model
+each time the body is loaded: the kinematic tree, joint ranges, actuator types and limits, transmissions, masses and
+inertias. The spec declares only what the model cannot say, and it attaches a source to every number.
+Table~\ref{tab:declared} lists the division. Because numbers that the model declares are never copied into the spec,
+the spec cannot drift from the model.
+
+\begin{table}[t]\centering\small
+\caption{What the body specification declares and what is derived from the compiled model.}\label{tab:declared}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Declared in the specification & Derived from the model at load time \\
+\midrule
+name, model path, licence & kinematic tree, joint types, joint ranges \\
+base type (fixed, floating, mounted, wheeled); root body; attitude body & total mass; body inertias; joint-space
+inertia matrix $M(q)$ \\
+support mode (legged, fixed base, mounted, wheeled, aerial, floating); support contacts; contact shape (surface, line,
+point) & support geometry and foot patches; support polygon and its margin \\
+end effectors, each with a kind (parallel jaw, dexterous hand, tool, foot, thruster, weld) & the joint chain from the
+base to each effector; finger and closing actuators; effector working point \\
+keyframe name(s) & initial configuration and controls \\
+actuator rows, only where needed: rated torque and rated speed, each with a value, a source and a provenance tag &
+actuator type (torque, position, velocity, thrust, moment, muscle) from the gain and bias structure; transmission; the
+limit the model enforces; servo gains; role; coupled joints \\
+simulation timesteps (default 1\,ms and 0.5\,ms) & hashes of the model and the spec for the record \\
+a block reserved for per-body controller parameters & whether a run is ``from spec'' (true only when that block is
+empty) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Provenance.}
+Each rated torque or speed carries one of four tags: \emph{cited} (from a named external source), \emph{derived}
+(computed from other entries), \emph{declared} (a stated choice) or \emph{invented} (a placeholder). The validator
+rejects an invented rating outside a draft spec. The planar human model used in Section~\ref{sec:gatea} shows why the
+tag is carried. Its segment masses and lengths are cited from Winter's tables \citep{winter2009biomechanics}; its
+bilateral totals are derived; and in its first version every joint strength was invented. A second version replaces
+the invented strengths with the joint-torque surfaces of Anderson et al.\ \citep{anderson2007torque}. The two versions
+give very different jump heights.
+
+A spec for a fixed-base arm fits on a page: the reviewed third-party specs have a median of 42 non-comment lines (29 to
+296). A legged body adds its support contacts, and a humanoid declares its two foot bodies, the pelvis as root and the
+torso as attitude body. Appendix~\ref{app:eng} shows an example.
+
+\subsection{Actuators, chains and support}\label{sec:actuators}
+
+\paragraph{Actuator type and limit.}
+Each actuator is classified from the compiled model's gain, bias and transmission fields, without reference to names:
+torque motor, position servo, velocity servo, thrust, moment or muscle. The distinction matters. Among the nine
+humanoid models of the MuJoCo Menagerie collection \citep{zakka2022menagerie} that were inspected, five ship as
+position servos and four as torque motors, and the semantics can differ between scene variants of one robot. On a
+position-servo model the control signal is a target angle, and a torque written into it bypasses the torque--speed
+envelope on which the analysis below rests. For the dynamic studies each actuator is therefore converted in place to a
+unit-gain torque motor whose control and force ranges equal the joint's rated torque.
+
+The rated torque of a joint is the spec's entry if one is present and otherwise the tightest limit that the model
+itself enforces (actuator force range times gear, joint actuator force range, peak isometric force for a muscle, or
+control range times gain for a torque motor). Rated speed has no fallback: if the spec does not cite or declare one,
+the speed envelope is not applied to that joint and the fact is recorded.
+
+\paragraph{Chains.}
+For an end effector, the joint chain is found by walking from the effector toward the root and collecting the hinge
+and slide joints on the way; actuators that drive a chain joint through a joint equality (gear trains, four-bar knees)
+are included. Section~\ref{sec:chains} uses ``chain'' in a related and wider sense: the set of joints between the
+support contact and the effector that do positive work in a movement.
+
+\paragraph{Support.}
+For a legged body the support polygon is the convex hull of the foot patches, and the support margin is the signed
+distance from the centre-of-mass projection to its boundary. Feet are identified by actual ground contact at the home
+pose and bilateral joint pairs by geometry (shared axis, mirrored lateral position); neither is read from names. The
+horizontal extent of a foot is computed from its contact geometry: a capsule lying on a plane touches along its axis
+segment, so its radius sets the contact height and not the contact width.
+
+\paragraph{Capabilities and conventional controllers.}
+From the spec and the classified actuators the loader derives a set of capability labels (for example: legged with $n$
+support contacts; statically stable stance; an arm, meaning an effector whose chain has at least three actuated joints;
+a grasp of a given kind; rated speeds present). A skill lists the capabilities it needs and is instantiated on every
+body that has them; on other bodies it is refused with a reason. A small set of conventional builders turns a spec
+into a controller: damped-least-squares inverse kinematics over a derived chain, a joint servo for any actuator type
+with gains set from the diagonal of $M(q)$ at the start pose, a quasi-static stance controller, and minimum-jerk
+segments. These are standard and are not a contribution; they are what produces the cross-body demonstrations of
+Appendix~\ref{app:eng}. The whole-body movements of Sections~\ref{sec:chains} and \ref{sec:further} are produced by
+the construction procedure of Section~\ref{sec:optim}.
+
+\subsection{Ratings used for the humanoids}\label{sec:ratings}
+
+The humanoid specs carry per-joint ratings with tags and sources. Two facts about them affect later numbers. First,
+sources disagree: for the Unitree G1 the model file's actuator force range, the manufacturer's robot-description
+effort limit and the vendor's published joint maximum differ at eight joints. The later movement records use the
+minimum of the three (knee 120\,N\,m, hip 88, waist yaw 88, ankle pitch and roll 35, waist roll and pitch 35,
+shoulders and elbows 25, wrists 5); earlier records use the model file's knee value of 139\,N\,m, and a result that
+depends on it says so. Second, the G1 model mass is 33.341\,kg against a published 35.0\,kg. For Apollo no joint
+speed limits are published, so its rated speeds are assumed by a power-per-kilogram rule taken from G1 and H1, and
+every Apollo result is conditional on that assumption.
+
+\paragraph{Per-body controller parameters.}\label{sec:tuned}
+The spec has a block reserved for per-body controller parameters. It is empty in every reviewed third-party spec used
+for the cross-body demonstrations, and 16 of those bodies have rated speeds cited from vendor sources. It is not empty
+for the humanoids used in the landing study: the G1 spec points to a landing-controller tuning, so the landing results
+are ``spec plus tuning'' and are reported as such in Appendix~\ref{app:eng}. The same spec declares, for the throw,
+which joints are driven and how they are grouped for reporting. These are declarations of structure, not fitted
+numbers, and we count them as per-body content beyond the minimal spec.

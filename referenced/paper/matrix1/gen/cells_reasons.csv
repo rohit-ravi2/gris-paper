@@ -1,0 +1,804 @@
+body,skill,label,probe,n_ok,n_runs,first_failure_reason
+agility_cassie,body_roll,FAIL,FAIL,0,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 1.703 rad)"
+agility_cassie,body_tilt,FAIL,FAIL,0,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 1.828 rad)"
+agility_cassie,body_yaw,FAIL,FAIL,0,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 1.695 rad)"
+agility_cassie,com_shift,FAIL,FAIL,0,12,"COM held 0.00 s at the end (need 1.0; COM err 0.911 m, attitude err 1.665 rad)"
+agility_cassie,crouch,FAIL,FAIL,0,18,"posture held 0.00 s at the end (need 1.0; height err 0.535 m, attitude err 1.493 rad)"
+agility_cassie,stand_on_slope,FAIL,FAIL,0,12,level within 0.03 rad for 0.00 s at the end (need 1.0; tilt now 1.751 rad)
+agility_cassie,stand_push,FAIL,FAIL,0,18,attitude dropped to up=-0.043 (< 0.85)
+agility_cassie,stand_tall,FAIL,FAIL,0,18,"posture held 0.00 s at the end (need 1.0; height err 0.668 m, attitude err 3.001 rad)"
+aloha,draw_line,FAIL,CLEAN,0,18,strayed 0.0107 m from the line (max 0.006)
+aloha,hold_payload,FAIL,CLEAN,0,24,held 0.00 s at the end (need 2.0 s)
+aloha,hold_payload_dual,FAIL,CLEAN,0,24,held 0.00 s at the end (need 2.0 s)
+aloha,lift_hold,FAIL,CLEAN,0,24,held 0.00 s at the end (need 1.0 s)
+aloha,lift_hold_dual,FAIL,CLEAN,10,24,held 0.00 s at the end (need 1.0 s)
+aloha,pick_place,FAIL,CLEAN,2,24,object 0.235 m from target (tol 0.03)
+aloha,pick_place_dual,FAIL,CLEAN,0,24,object 0.235 m from target (tol 0.03)
+aloha,press,CERTIFIED,CLEAN,18,18,
+aloha,press_button,FAIL,CLEAN,0,18,button travelled 0.0020 m (need 0.006)
+aloha,press_dual,CERTIFIED,CLEAN,18,18,
+aloha,push_object,FAIL,CLEAN,10,24,object 0.061 m from target (tol 0.03)
+aloha,push_object_dual,FAIL,CLEAN,4,24,object 0.065 m from target (tol 0.03)
+aloha,reach,CERTIFIED,CLEAN,18,18,
+aloha,reach_around,FAIL,CLEAN,12,18,effector error 0.0519 m (tol 0.01)
+aloha,reach_dual,CERTIFIED,CLEAN,18,18,
+aloha,slide_rail,CERTIFIED,CLEAN,24,24,
+aloha,slide_rail_dual,CERTIFIED,CLEAN,24,24,
+aloha,sort,FAIL,CLEAN,0,24,object 0.179 m from target (tol 0.03)
+aloha,stack,FAIL,CLEAN,0,18,top 0.235 m off the bottom's centre
+aloha,stack_dual,FAIL,CLEAN,0,18,top 0.243 m off the bottom's centre
+aloha,stack_tower,FAIL,CLEAN,0,24,top 0.070 m off the bottom's centre
+aloha,strike,CERTIFIED,FAIL,24,24,
+aloha,tap_sequence,FAIL,CLEAN,0,18,struck 0/4 targets in order
+aloha,topple,CERTIFIED,CLEAN,24,24,
+aloha,trace_path,CERTIFIED,CLEAN,18,18,
+aloha,trace_path_dual,CERTIFIED,CLEAN,18,18,
+aloha,track_target,CERTIFIED,CLEAN,18,18,
+aloha,track_target_dual,FAIL,CLEAN,0,18,tracking RMS 0.013 m (max 0.01)
+aloha,turn_lever,CERTIFIED,CLEAN,18,18,
+aloha,turn_lever_dual,CERTIFIED,CLEAN,18,18,
+aloha,unstack,FAIL,CLEAN,8,24,object height off by 0.041 m (not resting on the target surface)
+aloha,wipe,FAIL,CLEAN,0,18,slid 0.000 m under force in range (need 0.05)
+aloha,wipe_dual,FAIL,CLEAN,0,18,slid 0.000 m under force in range (need 0.05)
+anybotics_anymal_b,body_roll,FAIL,CLEAN,6,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 0.123 rad)"
+anybotics_anymal_b,body_tilt,REFUSED,CLEAN,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0615 m; pitch=0.09184511329972944, dz=0.000)"
+anybotics_anymal_b,body_yaw,FAIL,CLEAN,12,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0335 m; pitch=0.0, dz=0.000)"
+anybotics_anymal_b,com_shift,VACUOUS,CLEAN,12,12,
+anybotics_anymal_b,crouch,CERTIFIED,CLEAN,18,18,
+anybotics_anymal_b,lift_foot,CERTIFIED,CLEAN,12,12,
+anybotics_anymal_b,stand_on_slope,FAIL,CLEAN,4,12,construction failed: RuntimeError: legs cannot pitch the body 0.03 rad with the feet fixed (max 0.028)
+anybotics_anymal_b,stand_push,VACUOUS,CLEAN,18,18,
+anybotics_anymal_b,stand_tall,REFUSED,NONE,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0184 m; pitch=0.0, dz=0.013)"
+anybotics_anymal_b,step_in_place,PARTIAL,CLEAN,10,12,"lifted 1/4 feet clear for 0.3 s (best [0.3, 0.0, 0.0, 0.0])"
+anybotics_anymal_c,body_roll,FAIL,CLEAN,6,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 0.123 rad)"
+anybotics_anymal_c,body_tilt,REFUSED,CLEAN,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0372 m; pitch=0.09184511329972944, dz=0.000)"
+anybotics_anymal_c,body_yaw,REFUSED,NONE,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0225 m; pitch=0.0, dz=0.000)"
+anybotics_anymal_c,com_shift,VACUOUS,CLEAN,12,12,
+anybotics_anymal_c,crouch,CERTIFIED,CLEAN,18,18,
+anybotics_anymal_c,lift_foot,FAIL,CLEAN,8,12,lifted 0/1 feet clear for 1.0 s (best [1.51])
+anybotics_anymal_c,stand_on_slope,FAIL,CLEAN,4,12,construction failed: RuntimeError: legs cannot pitch the body 0.03 rad with the feet fixed (max 0.025)
+anybotics_anymal_c,stand_push,VACUOUS,CLEAN,18,18,
+anybotics_anymal_c,stand_tall,REFUSED,NONE,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0278 m; pitch=0.0, dz=0.013)"
+anybotics_anymal_c,step_in_place,CERTIFIED,CLEAN,12,12,
+berkeley_humanoid,body_roll,REFUSED,NONE,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0272 m; pitch=0.0, dz=0.000)"
+berkeley_humanoid,body_tilt,REFUSED,NONE,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0288 m; pitch=0.09184511329972944, dz=0.000)"
+berkeley_humanoid,body_yaw,REFUSED,NONE,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0314 m; pitch=0.0, dz=0.000)"
+berkeley_humanoid,com_shift,REFUSED,NONE,0,12,"construction failed: RuntimeError: cannot shift the COM along [0.71, 0.71] (support reach 0.000 m, kinematic reach 0.000 m)"
+berkeley_humanoid,crouch,REFUSED,NONE,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0352 m; pitch=0.0, dz=-0.034)"
+berkeley_humanoid,stand_on_slope,REFUSED,NONE,0,12,construction failed: RuntimeError: legs cannot roll the body 0.03 rad with the feet fixed (max 0.000)
+berkeley_humanoid,stand_push,FAIL,CLEAN,0,18,attitude dropped to up=-0.249 (< 0.85)
+berkeley_humanoid,stand_tall,FAIL,CLEAN,0,18,"posture held 0.00 s at the end (need 1.0; height err 0.094 m, attitude err 3.147 rad)"
+bitcraze_crazyflie_2,carry_payload,FAIL,NOT-COVERED,0,12,base 0.094 m from target
+bitcraze_crazyflie_2,fly_to,FAIL,NOT-COVERED,0,12,base 0.093 m from target
+bitcraze_crazyflie_2,hover,FAIL,NOT-COVERED,12,18,in tolerance 0.00 s at the end (need 2.0)
+bitcraze_crazyflie_2,hover_gust,FAIL,NOT-COVERED,0,12,in tolerance 0.00 s at the end (need 1.5)
+bitcraze_crazyflie_2,land,CERTIFIED,NOT-COVERED,12,12,
+bitcraze_crazyflie_2,orbit,FAIL,NOT-COVERED,0,12,visited 0/8 waypoints in order
+bitcraze_crazyflie_2,perch,CERTIFIED,NOT-COVERED,12,12,
+bitcraze_crazyflie_2,push_wall,FAIL,NOT-COVERED,0,6,"force in [0.010677676101503808, 0.0533884] N held 0.14 s (need 1.0)"
+bitcraze_crazyflie_2,track_point,FAIL,NOT-COVERED,0,12,tracking RMS 0.453 m (max 0.06)
+bitcraze_crazyflie_2,vertical_climb,CERTIFIED,NOT-COVERED,12,12,
+bitcraze_crazyflie_2,waypoints,FAIL,NOT-COVERED,0,12,visited 0/4 waypoints in order
+bitcraze_crazyflie_2,yaw_turn,FAIL,NOT-COVERED,4,12,heading off by 0.876 rad
+booster_t1,body_roll,FAIL,FAIL,10,18,"posture held 0.20 s at the end (need 1.0; height err 0.000 m, attitude err 0.005 rad)"
+booster_t1,body_tilt,FAIL,FAIL,10,18,"posture held 0.20 s at the end (need 1.0; height err 0.000 m, attitude err 0.006 rad)"
+booster_t1,body_yaw,FAIL,FAIL,0,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 0.077 rad)"
+booster_t1,com_shift,FAIL,FAIL,8,12,"COM held 0.00 s at the end (need 1.0; COM err 0.858 m, attitude err 2.800 rad)"
+booster_t1,crouch,FAIL,FAIL,10,18,"posture held 0.40 s at the end (need 1.0; height err 0.000 m, attitude err 0.017 rad)"
+booster_t1,stand_on_slope,FAIL,FAIL,0,12,feet slipped 0.0275 m
+booster_t1,stand_push,PARTIAL,FAIL,14,18,attitude dropped to up=-0.177 (< 0.85)
+booster_t1,stand_tall,REFUSED,NONE,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0457 m; pitch=0.0, dz=0.014)"
+boston_dynamics_spot,body_roll,VACUOUS,CLEAN,18,18,
+boston_dynamics_spot,body_tilt,CERTIFIED,CLEAN,18,18,
+boston_dynamics_spot,body_yaw,CERTIFIED,CLEAN,18,18,
+boston_dynamics_spot,com_shift,CERTIFIED,CLEAN,12,12,
+boston_dynamics_spot,crouch,CERTIFIED,CLEAN,18,18,
+boston_dynamics_spot,lift_foot,CERTIFIED,CLEAN,12,12,
+boston_dynamics_spot,stand_on_slope,CERTIFIED,CLEAN,12,12,
+boston_dynamics_spot,stand_push,VACUOUS,CLEAN,18,18,
+boston_dynamics_spot,stand_tall,CERTIFIED,CLEAN,18,18,
+boston_dynamics_spot,step_in_place,CERTIFIED,CLEAN,12,12,
+boston_dynamics_spot_arm,body_roll,VACUOUS,CLEAN,18,18,
+boston_dynamics_spot_arm,body_tilt,CERTIFIED,CLEAN,18,18,
+boston_dynamics_spot_arm,body_yaw,CERTIFIED,CLEAN,18,18,
+boston_dynamics_spot_arm,com_shift,PARTIAL,CLEAN,10,12,"COM held 0.88 s at the end (need 1.0; COM err 0.015 m, attitude err 0.008 rad)"
+boston_dynamics_spot_arm,crouch,CERTIFIED,CLEAN,18,18,
+boston_dynamics_spot_arm,hold_payload_legged,CERTIFIED,CLEAN,24,24,
+boston_dynamics_spot_arm,lift_foot,CERTIFIED,CLEAN,12,12,
+boston_dynamics_spot_arm,lift_hold_legged,CERTIFIED,CLEAN,24,24,
+boston_dynamics_spot_arm,pick_place_legged,PARTIAL,CLEAN,20,24,object 0.218 m from target (tol 0.03)
+boston_dynamics_spot_arm,press_legged,CERTIFIED,CLEAN,18,18,
+boston_dynamics_spot_arm,push_object_legged,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable push spot
+boston_dynamics_spot_arm,reach_legged,PARTIAL,CLEAN,16,18,effector error 0.0115 m (tol 0.01)
+boston_dynamics_spot_arm,slide_rail_legged,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable rail spot
+boston_dynamics_spot_arm,stack_legged,FAIL,CLEAN,9,18,top 0.221 m off the bottom's centre
+boston_dynamics_spot_arm,stand_on_slope,FAIL,CLEAN,8,12,level within 0.03 rad for 0.00 s at the end (need 1.0; tilt now 0.030 rad)
+boston_dynamics_spot_arm,stand_push,VACUOUS,CLEAN,18,18,
+boston_dynamics_spot_arm,stand_tall,CERTIFIED,CLEAN,18,18,
+boston_dynamics_spot_arm,step_in_place,CERTIFIED,CLEAN,12,12,
+boston_dynamics_spot_arm,trace_path_legged,FAIL,CLEAN,4,18,visited 2/5 waypoints in order
+boston_dynamics_spot_arm,track_target_legged,PARTIAL,CLEAN,14,18,tracking RMS 0.010 m (max 0.01)
+boston_dynamics_spot_arm,turn_lever_legged,CERTIFIED,CLEAN,18,18,
+boston_dynamics_spot_arm,wipe_legged,FAIL,CLEAN,0,18,slid 0.000 m under force in range (need 0.05)
+fourier_n1,body_roll,FAIL,CLEAN,6,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.7519 m; pitch=0.0, dz=0.000)"
+fourier_n1,body_tilt,CERTIFIED,THIN,18,18,
+fourier_n1,body_yaw,PARTIAL,THIN,16,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 0.071 rad)"
+fourier_n1,com_shift,PARTIAL,THIN,10,12,"COM held 0.00 s at the end (need 1.0; COM err 0.008 m, attitude err 0.087 rad)"
+fourier_n1,crouch,CERTIFIED,THIN,18,18,
+fourier_n1,stand_on_slope,REFUSED,THIN,0,12,construction failed: RuntimeError: legs cannot roll the body 0.03 rad with the feet fixed (max 0.034)
+fourier_n1,stand_push,VACUOUS,THIN,18,18,
+fourier_n1,stand_tall,REFUSED,NONE,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0485 m; pitch=0.0, dz=0.016)"
+franka_emika_panda,draw_line,FAIL,THIN,6,18,strayed 0.0063 m from the line (max 0.006)
+franka_emika_panda,hold_payload,CERTIFIED,THIN,24,24,
+franka_emika_panda,lift_hold,CERTIFIED,THIN,24,24,
+franka_emika_panda,pick_place,CERTIFIED,THIN,24,24,
+franka_emika_panda,press,CERTIFIED,THIN,18,18,
+franka_emika_panda,press_button,CERTIFIED,THIN,18,18,
+franka_emika_panda,push_object,FAIL,THIN,16,24,object 0.031 m from target (tol 0.03)
+franka_emika_panda,reach,CERTIFIED,THIN,18,18,
+franka_emika_panda,reach_around,FAIL,FAIL,0,18,effector error 0.0559 m (tol 0.01)
+franka_emika_panda,slide_rail,CERTIFIED,THIN,24,24,
+franka_emika_panda,sort,FAIL,THIN,12,24,object 0.052 m from target (tol 0.03)
+franka_emika_panda,stack,CERTIFIED,THIN,18,18,
+franka_emika_panda,stack_tower,FAIL,THIN,0,24,top 0.030 m off the bottom's centre
+franka_emika_panda,strike,CERTIFIED,THIN,24,24,
+franka_emika_panda,tap_sequence,CERTIFIED,THIN,18,18,
+franka_emika_panda,topple,CERTIFIED,FAIL,24,24,
+franka_emika_panda,trace_path,CERTIFIED,THIN,18,18,
+franka_emika_panda,track_target,CERTIFIED,THIN,18,18,
+franka_emika_panda,turn_lever,CERTIFIED,FAIL,18,18,
+franka_emika_panda,unstack,CERTIFIED,THIN,24,24,
+franka_emika_panda,wipe,CERTIFIED,THIN,18,18,
+franka_fr3,draw_line,FAIL,THIN,0,18,strayed 0.0081 m from the line (max 0.006)
+franka_fr3,press,CERTIFIED,THIN,18,18,
+franka_fr3,press_button,CERTIFIED,THIN,18,18,
+franka_fr3,push_object,FAIL,FAIL,0,24,object 0.070 m from target (tol 0.03)
+franka_fr3,reach,CERTIFIED,THIN,18,18,
+franka_fr3,reach_around,FAIL,FAIL,0,18,effector error 0.0436 m (tol 0.01)
+franka_fr3,slide_rail,CERTIFIED,FAIL,24,24,
+franka_fr3,strike,CERTIFIED,THIN,24,24,
+franka_fr3,tap_sequence,CERTIFIED,THIN,18,18,
+franka_fr3,topple,CERTIFIED,FAIL,24,24,
+franka_fr3,trace_path,CERTIFIED,THIN,18,18,
+franka_fr3,track_target,CERTIFIED,THIN,18,18,
+franka_fr3,turn_lever,CERTIFIED,THIN,18,18,
+franka_fr3,wipe,FAIL,THIN,0,18,slid 0.003 m under force in range (need 0.05)
+google_barkour_vb,body_roll,VACUOUS,CLEAN,18,18,
+google_barkour_vb,body_tilt,FAIL,CLEAN,6,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0098 m; pitch=0.09184511329972944, dz=0.000)"
+google_barkour_vb,body_yaw,REFUSED,NONE,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0230 m; pitch=0.0, dz=0.000)"
+google_barkour_vb,com_shift,REFUSED,NONE,0,12,"construction failed: RuntimeError: cannot shift the COM along [0.71, 0.71] (support reach 0.285 m, kinematic reach 0.004 m)"
+google_barkour_vb,crouch,REFUSED,NONE,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0131 m; pitch=0.0, dz=-0.040)"
+google_barkour_vb,lift_foot,REFUSED,CLEAN,0,12,lifted 0/1 feet clear for 1.0 s (best [0.0])
+google_barkour_vb,stand_on_slope,FAIL,CLEAN,0,12,feet slipped 0.0420 m
+google_barkour_vb,stand_push,VACUOUS,CLEAN,18,18,
+google_barkour_vb,stand_tall,FAIL,CLEAN,12,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0051 m; pitch=0.0, dz=0.012)"
+google_barkour_vb,step_in_place,REFUSED,CLEAN,0,12,"lifted 0/4 feet clear for 0.3 s (best [0.0, 0.0, 0.0, 0.0])"
+google_robot,draw_line,FAIL,CLEAN,0,18,drew 0.00 of the line in contact (need 0.8)
+google_robot,hold_payload,FAIL,FAIL,0,24,held 0.00 s at the end (need 2.0 s)
+google_robot,lift_hold,FAIL,FAIL,0,24,held 0.00 s at the end (need 1.0 s)
+google_robot,pick_place,REFUSED,FAIL,0,24,construction failed: RuntimeError: no reachable place spot
+google_robot,press,FAIL,FAIL,0,18,"force in [1.0370844934952799, 200] N held 0.82 s (need 1.0)"
+google_robot,press_button,FAIL,FAIL,0,18,button travelled 0.0020 m (need 0.006)
+google_robot,push_object,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable push spot
+google_robot,reach,FAIL,CLEAN,0,18,effector error 0.0809 m (tol 0.01)
+google_robot,reach_around,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable target behind a wall
+google_robot,slide_rail,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable rail spot
+google_robot,sort,FAIL,FAIL,0,24,object 0.880 m from target (tol 0.03)
+google_robot,stack,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable place spot
+google_robot,stack_tower,FAIL,FAIL,0,24,top 0.609 m off the bottom's centre
+google_robot,strike,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable strike spot
+google_robot,tap_sequence,REFUSED,FAIL,0,18,construction failed: RuntimeError: found 3 of 4 reachable spots
+google_robot,topple,FAIL,FAIL,8,24,object tilted 0.0 deg (need 60)
+google_robot,trace_path,FAIL,CLEAN,0,18,visited 0/5 waypoints in order
+google_robot,track_target,FAIL,CLEAN,0,18,tracking RMS 0.062 m (max 0.01)
+google_robot,turn_lever,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable lever spot
+google_robot,unstack,FAIL,FAIL,0,24,object 0.581 m from target (tol 0.03)
+google_robot,wipe,FAIL,THIN,0,18,slid 0.010 m under force in range (need 0.05)
+hello_robot_stretch_3,climb_ramp,FAIL,FAIL,0,6,base 0.632 m from target
+hello_robot_stretch_3,dock,FAIL,FAIL,0,12,never touched the dock
+hello_robot_stretch_3,draw_line,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable drawing spot
+hello_robot_stretch_3,drive_path,FAIL,FAIL,0,12,visited 0/4 waypoints in order
+hello_robot_stretch_3,drive_to,FAIL,FAIL,0,12,base 0.741 m from target
+hello_robot_stretch_3,follow_line,FAIL,FAIL,0,6,left the corridor by 0.097 m (half width 0.05)
+hello_robot_stretch_3,hold_payload,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable spot to lift a payload to the hold height
+hello_robot_stretch_3,lift_hold,REFUSED,NONE,0,24,construction failed: RuntimeError: no top-down reachable spot for the object
+hello_robot_stretch_3,park,FAIL,FAIL,0,12,base 0.255 m from the target
+hello_robot_stretch_3,pick_place,REFUSED,NONE,0,24,construction failed: RuntimeError: no top-down reachable spot for the object
+hello_robot_stretch_3,press,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable press spot
+hello_robot_stretch_3,press_button,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable button spot
+hello_robot_stretch_3,push_object,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable push spot
+hello_robot_stretch_3,push_with_base,FAIL,FAIL,0,18,object 0.329 m from target (tol 0.06)
+hello_robot_stretch_3,reach,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable reach target found from the derived envelope
+hello_robot_stretch_3,reach_around,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable target behind a wall
+hello_robot_stretch_3,slide_rail,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable rail spot
+hello_robot_stretch_3,sort,REFUSED,NONE,0,24,construction failed: RuntimeError: found 0 of 4 reachable spots
+hello_robot_stretch_3,stack,REFUSED,NONE,0,18,construction failed: RuntimeError: no top-down reachable spot for the object
+hello_robot_stretch_3,stack_tower,REFUSED,NONE,0,24,construction failed: RuntimeError: found 0 of 3 reachable spots
+hello_robot_stretch_3,strike,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable strike spot
+hello_robot_stretch_3,tap_sequence,REFUSED,NONE,0,18,construction failed: RuntimeError: found 0 of 4 reachable spots
+hello_robot_stretch_3,topple,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable topple spot
+hello_robot_stretch_3,trace_path,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable square near the start pose
+hello_robot_stretch_3,track_target,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable tracking circle near the start pose
+hello_robot_stretch_3,turn_in_place,FAIL,FAIL,0,6,base drifted 0.121 m
+hello_robot_stretch_3,turn_lever,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable lever spot
+hello_robot_stretch_3,unstack,REFUSED,NONE,0,24,construction failed: RuntimeError: found 0 of 2 reachable spots
+hello_robot_stretch_3,wipe,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable wipe spot
+kinova_gen3,draw_line,FAIL,CLEAN,0,18,slid 0.007 m under force in range (need 0.0822689123151217)
+kinova_gen3,press,CERTIFIED,CLEAN,18,18,
+kinova_gen3,press_button,CERTIFIED,CLEAN,18,18,
+kinova_gen3,push_object,FAIL,CLEAN,0,24,object 0.068 m from target (tol 0.03)
+kinova_gen3,reach,CERTIFIED,CLEAN,18,18,
+kinova_gen3,reach_around,FAIL,CLEAN,12,18,robot geoms [16] touched the world at t=2.752
+kinova_gen3,slide_rail,CERTIFIED,CLEAN,24,24,
+kinova_gen3,strike,CERTIFIED,CLEAN,24,24,
+kinova_gen3,tap_sequence,CERTIFIED,CLEAN,18,18,
+kinova_gen3,topple,CERTIFIED,CLEAN,24,24,
+kinova_gen3,trace_path,CERTIFIED,CLEAN,18,18,
+kinova_gen3,track_target,CERTIFIED,CLEAN,18,18,
+kinova_gen3,turn_lever,CERTIFIED,CLEAN,18,18,
+kinova_gen3,wipe,FAIL,CLEAN,0,18,slid 0.000 m under force in range (need 0.05)
+kuka_iiwa_14,draw_line,FAIL,CLEAN,0,18,strayed 0.0064 m from the line (max 0.006)
+kuka_iiwa_14,press,CERTIFIED,CLEAN,18,18,
+kuka_iiwa_14,press_button,CERTIFIED,CLEAN,18,18,
+kuka_iiwa_14,push_object,FAIL,CLEAN,0,24,object 0.036 m from target (tol 0.03)
+kuka_iiwa_14,reach,CERTIFIED,CLEAN,18,18,
+kuka_iiwa_14,reach_around,FAIL,CLEAN,0,18,effector error 0.0471 m (tol 0.01)
+kuka_iiwa_14,slide_rail,CERTIFIED,CLEAN,24,24,
+kuka_iiwa_14,strike,FAIL,CLEAN,16,24,peak speed in the cone 0.196 m/s (need 0.3582680642947369)
+kuka_iiwa_14,tap_sequence,CERTIFIED,CLEAN,18,18,
+kuka_iiwa_14,topple,CERTIFIED,CLEAN,24,24,
+kuka_iiwa_14,trace_path,CERTIFIED,CLEAN,18,18,
+kuka_iiwa_14,track_target,FAIL,CLEAN,6,18,tracking RMS 0.011 m (max 0.01)
+kuka_iiwa_14,turn_lever,CERTIFIED,CLEAN,18,18,
+kuka_iiwa_14,wipe,FAIL,CLEAN,0,18,slid 0.011 m under force in range (need 0.05)
+leap_hand_right,finger_press,CERTIFIED,NOT-COVERED,6,6,
+leap_hand_right,finger_reach,CERTIFIED,NOT-COVERED,6,6,
+leap_hand_right,reach,FAIL,NOT-COVERED,0,18,not settled (|qvel| 1.372)
+leap_hand_right,reach_around,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable target behind a wall
+leap_hand_right,trace_path,FAIL,NOT-COVERED,12,18,construction failed: RuntimeError: no reachable square near the start pose
+leap_hand_right,track_target,REFUSED,NOT-COVERED,0,18,tipped (up -1.000)
+ms_human_700_locomotion,body_roll,REFUSED,NONE,0,18,construction failed: RuntimeError: no joint-driven torque/position/velocity actuators (muscle- or tendon-driven body): stance control not supported
+ms_human_700_locomotion,body_tilt,REFUSED,NONE,0,18,construction failed: RuntimeError: no joint-driven torque/position/velocity actuators (muscle- or tendon-driven body): stance control not supported
+ms_human_700_locomotion,body_yaw,REFUSED,NONE,0,18,construction failed: RuntimeError: no joint-driven torque/position/velocity actuators (muscle- or tendon-driven body): stance control not supported
+ms_human_700_locomotion,com_shift,REFUSED,NONE,0,12,construction failed: RuntimeError: no joint-driven torque/position/velocity actuators (muscle- or tendon-driven body): stance control not supported
+ms_human_700_locomotion,crouch,REFUSED,NONE,0,18,construction failed: RuntimeError: no joint-driven torque/position/velocity actuators (muscle- or tendon-driven body): stance control not supported
+ms_human_700_locomotion,lift_foot,REFUSED,NONE,0,12,construction failed: RuntimeError: no joint-driven torque/position/velocity actuators (muscle- or tendon-driven body): stance control not supported
+ms_human_700_locomotion,stand_on_slope,REFUSED,NONE,0,12,construction failed: RuntimeError: no joint-driven torque/position/velocity actuators (muscle- or tendon-driven body): stance control not supported
+ms_human_700_locomotion,stand_push,REFUSED,NONE,0,18,construction failed: RuntimeError: no joint-driven torque/position/velocity actuators (muscle- or tendon-driven body): stance control not supported
+ms_human_700_locomotion,stand_tall,REFUSED,NONE,0,18,construction failed: RuntimeError: no joint-driven torque/position/velocity actuators (muscle- or tendon-driven body): stance control not supported
+ms_human_700_locomotion,step_in_place,REFUSED,NONE,0,12,construction failed: RuntimeError: no joint-driven torque/position/velocity actuators (muscle- or tendon-driven body): stance control not supported
+pal_talos,body_roll,FAIL,FAIL,4,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 1.605 rad)"
+pal_talos,body_tilt,PARTIAL,FAIL,12,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 1.545 rad)"
+pal_talos,body_yaw,FAIL,FAIL,0,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 0.077 rad)"
+pal_talos,com_shift,PARTIAL,FAIL,9,12,"COM held 0.00 s at the end (need 1.0; COM err 0.467 m, attitude err 1.971 rad)"
+pal_talos,crouch,FAIL,FAIL,8,18,"posture held 0.00 s at the end (need 1.0; height err 0.636 m, attitude err 2.691 rad)"
+pal_talos,hold_payload_legged,FAIL,FAIL,0,24,held 0.00 s at the end (need 2.0 s)
+pal_talos,lift_hold_legged,FAIL,FAIL,0,24,held 0.00 s at the end (need 1.0 s)
+pal_talos,pick_place_legged,FAIL,FAIL,0,24,object 0.148 m from target (tol 0.03)
+pal_talos,press_legged,FAIL,FAIL,0,18,"force in [4.860220635610794, 200] N held 0.00 s (need 1.0)"
+pal_talos,push_object_legged,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable push spot
+pal_talos,reach_legged,FAIL,FAIL,0,18,effector error 0.0280 m (tol 0.01)
+pal_talos,slide_rail_legged,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable rail spot
+pal_talos,stack_legged,FAIL,FAIL,0,18,top 0.176 m off the bottom's centre
+pal_talos,stand_on_slope,FAIL,FAIL,2,12,level within 0.03 rad for 0.00 s at the end (need 1.0; tilt now 1.652 rad)
+pal_talos,stand_push,FAIL,FAIL,8,18,attitude dropped to up=-0.097 (< 0.85)
+pal_talos,stand_tall,REFUSED,NONE,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0220 m; pitch=0.0, dz=0.023)"
+pal_talos,trace_path_legged,FAIL,FAIL,0,18,visited 0/5 waypoints in order
+pal_talos,track_target_legged,FAIL,FAIL,0,18,tracking RMS 0.584 m (max 0.01)
+pal_talos,turn_lever_legged,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable lever spot
+pal_talos,wipe_legged,FAIL,FAIL,0,18,slid 0.000 m under force in range (need 0.05)
+pal_tiago,climb_ramp,FAIL,THIN,4,6,base 0.054 m from target
+pal_tiago,dock,FAIL,THIN,0,12,never touched the dock
+pal_tiago,draw_line,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable drawing spot
+pal_tiago,drive_path,CERTIFIED,FAIL,12,12,
+pal_tiago,drive_to,CERTIFIED,FAIL,12,12,
+pal_tiago,follow_line,CERTIFIED,FAIL,6,6,
+pal_tiago,hold_payload,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable spot to lift a payload to the hold height
+pal_tiago,lift_hold,REFUSED,NONE,0,24,construction failed: RuntimeError: no top-down reachable spot for the object
+pal_tiago,park,CERTIFIED,FAIL,12,12,
+pal_tiago,pick_place,REFUSED,NONE,0,24,construction failed: RuntimeError: no top-down reachable spot for the object
+pal_tiago,press,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable press spot
+pal_tiago,press_button,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable button spot
+pal_tiago,push_object,FAIL,FAIL,0,24,object 0.095 m from target (tol 0.03)
+pal_tiago,push_with_base,FAIL,THIN,0,18,object 0.489 m from target (tol 0.06)
+pal_tiago,reach,FAIL,THIN,1,18,not settled (|qvel| 0.176)
+pal_tiago,reach_around,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable target behind a wall
+pal_tiago,slide_rail,FAIL,FAIL,0,24,slid -0.011 m (need 0.06638427989617042)
+pal_tiago,sort,REFUSED,NONE,0,24,construction failed: RuntimeError: found 0 of 4 reachable spots
+pal_tiago,stack,REFUSED,NONE,0,18,construction failed: RuntimeError: no top-down reachable spot for the object
+pal_tiago,stack_tower,REFUSED,NONE,0,24,construction failed: RuntimeError: found 0 of 3 reachable spots
+pal_tiago,strike,FAIL,FAIL,0,24,peak speed in the cone 0.000 m/s (need 0.32496775312305826)
+pal_tiago,tap_sequence,REFUSED,NONE,0,18,construction failed: RuntimeError: found 0 of 4 reachable spots
+pal_tiago,topple,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable topple spot
+pal_tiago,trace_path,FAIL,FAIL,0,18,visited 2/5 waypoints in order
+pal_tiago,track_target,CERTIFIED,THIN,18,18,
+pal_tiago,turn_in_place,CERTIFIED,THIN,6,6,
+pal_tiago,turn_lever,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable lever spot
+pal_tiago,unstack,REFUSED,NONE,0,24,construction failed: RuntimeError: found 0 of 2 reachable spots
+pal_tiago,wipe,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable wipe spot
+pal_tiago_dual,climb_ramp,FAIL,FAIL,0,6,base 1.045 m from target
+pal_tiago_dual,dock,FAIL,FAIL,0,12,never touched the dock
+pal_tiago_dual,draw_line,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable drawing spot
+pal_tiago_dual,drive_path,FAIL,FAIL,0,12,visited 1/4 waypoints in order
+pal_tiago_dual,drive_to,FAIL,FAIL,0,12,base 0.171 m from target
+pal_tiago_dual,follow_line,FAIL,FAIL,0,6,ended 1.229 m from the line's end
+pal_tiago_dual,hold_payload,FAIL,FAIL,0,24,held 0.00 s at the end (need 2.0 s)
+pal_tiago_dual,lift_hold,FAIL,FAIL,0,24,held 0.00 s at the end (need 1.0 s)
+pal_tiago_dual,park,FAIL,FAIL,0,12,base 0.204 m from the target
+pal_tiago_dual,pick_place,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable place spot
+pal_tiago_dual,press,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable press spot
+pal_tiago_dual,press_button,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable button spot
+pal_tiago_dual,push_object,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable push spot
+pal_tiago_dual,push_with_base,FAIL,FAIL,0,18,object 0.489 m from target (tol 0.06)
+pal_tiago_dual,reach,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable reach target found from the derived envelope
+pal_tiago_dual,reach_around,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable target behind a wall
+pal_tiago_dual,slide_rail,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable rail spot
+pal_tiago_dual,sort,REFUSED,NONE,0,24,construction failed: RuntimeError: found 1 of 4 reachable spots
+pal_tiago_dual,stack,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable place spot
+pal_tiago_dual,stack_tower,REFUSED,NONE,0,24,construction failed: RuntimeError: found 1 of 3 reachable spots
+pal_tiago_dual,strike,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable strike spot
+pal_tiago_dual,tap_sequence,REFUSED,NONE,0,18,construction failed: RuntimeError: found 1 of 4 reachable spots
+pal_tiago_dual,topple,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable topple spot
+pal_tiago_dual,trace_path,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable square near the start pose
+pal_tiago_dual,track_target,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable tracking circle near the start pose
+pal_tiago_dual,turn_in_place,FAIL,FAIL,0,6,heading off by 1.087 rad
+pal_tiago_dual,turn_lever,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable lever spot
+pal_tiago_dual,unstack,REFUSED,NONE,0,24,construction failed: RuntimeError: found 1 of 2 reachable spots
+pal_tiago_dual,wipe,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable wipe spot
+rainbow_robotics_rby1,climb_ramp,FAIL,FAIL,0,6,base 1.000 m from target
+rainbow_robotics_rby1,dock,FAIL,FAIL,0,12,never touched the dock
+rainbow_robotics_rby1,draw_line,FAIL,FAIL,0,18,drew 0.00 of the line in contact (need 0.8)
+rainbow_robotics_rby1,drive_path,FAIL,FAIL,0,12,visited 1/4 waypoints in order
+rainbow_robotics_rby1,drive_to,FAIL,FAIL,0,12,base 0.586 m from target
+rainbow_robotics_rby1,follow_line,FAIL,FAIL,0,6,left the corridor by 0.066 m (half width 0.05)
+rainbow_robotics_rby1,hold_payload,FAIL,FAIL,0,24,held 0.00 s at the end (need 2.0 s)
+rainbow_robotics_rby1,lift_hold,FAIL,FAIL,0,24,held 0.00 s at the end (need 1.0 s)
+rainbow_robotics_rby1,park,FAIL,FAIL,0,12,base 0.604 m from the target
+rainbow_robotics_rby1,pick_place,FAIL,FAIL,0,24,object 0.261 m from target (tol 0.03)
+rainbow_robotics_rby1,press,FAIL,FAIL,0,18,"force in [1.0370844934952799, 200] N held 0.00 s (need 1.0)"
+rainbow_robotics_rby1,press_button,FAIL,FAIL,0,18,button travelled 0.0020 m (need 0.006)
+rainbow_robotics_rby1,push_object,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable push spot
+rainbow_robotics_rby1,push_with_base,FAIL,FAIL,0,18,object 0.312 m from target (tol 0.06)
+rainbow_robotics_rby1,reach,FAIL,FAIL,0,18,effector error 0.3392 m (tol 0.01)
+rainbow_robotics_rby1,reach_around,FAIL,FAIL,0,18,effector error 0.1946 m (tol 0.01)
+rainbow_robotics_rby1,slide_rail,FAIL,FAIL,0,24,"robot geoms [54, 56, 59, 67, 69] touched the world at t=0.961"
+rainbow_robotics_rby1,sort,FAIL,FAIL,0,24,object 0.370 m from target (tol 0.03)
+rainbow_robotics_rby1,stack,FAIL,FAIL,0,18,top 0.261 m off the bottom's centre
+rainbow_robotics_rby1,stack_tower,FAIL,FAIL,0,24,top 0.913 m off the bottom's centre
+rainbow_robotics_rby1,strike,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable strike spot
+rainbow_robotics_rby1,tap_sequence,FAIL,FAIL,0,18,struck 0/4 targets in order
+rainbow_robotics_rby1,topple,CERTIFIED,FAIL,24,24,
+rainbow_robotics_rby1,trace_path,FAIL,FAIL,0,18,visited 0/5 waypoints in order
+rainbow_robotics_rby1,track_target,FAIL,FAIL,0,18,tracking RMS 0.276 m (max 0.01)
+rainbow_robotics_rby1,turn_in_place,FAIL,FAIL,1,6,heading off by 0.562 rad
+rainbow_robotics_rby1,turn_lever,FAIL,FAIL,0,18,rotated -2.504 rad (need 0.3849218402144161)
+rainbow_robotics_rby1,unstack,FAIL,FAIL,0,24,object 1.208 m from target (tol 0.03)
+rainbow_robotics_rby1,wipe,FAIL,FAIL,0,18,slid 0.000 m under force in range (need 0.05)
+rethink_robotics_sawyer,draw_line,FAIL,THIN,0,18,slid 0.000 m under force in range (need 0.0822689123151217)
+rethink_robotics_sawyer,press,CERTIFIED,THIN,18,18,
+rethink_robotics_sawyer,press_button,FAIL,THIN,0,18,button travelled 0.0036 m (need 0.006)
+rethink_robotics_sawyer,push_object,FAIL,THIN,0,24,object 0.049 m from target (tol 0.03)
+rethink_robotics_sawyer,reach,FAIL,THIN,6,18,effector error 0.0692 m (tol 0.01)
+rethink_robotics_sawyer,reach_around,FAIL,FAIL,0,18,effector error 0.0466 m (tol 0.01)
+rethink_robotics_sawyer,slide_rail,CERTIFIED,THIN,24,24,
+rethink_robotics_sawyer,strike,CERTIFIED,FAIL,24,24,
+rethink_robotics_sawyer,tap_sequence,CERTIFIED,FAIL,18,18,
+rethink_robotics_sawyer,topple,CERTIFIED,THIN,24,24,
+rethink_robotics_sawyer,trace_path,CERTIFIED,THIN,18,18,
+rethink_robotics_sawyer,track_target,FAIL,THIN,0,18,tracking RMS 0.019 m (max 0.01)
+rethink_robotics_sawyer,turn_lever,CERTIFIED,THIN,18,18,
+rethink_robotics_sawyer,wipe,FAIL,THIN,0,18,slid 0.001 m under force in range (need 0.05)
+robot_soccer_kit,climb_ramp,REFUSED,NONE,0,6,"construction failed: ValueError: wheels ['wheel1_speed', 'wheel2_speed', 'wheel3_speed'] do not share a spin-axis direction (omni/steered base): differential drive not supported"
+robot_soccer_kit,dock,REFUSED,NONE,0,12,"construction failed: ValueError: wheels ['wheel1_speed', 'wheel2_speed', 'wheel3_speed'] do not share a spin-axis direction (omni/steered base): differential drive not supported"
+robot_soccer_kit,drive_path,REFUSED,NONE,0,12,"construction failed: ValueError: wheels ['wheel1_speed', 'wheel2_speed', 'wheel3_speed'] do not share a spin-axis direction (omni/steered base): differential drive not supported"
+robot_soccer_kit,drive_to,REFUSED,NONE,0,12,"construction failed: ValueError: wheels ['wheel1_speed', 'wheel2_speed', 'wheel3_speed'] do not share a spin-axis direction (omni/steered base): differential drive not supported"
+robot_soccer_kit,follow_line,REFUSED,NONE,0,6,"construction failed: ValueError: wheels ['wheel1_speed', 'wheel2_speed', 'wheel3_speed'] do not share a spin-axis direction (omni/steered base): differential drive not supported"
+robot_soccer_kit,park,REFUSED,NONE,0,12,"construction failed: ValueError: wheels ['wheel1_speed', 'wheel2_speed', 'wheel3_speed'] do not share a spin-axis direction (omni/steered base): differential drive not supported"
+robot_soccer_kit,push_with_base,REFUSED,NONE,0,18,"construction failed: ValueError: wheels ['wheel1_speed', 'wheel2_speed', 'wheel3_speed'] do not share a spin-axis direction (omni/steered base): differential drive not supported"
+robot_soccer_kit,turn_in_place,REFUSED,NONE,0,6,"construction failed: ValueError: wheels ['wheel1_speed', 'wheel2_speed', 'wheel3_speed'] do not share a spin-axis direction (omni/steered base): differential drive not supported"
+robotis_op3,body_roll,FAIL,CLEAN,12,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 0.034 rad)"
+robotis_op3,body_tilt,CERTIFIED,CLEAN,18,18,
+robotis_op3,body_yaw,FAIL,CLEAN,0,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 0.062 rad)"
+robotis_op3,com_shift,CERTIFIED,CLEAN,12,12,
+robotis_op3,crouch,CERTIFIED,CLEAN,18,18,
+robotis_op3,stand_on_slope,FAIL,CLEAN,0,12,level within 0.03 rad for 0.00 s at the end (need 1.0; tilt now 0.044 rad)
+robotis_op3,stand_push,VACUOUS,CLEAN,18,18,
+robotis_op3,stand_tall,REFUSED,NONE,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0064 m; pitch=0.0, dz=0.007)"
+shadow_dexee,finger_press,REFUSED,NONE,0,6,construction failed: RuntimeError: finger index: no collision-free contact pose min_move from the start
+shadow_dexee,finger_reach,FAIL,NOT-COVERED,0,6,"tips within 0.005 m for 0.00 s (need 0.5); errors {'thumb': 0.0389, 'index': 0.0641, 'middle': 0.039}"
+shadow_dexee,reach,PARTIAL,NOT-COVERED,16,18,effector error 0.0199 m (tol 0.01)
+shadow_dexee,reach_around,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable target behind a wall
+shadow_dexee,trace_path,FAIL,NOT-COVERED,12,18,construction failed: RuntimeError: no reachable square near the start pose
+shadow_dexee,track_target,FAIL,NOT-COVERED,12,18,construction failed: RuntimeError: no reachable tracking circle near the start pose
+shadow_hand_right,finger_press,REFUSED,CLEAN,0,6,construction failed: RuntimeError: the pad intersects the finger near its start
+shadow_hand_right,finger_reach,FAIL,CLEAN,0,6,"tips within 0.005 m for 0.00 s (need 0.5); errors {'thumb': 0.0009, 'index': 0.06, 'middle': 0.0536, 'ring': 0.0681, 'little': 0.0492}"
+shadow_hand_right,reach,REFUSED,CLEAN,0,18,construction failed: RuntimeError: no reachable reach target found from the derived envelope
+shadow_hand_right,reach_around,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable target behind a wall
+shadow_hand_right,trace_path,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable square near the start pose
+shadow_hand_right,track_target,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable tracking circle near the start pose
+skydio_x2,carry_payload,CERTIFIED,NOT-COVERED,12,12,
+skydio_x2,fly_to,CERTIFIED,NOT-COVERED,12,12,
+skydio_x2,hover,CERTIFIED,NOT-COVERED,18,18,
+skydio_x2,hover_gust,CERTIFIED,NOT-COVERED,12,12,
+skydio_x2,land,CERTIFIED,NOT-COVERED,12,12,
+skydio_x2,orbit,FAIL,NOT-COVERED,0,12,visited 2/8 waypoints in order
+skydio_x2,perch,CERTIFIED,NOT-COVERED,12,12,
+skydio_x2,push_wall,CERTIFIED,NOT-COVERED,6,6,
+skydio_x2,track_point,FAIL,NOT-COVERED,8,12,tracking RMS 0.072 m (max 0.06)
+skydio_x2,vertical_climb,CERTIFIED,NOT-COVERED,12,12,
+skydio_x2,waypoints,CERTIFIED,NOT-COVERED,12,12,
+skydio_x2,yaw_turn,CERTIFIED,NOT-COVERED,12,12,
+stanford_tidybot,deliver,FAIL,FAIL,2,24,object 0.092 m from target (tol 0.03)
+stanford_tidybot,draw_line,FAIL,CLEAN,0,18,strayed 0.0065 m from the line (max 0.006)
+stanford_tidybot,fetch,FAIL,FAIL,0,24,object 0.483 m from target (tol 0.03)
+stanford_tidybot,glide_dock,FAIL,CLEAN,0,6,never touched the dock
+stanford_tidybot,glide_park,CERTIFIED,CLEAN,12,12,
+stanford_tidybot,glide_path,CERTIFIED,CLEAN,12,12,
+stanford_tidybot,glide_push,FAIL,CLEAN,0,18,object 0.366 m from target (tol 0.05)
+stanford_tidybot,glide_to,CERTIFIED,CLEAN,12,12,
+stanford_tidybot,glide_turn,CERTIFIED,CLEAN,6,6,
+stanford_tidybot,hold_payload,CERTIFIED,CLEAN,24,24,
+stanford_tidybot,lift_hold,CERTIFIED,CLEAN,24,24,
+stanford_tidybot,mm_pick_place,PARTIAL,CLEAN,22,24,base drifted 0.0164 m (max 0.01)
+stanford_tidybot,mm_press_button,FAIL,FAIL,12,18,button travelled 0.0011 m (need 0.006)
+stanford_tidybot,mm_reach,PARTIAL,CLEAN,16,18,base drifted 0.0164 m (max 0.01)
+stanford_tidybot,pick_place,CERTIFIED,CLEAN,24,24,
+stanford_tidybot,press,FAIL,CLEAN,0,18,"force in [1.0370844934952799, 200] N held 0.40 s (need 1.0)"
+stanford_tidybot,press_button,CERTIFIED,CLEAN,18,18,
+stanford_tidybot,push_object,PARTIAL,FAIL,18,24,object 0.035 m from target (tol 0.03)
+stanford_tidybot,reach,CERTIFIED,CLEAN,18,18,
+stanford_tidybot,reach_around,FAIL,CLEAN,11,18,"robot geoms [26, 28] touched the world at t=2.952"
+stanford_tidybot,reach_while_moving,CERTIFIED,CLEAN,18,18,
+stanford_tidybot,slide_rail,FAIL,FAIL,0,24,"robot geoms [37, 49] touched the world at t=1.881"
+stanford_tidybot,sort,CERTIFIED,CLEAN,24,24,
+stanford_tidybot,stack,CERTIFIED,CLEAN,18,18,
+stanford_tidybot,stack_tower,CERTIFIED,CLEAN,24,24,
+stanford_tidybot,strike,FAIL,FAIL,0,24,peak speed in the cone 0.000 m/s (need 0.32496775312305826)
+stanford_tidybot,tap_sequence,CERTIFIED,FAIL,18,18,
+stanford_tidybot,topple,CERTIFIED,CLEAN,24,24,
+stanford_tidybot,trace_path,CERTIFIED,CLEAN,18,18,
+stanford_tidybot,track_target,CERTIFIED,CLEAN,18,18,
+stanford_tidybot,turn_lever,CERTIFIED,CLEAN,18,18,
+stanford_tidybot,unstack,FAIL,CLEAN,0,24,object height off by 0.042 m (not resting on the target surface)
+stanford_tidybot,wipe,FAIL,CLEAN,0,18,slid 0.002 m under force in range (need 0.05)
+toddlerbot_2xc,body_roll,FAIL,CLEAN,0,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 0.036 rad)"
+toddlerbot_2xc,body_tilt,FAIL,CLEAN,0,18,"posture held 0.38 s at the end (need 1.0; height err 0.000 m, attitude err 0.029 rad)"
+toddlerbot_2xc,body_yaw,FAIL,CLEAN,2,18,"posture held 0.63 s at the end (need 1.0; height err 0.000 m, attitude err 0.028 rad)"
+toddlerbot_2xc,com_shift,VACUOUS,CLEAN,12,12,
+toddlerbot_2xc,crouch,PARTIAL,CLEAN,13,18,"posture held 0.00 s at the end (need 1.0; height err 0.007 m, attitude err 0.054 rad)"
+toddlerbot_2xc,stand_on_slope,FAIL,CLEAN,0,12,level within 0.03 rad for 0.00 s at the end (need 1.0; tilt now 0.167 rad)
+toddlerbot_2xc,stand_push,FAIL,CLEAN,6,18,attitude dropped to up=-0.068 (< 0.85)
+toddlerbot_2xc,stand_tall,REFUSED,CLEAN,0,18,"posture held 0.00 s at the end (need 1.0; height err 0.210 m, attitude err 3.012 rad)"
+toy_arm,draw_line,FAIL,CLEAN,0,18,strayed 0.0089 m from the line (max 0.006)
+toy_arm,hold_payload,CERTIFIED,CLEAN,24,24,
+toy_arm,lift_hold,CERTIFIED,CLEAN,24,24,
+toy_arm,pick_place,CERTIFIED,CLEAN,24,24,
+toy_arm,press,CERTIFIED,CLEAN,18,18,
+toy_arm,press_button,CERTIFIED,CLEAN,18,18,
+toy_arm,push_object,CERTIFIED,CLEAN,24,24,
+toy_arm,reach,CERTIFIED,CLEAN,18,18,
+toy_arm,reach_around,CERTIFIED,CLEAN,18,18,
+toy_arm,slide_rail,CERTIFIED,CLEAN,24,24,
+toy_arm,sort,CERTIFIED,CLEAN,24,24,
+toy_arm,stack,CERTIFIED,CLEAN,18,18,
+toy_arm,stack_tower,CERTIFIED,CLEAN,24,24,
+toy_arm,strike,CERTIFIED,CLEAN,24,24,
+toy_arm,tap_sequence,CERTIFIED,CLEAN,18,18,
+toy_arm,topple,CERTIFIED,CLEAN,24,24,
+toy_arm,trace_path,CERTIFIED,CLEAN,18,18,
+toy_arm,track_target,CERTIFIED,CLEAN,18,18,
+toy_arm,turn_lever,CERTIFIED,CLEAN,18,18,
+toy_arm,unstack,FAIL,CLEAN,0,24,object height off by 0.042 m (not resting on the target surface)
+toy_arm,wipe,CERTIFIED,CLEAN,18,18,
+toy_diffdrive,climb_ramp,CERTIFIED,FAIL,6,6,
+toy_diffdrive,dock,CERTIFIED,FAIL,12,12,
+toy_diffdrive,drive_path,CERTIFIED,FAIL,12,12,
+toy_diffdrive,drive_to,CERTIFIED,FAIL,12,12,
+toy_diffdrive,follow_line,CERTIFIED,FAIL,6,6,
+toy_diffdrive,park,CERTIFIED,FAIL,12,12,
+toy_diffdrive,push_with_base,PARTIAL,FAIL,13,18,object 0.131 m from target (tol 0.06)
+toy_diffdrive,turn_in_place,FAIL,FAIL,4,6,base drifted 0.054 m
+toy_dual_arm,draw_line,FAIL,CLEAN,0,18,strayed 0.0088 m from the line (max 0.006)
+toy_dual_arm,hold_payload,CERTIFIED,CLEAN,24,24,
+toy_dual_arm,hold_payload_dual,CERTIFIED,CLEAN,24,24,
+toy_dual_arm,lift_hold,CERTIFIED,CLEAN,24,24,
+toy_dual_arm,lift_hold_dual,CERTIFIED,CLEAN,24,24,
+toy_dual_arm,pick_place,CERTIFIED,CLEAN,24,24,
+toy_dual_arm,pick_place_dual,CERTIFIED,CLEAN,24,24,
+toy_dual_arm,press,CERTIFIED,CLEAN,18,18,
+toy_dual_arm,press_button,CERTIFIED,CLEAN,18,18,
+toy_dual_arm,press_dual,CERTIFIED,CLEAN,18,18,
+toy_dual_arm,push_object,CERTIFIED,CLEAN,24,24,
+toy_dual_arm,push_object_dual,CERTIFIED,CLEAN,24,24,
+toy_dual_arm,reach,CERTIFIED,CLEAN,18,18,
+toy_dual_arm,reach_around,CERTIFIED,CLEAN,18,18,
+toy_dual_arm,reach_dual,CERTIFIED,CLEAN,18,18,
+toy_dual_arm,slide_rail,CERTIFIED,CLEAN,24,24,
+toy_dual_arm,slide_rail_dual,CERTIFIED,CLEAN,24,24,
+toy_dual_arm,sort,CERTIFIED,CLEAN,24,24,
+toy_dual_arm,stack,CERTIFIED,CLEAN,18,18,
+toy_dual_arm,stack_dual,PARTIAL,CLEAN,14,18,top 0.036 m off the bottom's centre
+toy_dual_arm,stack_tower,CERTIFIED,CLEAN,24,24,
+toy_dual_arm,strike,CERTIFIED,CLEAN,24,24,
+toy_dual_arm,tap_sequence,CERTIFIED,CLEAN,18,18,
+toy_dual_arm,topple,CERTIFIED,CLEAN,24,24,
+toy_dual_arm,trace_path,CERTIFIED,CLEAN,18,18,
+toy_dual_arm,trace_path_dual,CERTIFIED,CLEAN,18,18,
+toy_dual_arm,track_target,CERTIFIED,CLEAN,18,18,
+toy_dual_arm,track_target_dual,CERTIFIED,CLEAN,18,18,
+toy_dual_arm,turn_lever,CERTIFIED,CLEAN,18,18,
+toy_dual_arm,turn_lever_dual,CERTIFIED,CLEAN,18,18,
+toy_dual_arm,unstack,FAIL,CLEAN,0,24,object height off by 0.042 m (not resting on the target surface)
+toy_dual_arm,wipe,CERTIFIED,CLEAN,18,18,
+toy_dual_arm,wipe_dual,CERTIFIED,CLEAN,18,18,
+toy_hand,finger_press,CERTIFIED,NOT-COVERED,6,6,
+toy_hand,finger_reach,FAIL,NOT-COVERED,4,6,construction failed: RuntimeError: no collision-free finger configuration moves every tip min_move
+toy_hand,reach,PARTIAL,NOT-COVERED,16,18,effector error 0.0199 m (tol 0.01)
+toy_hand,reach_around,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable target behind a wall
+toy_hand,trace_path,FAIL,NOT-COVERED,12,18,construction failed: RuntimeError: no reachable square near the start pose
+toy_hand,track_target,FAIL,NOT-COVERED,12,18,construction failed: RuntimeError: no reachable tracking circle near the start pose
+toy_legged_arm,body_roll,VACUOUS,CLEAN,18,18,
+toy_legged_arm,body_tilt,CERTIFIED,CLEAN,18,18,
+toy_legged_arm,body_yaw,CERTIFIED,CLEAN,18,18,
+toy_legged_arm,com_shift,CERTIFIED,CLEAN,12,12,
+toy_legged_arm,crouch,CERTIFIED,CLEAN,18,18,
+toy_legged_arm,hold_payload_legged,CERTIFIED,CLEAN,24,24,
+toy_legged_arm,lift_foot,CERTIFIED,CLEAN,12,12,
+toy_legged_arm,lift_hold_legged,CERTIFIED,CLEAN,24,24,
+toy_legged_arm,pick_place_legged,FAIL,THIN,0,24,object 0.163 m from target (tol 0.03)
+toy_legged_arm,press_legged,CERTIFIED,CLEAN,18,18,
+toy_legged_arm,push_object_legged,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable push spot
+toy_legged_arm,reach_legged,CERTIFIED,CLEAN,18,18,
+toy_legged_arm,slide_rail_legged,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable rail spot
+toy_legged_arm,stack_legged,FAIL,THIN,0,18,top 0.163 m off the bottom's centre
+toy_legged_arm,stand_on_slope,FAIL,CLEAN,8,12,feet slipped 0.0107 m
+toy_legged_arm,stand_push,VACUOUS,CLEAN,18,18,
+toy_legged_arm,stand_tall,VACUOUS,CLEAN,18,18,
+toy_legged_arm,step_in_place,CERTIFIED,CLEAN,12,12,
+toy_legged_arm,trace_path_legged,CERTIFIED,CLEAN,18,18,
+toy_legged_arm,track_target_legged,CERTIFIED,CLEAN,18,18,
+toy_legged_arm,turn_lever_legged,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable lever spot
+toy_legged_arm,wipe_legged,FAIL,CLEAN,12,18,slid 0.034 m under force in range (need 0.05)
+toy_mobile_manip,deliver,CERTIFIED,CLEAN,24,24,
+toy_mobile_manip,draw_line,FAIL,CLEAN,0,18,strayed 0.0108 m from the line (max 0.006)
+toy_mobile_manip,fetch,CERTIFIED,CLEAN,24,24,
+toy_mobile_manip,glide_dock,FAIL,CLEAN,0,6,never touched the dock
+toy_mobile_manip,glide_park,CERTIFIED,CLEAN,12,12,
+toy_mobile_manip,glide_path,CERTIFIED,CLEAN,12,12,
+toy_mobile_manip,glide_push,FAIL,CLEAN,0,18,object 0.450 m from target (tol 0.05)
+toy_mobile_manip,glide_to,CERTIFIED,CLEAN,12,12,
+toy_mobile_manip,glide_turn,CERTIFIED,CLEAN,6,6,
+toy_mobile_manip,hold_payload,CERTIFIED,CLEAN,24,24,
+toy_mobile_manip,lift_hold,CERTIFIED,CLEAN,24,24,
+toy_mobile_manip,mm_pick_place,PARTIAL,CLEAN,22,24,base drifted 0.0169 m (max 0.01)
+toy_mobile_manip,mm_press_button,CERTIFIED,CLEAN,18,18,
+toy_mobile_manip,mm_reach,PARTIAL,CLEAN,16,18,base drifted 0.0166 m (max 0.01)
+toy_mobile_manip,pick_place,CERTIFIED,CLEAN,24,24,
+toy_mobile_manip,press,CERTIFIED,CLEAN,18,18,
+toy_mobile_manip,press_button,CERTIFIED,CLEAN,18,18,
+toy_mobile_manip,push_object,CERTIFIED,CLEAN,24,24,
+toy_mobile_manip,reach,CERTIFIED,CLEAN,18,18,
+toy_mobile_manip,reach_around,FAIL,CLEAN,12,18,effector error 0.0181 m (tol 0.01)
+toy_mobile_manip,reach_while_moving,CERTIFIED,CLEAN,18,18,
+toy_mobile_manip,slide_rail,CERTIFIED,CLEAN,24,24,
+toy_mobile_manip,sort,CERTIFIED,CLEAN,24,24,
+toy_mobile_manip,stack,CERTIFIED,CLEAN,18,18,
+toy_mobile_manip,stack_tower,CERTIFIED,CLEAN,24,24,
+toy_mobile_manip,strike,CERTIFIED,CLEAN,24,24,
+toy_mobile_manip,tap_sequence,CERTIFIED,CLEAN,18,18,
+toy_mobile_manip,topple,CERTIFIED,CLEAN,24,24,
+toy_mobile_manip,trace_path,CERTIFIED,CLEAN,18,18,
+toy_mobile_manip,track_target,FAIL,CLEAN,6,18,tracking RMS 0.015 m (max 0.01)
+toy_mobile_manip,turn_lever,CERTIFIED,CLEAN,18,18,
+toy_mobile_manip,unstack,FAIL,CLEAN,0,24,objects 0.061 m apart (need 0.11000000000000001)
+toy_mobile_manip,wipe,CERTIFIED,CLEAN,18,18,
+toy_planar,glide_dock,CERTIFIED,CLEAN,6,6,
+toy_planar,glide_park,CERTIFIED,CLEAN,12,12,
+toy_planar,glide_path,CERTIFIED,CLEAN,12,12,
+toy_planar,glide_push,FAIL,CLEAN,12,18,object 0.282 m from target (tol 0.05)
+toy_planar,glide_to,CERTIFIED,CLEAN,12,12,
+toy_planar,glide_turn,CERTIFIED,CLEAN,6,6,
+toy_quad,body_roll,FAIL,CLEAN,6,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0170 m; pitch=0.0, dz=0.000)"
+toy_quad,body_tilt,CERTIFIED,CLEAN,18,18,
+toy_quad,body_yaw,REFUSED,NONE,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0186 m; pitch=0.0, dz=0.000)"
+toy_quad,com_shift,FAIL,CLEAN,8,12,"construction failed: RuntimeError: cannot shift the COM along [0.71, 0.71] (support reach 0.169 m, kinematic reach 0.007 m)"
+toy_quad,crouch,CERTIFIED,CLEAN,18,18,
+toy_quad,lift_foot,FAIL,CLEAN,8,12,construction failed: RuntimeError: COM can get only 0.0007 m inside the remaining support (need 0.01)
+toy_quad,stand_on_slope,FAIL,CLEAN,8,12,construction failed: RuntimeError: legs cannot roll the body 0.03 rad with the feet fixed (max 0.018)
+toy_quad,stand_push,VACUOUS,CLEAN,18,18,
+toy_quad,stand_tall,VACUOUS,CLEAN,18,18,
+toy_quad,step_in_place,REFUSED,NONE,0,12,construction failed: RuntimeError: COM can get only 0.0007 m inside the remaining support (need 0.01)
+toy_quad3,body_roll,VACUOUS,CLEAN,18,18,
+toy_quad3,body_tilt,CERTIFIED,CLEAN,18,18,
+toy_quad3,body_yaw,CERTIFIED,CLEAN,18,18,
+toy_quad3,com_shift,CERTIFIED,CLEAN,12,12,
+toy_quad3,crouch,CERTIFIED,CLEAN,18,18,
+toy_quad3,lift_foot,CERTIFIED,CLEAN,12,12,
+toy_quad3,stand_on_slope,PARTIAL,CLEAN,10,12,feet slipped 0.0123 m
+toy_quad3,stand_push,VACUOUS,CLEAN,18,18,
+toy_quad3,stand_tall,VACUOUS,CLEAN,18,18,
+toy_quad3,step_in_place,CERTIFIED,CLEAN,12,12,
+toy_quadrotor,carry_payload,CERTIFIED,NOT-COVERED,12,12,
+toy_quadrotor,fly_to,CERTIFIED,NOT-COVERED,12,12,
+toy_quadrotor,hover,CERTIFIED,NOT-COVERED,18,18,
+toy_quadrotor,hover_gust,CERTIFIED,NOT-COVERED,12,12,
+toy_quadrotor,land,CERTIFIED,NOT-COVERED,12,12,
+toy_quadrotor,orbit,FAIL,NOT-COVERED,0,12,visited 3/8 waypoints in order
+toy_quadrotor,perch,CERTIFIED,NOT-COVERED,12,12,
+toy_quadrotor,push_wall,CERTIFIED,NOT-COVERED,6,6,
+toy_quadrotor,track_point,CERTIFIED,NOT-COVERED,12,12,
+toy_quadrotor,vertical_climb,CERTIFIED,NOT-COVERED,12,12,
+toy_quadrotor,waypoints,CERTIFIED,NOT-COVERED,12,12,
+toy_quadrotor,yaw_turn,CERTIFIED,NOT-COVERED,12,12,
+trossen_vx300s,draw_line,FAIL,CLEAN,0,18,strayed 0.0116 m from the line (max 0.006)
+trossen_vx300s,hold_payload,CERTIFIED,CLEAN,24,24,
+trossen_vx300s,lift_hold,CERTIFIED,CLEAN,24,24,
+trossen_vx300s,pick_place,CERTIFIED,CLEAN,24,24,
+trossen_vx300s,press,CERTIFIED,CLEAN,18,18,
+trossen_vx300s,press_button,FAIL,CLEAN,0,18,button travelled 0.0049 m (need 0.006)
+trossen_vx300s,push_object,FAIL,CLEAN,16,24,object 0.040 m from target (tol 0.03)
+trossen_vx300s,reach,CERTIFIED,CLEAN,18,18,
+trossen_vx300s,reach_around,CERTIFIED,THIN,18,18,
+trossen_vx300s,slide_rail,CERTIFIED,CLEAN,24,24,
+trossen_vx300s,sort,CERTIFIED,CLEAN,24,24,
+trossen_vx300s,stack,CERTIFIED,CLEAN,18,18,
+trossen_vx300s,stack_tower,CERTIFIED,CLEAN,24,24,
+trossen_vx300s,strike,FAIL,FAIL,3,24,peak speed in the cone 0.296 m/s (need 0.32496775312305826)
+trossen_vx300s,tap_sequence,CERTIFIED,CLEAN,18,18,
+trossen_vx300s,topple,CERTIFIED,CLEAN,24,24,
+trossen_vx300s,trace_path,CERTIFIED,CLEAN,18,18,
+trossen_vx300s,track_target,FAIL,CLEAN,6,18,tracking RMS 0.012 m (max 0.01)
+trossen_vx300s,turn_lever,CERTIFIED,CLEAN,18,18,
+trossen_vx300s,unstack,CERTIFIED,CLEAN,24,24,
+trossen_vx300s,wipe,FAIL,CLEAN,0,18,slid 0.000 m under force in range (need 0.05)
+ufactory_lite6,draw_line,FAIL,THIN,6,18,slid 0.003 m under force in range (need 0.0822689123151217)
+ufactory_lite6,press,FAIL,FAIL,0,18,"force in [1.0370844934952799, 200] N held 0.07 s (need 1.0)"
+ufactory_lite6,press_button,CERTIFIED,THIN,18,18,
+ufactory_lite6,push_object,FAIL,THIN,0,24,object 0.041 m from target (tol 0.03)
+ufactory_lite6,reach,CERTIFIED,THIN,18,18,
+ufactory_lite6,reach_around,FAIL,THIN,12,18,"robot geoms [12, 14] touched the world at t=2.848"
+ufactory_lite6,slide_rail,CERTIFIED,THIN,24,24,
+ufactory_lite6,strike,CERTIFIED,THIN,24,24,
+ufactory_lite6,tap_sequence,CERTIFIED,THIN,18,18,
+ufactory_lite6,topple,CERTIFIED,THIN,24,24,
+ufactory_lite6,trace_path,CERTIFIED,FAIL,18,18,
+ufactory_lite6,track_target,CERTIFIED,THIN,18,18,
+ufactory_lite6,turn_lever,CERTIFIED,THIN,18,18,
+ufactory_lite6,wipe,FAIL,FAIL,0,18,slid 0.002 m under force in range (need 0.05)
+ufactory_xarm7,draw_line,FAIL,CLEAN,0,18,strayed 0.0088 m from the line (max 0.006)
+ufactory_xarm7,hold_payload,FAIL,CLEAN,0,24,held 0.00 s at the end (need 2.0 s)
+ufactory_xarm7,lift_hold,FAIL,CLEAN,0,24,held 0.00 s at the end (need 1.0 s)
+ufactory_xarm7,pick_place,FAIL,CLEAN,0,24,object 0.031 m from target (tol 0.03)
+ufactory_xarm7,press,CERTIFIED,CLEAN,18,18,
+ufactory_xarm7,press_button,CERTIFIED,CLEAN,18,18,
+ufactory_xarm7,push_object,CERTIFIED,CLEAN,24,24,
+ufactory_xarm7,reach,CERTIFIED,CLEAN,18,18,
+ufactory_xarm7,reach_around,CERTIFIED,CLEAN,18,18,
+ufactory_xarm7,slide_rail,CERTIFIED,CLEAN,24,24,
+ufactory_xarm7,sort,FAIL,CLEAN,14,24,object 0.035 m from target (tol 0.03)
+ufactory_xarm7,stack,FAIL,CLEAN,6,18,top 0.191 m off the bottom's centre
+ufactory_xarm7,stack_tower,FAIL,CLEAN,3,24,top 0.039 m off the bottom's centre
+ufactory_xarm7,strike,CERTIFIED,FAIL,24,24,
+ufactory_xarm7,tap_sequence,CERTIFIED,CLEAN,18,18,
+ufactory_xarm7,topple,CERTIFIED,CLEAN,24,24,
+ufactory_xarm7,trace_path,CERTIFIED,CLEAN,18,18,
+ufactory_xarm7,track_target,FAIL,CLEAN,6,18,tracking RMS 0.011 m (max 0.01)
+ufactory_xarm7,turn_lever,CERTIFIED,CLEAN,18,18,
+ufactory_xarm7,unstack,FAIL,CLEAN,9,24,object 0.205 m from target (tol 0.03)
+ufactory_xarm7,wipe,FAIL,CLEAN,0,18,slid 0.002 m under force in range (need 0.05)
+unitree_a1,body_roll,VACUOUS,CLEAN,18,18,
+unitree_a1,body_tilt,CERTIFIED,CLEAN,18,18,
+unitree_a1,body_yaw,CERTIFIED,CLEAN,18,18,
+unitree_a1,com_shift,CERTIFIED,CLEAN,12,12,
+unitree_a1,crouch,CERTIFIED,CLEAN,18,18,
+unitree_a1,lift_foot,PARTIAL,CLEAN,10,12,lifted 0/1 feet clear for 1.0 s (best [0.0])
+unitree_a1,stand_on_slope,CERTIFIED,CLEAN,12,12,
+unitree_a1,stand_push,VACUOUS,CLEAN,18,18,
+unitree_a1,stand_tall,VACUOUS,CLEAN,18,18,
+unitree_a1,step_in_place,FAIL,CLEAN,6,12,"lifted 0/4 feet clear for 0.3 s (best [0.0, 0.0, 0.0, 0.0])"
+unitree_g1,body_roll,FAIL,CLEAN,6,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0334 m; pitch=0.0, dz=0.000)"
+unitree_g1,body_tilt,CERTIFIED,CLEAN,18,18,
+unitree_g1,body_yaw,FAIL,CLEAN,6,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 0.040 rad)"
+unitree_g1,com_shift,CERTIFIED,CLEAN,12,12,
+unitree_g1,crouch,CERTIFIED,CLEAN,18,18,
+unitree_g1,stand_on_slope,REFUSED,FAIL,0,12,construction failed: RuntimeError: legs cannot roll the body 0.03 rad with the feet fixed (max 0.034)
+unitree_g1,stand_push,FAIL,FAIL,12,18,attitude dropped to up=-0.073 (< 0.85)
+unitree_g1,stand_tall,REFUSED,NONE,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0600 m; pitch=0.0, dz=0.017)"
+unitree_g1_hands,body_roll,FAIL,CLEAN,6,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0334 m; pitch=0.0, dz=0.000)"
+unitree_g1_hands,body_tilt,CERTIFIED,CLEAN,18,18,
+unitree_g1_hands,body_yaw,FAIL,CLEAN,6,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 0.040 rad)"
+unitree_g1_hands,com_shift,CERTIFIED,CLEAN,12,12,
+unitree_g1_hands,crouch,CERTIFIED,CLEAN,18,18,
+unitree_g1_hands,finger_press,REFUSED,NONE,0,6,construction failed: RuntimeError: no finger chain resolves from palm to a distal link
+unitree_g1_hands,finger_reach,REFUSED,NONE,0,6,construction failed: RuntimeError: no finger chain resolves from palm to a distal link
+unitree_g1_hands,hold_payload_legged,FAIL,FAIL,0,24,held 0.00 s at the end (need 2.0 s)
+unitree_g1_hands,lift_hold_legged,FAIL,FAIL,0,24,held 0.00 s at the end (need 1.0 s)
+unitree_g1_hands,pick_place_legged,FAIL,FAIL,0,24,object 0.248 m from target (tol 0.03)
+unitree_g1_hands,press_legged,FAIL,THIN,0,18,"force in [4.860220635610794, 200] N held 0.00 s (need 1.0)"
+unitree_g1_hands,push_object_legged,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable push spot
+unitree_g1_hands,reach_legged,FAIL,FAIL,0,18,effector error 0.0241 m (tol 0.01)
+unitree_g1_hands,slide_rail_legged,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable rail spot
+unitree_g1_hands,stack_legged,FAIL,FAIL,0,18,top 0.244 m off the bottom's centre
+unitree_g1_hands,stand_on_slope,REFUSED,FAIL,0,12,construction failed: RuntimeError: legs cannot roll the body 0.03 rad with the feet fixed (max 0.034)
+unitree_g1_hands,stand_push,FAIL,FAIL,12,18,attitude dropped to up=-0.077 (< 0.85)
+unitree_g1_hands,stand_tall,REFUSED,NONE,0,18,"construction failed: RuntimeError: feet cannot hold their positions in the target posture (IK error 0.0597 m; pitch=0.0, dz=0.017)"
+unitree_g1_hands,trace_path_legged,FAIL,FAIL,0,18,visited 0/5 waypoints in order
+unitree_g1_hands,track_target_legged,FAIL,FAIL,0,18,tracking RMS 0.019 m (max 0.01)
+unitree_g1_hands,turn_lever_legged,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable lever spot
+unitree_g1_hands,wipe_legged,FAIL,THIN,0,18,slid 0.000 m under force in range (need 0.05)
+unitree_go1,body_roll,FAIL,CLEAN,12,18,non-support contact with the world
+unitree_go1,body_tilt,FAIL,CLEAN,12,18,non-support contact with the world
+unitree_go1,body_yaw,FAIL,CLEAN,12,18,non-support contact with the world
+unitree_go1,com_shift,FAIL,CLEAN,6,12,non-support contact with the world
+unitree_go1,crouch,FAIL,CLEAN,12,18,non-support contact with the world
+unitree_go1,lift_foot,FAIL,CLEAN,6,12,non-foot contact with the world
+unitree_go1,stand_on_slope,FAIL,CLEAN,6,12,non-foot contact with the world
+unitree_go1,stand_push,FAIL,CLEAN,12,18,non-support contact with the world at t=0.001
+unitree_go1,stand_tall,FAIL,CLEAN,12,18,non-support contact with the world
+unitree_go1,step_in_place,FAIL,CLEAN,6,12,non-foot contact with the world
+unitree_go2,body_roll,VACUOUS,CLEAN,18,18,
+unitree_go2,body_tilt,CERTIFIED,CLEAN,18,18,
+unitree_go2,body_yaw,CERTIFIED,CLEAN,18,18,
+unitree_go2,com_shift,CERTIFIED,CLEAN,12,12,
+unitree_go2,crouch,CERTIFIED,CLEAN,18,18,
+unitree_go2,lift_foot,CERTIFIED,CLEAN,12,12,
+unitree_go2,stand_on_slope,CERTIFIED,CLEAN,12,12,
+unitree_go2,stand_push,VACUOUS,CLEAN,18,18,
+unitree_go2,stand_tall,VACUOUS,CLEAN,18,18,
+unitree_go2,step_in_place,CERTIFIED,CLEAN,12,12,
+unitree_h1,body_roll,FAIL,FAIL,6,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 3.142 rad)"
+unitree_h1,body_tilt,FAIL,FAIL,10,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 3.137 rad)"
+unitree_h1,body_yaw,FAIL,FAIL,8,18,"posture held 0.00 s at the end (need 1.0; height err 0.000 m, attitude err 3.136 rad)"
+unitree_h1,com_shift,PARTIAL,FAIL,10,12,"COM held 0.00 s at the end (need 1.0; COM err 1.044 m, attitude err 1.643 rad)"
+unitree_h1,crouch,FAIL,FAIL,10,18,"posture held 0.00 s at the end (need 1.0; height err 0.693 m, attitude err 3.140 rad)"
+unitree_h1,stand_on_slope,FAIL,FAIL,0,12,level within 0.03 rad for 0.00 s at the end (need 1.0; tilt now 1.626 rad)
+unitree_h1,stand_push,FAIL,FAIL,2,18,attitude dropped to up=-0.085 (< 0.85)
+unitree_h1,stand_tall,FAIL,FAIL,10,18,"posture held 0.00 s at the end (need 1.0; height err 0.858 m, attitude err 3.141 rad)"
+unitree_z1,draw_line,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable drawing spot
+unitree_z1,press,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable press spot
+unitree_z1,press_button,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable button spot
+unitree_z1,push_object,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable push spot
+unitree_z1,reach,CERTIFIED,CLEAN,18,18,
+unitree_z1,reach_around,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable target behind a wall
+unitree_z1,slide_rail,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable rail spot
+unitree_z1,strike,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable strike spot
+unitree_z1,tap_sequence,REFUSED,NONE,0,18,construction failed: RuntimeError: found 0 of 4 reachable spots
+unitree_z1,topple,REFUSED,NONE,0,24,construction failed: RuntimeError: no reachable topple spot
+unitree_z1,trace_path,CERTIFIED,CLEAN,18,18,
+unitree_z1,track_target,CERTIFIED,CLEAN,18,18,
+unitree_z1,turn_lever,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable lever spot
+unitree_z1,wipe,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable wipe spot
+universal_robots_ur10e,draw_line,FAIL,THIN,0,18,slid 0.002 m under force in range (need 0.0822689123151217)
+universal_robots_ur10e,press,CERTIFIED,THIN,18,18,
+universal_robots_ur10e,press_button,CERTIFIED,THIN,18,18,
+universal_robots_ur10e,push_object,FAIL,THIN,0,24,object 0.051 m from target (tol 0.03)
+universal_robots_ur10e,reach,CERTIFIED,THIN,18,18,
+universal_robots_ur10e,reach_around,FAIL,FAIL,0,18,effector error 0.1429 m (tol 0.01)
+universal_robots_ur10e,slide_rail,CERTIFIED,THIN,24,24,
+universal_robots_ur10e,strike,CERTIFIED,THIN,24,24,
+universal_robots_ur10e,tap_sequence,CERTIFIED,THIN,18,18,
+universal_robots_ur10e,topple,CERTIFIED,THIN,24,24,
+universal_robots_ur10e,trace_path,CERTIFIED,THIN,18,18,
+universal_robots_ur10e,track_target,FAIL,THIN,6,18,tracking RMS 0.017 m (max 0.01)
+universal_robots_ur10e,turn_lever,CERTIFIED,THIN,18,18,
+universal_robots_ur10e,wipe,FAIL,THIN,0,18,slid 0.009 m under force in range (need 0.05)
+universal_robots_ur5e,draw_line,FAIL,CLEAN,0,18,slid 0.002 m under force in range (need 0.0822689123151217)
+universal_robots_ur5e,press,CERTIFIED,CLEAN,18,18,
+universal_robots_ur5e,press_button,CERTIFIED,CLEAN,18,18,
+universal_robots_ur5e,push_object,FAIL,CLEAN,0,24,object 0.042 m from target (tol 0.03)
+universal_robots_ur5e,reach,CERTIFIED,CLEAN,18,18,
+universal_robots_ur5e,reach_around,FAIL,FAIL,0,18,effector error 0.0924 m (tol 0.01)
+universal_robots_ur5e,slide_rail,CERTIFIED,CLEAN,24,24,
+universal_robots_ur5e,strike,CERTIFIED,CLEAN,24,24,
+universal_robots_ur5e,tap_sequence,CERTIFIED,CLEAN,18,18,
+universal_robots_ur5e,topple,CERTIFIED,CLEAN,24,24,
+universal_robots_ur5e,trace_path,FAIL,CLEAN,0,18,visited 1/5 waypoints in order
+universal_robots_ur5e,track_target,FAIL,CLEAN,0,18,tracking RMS 0.024 m (max 0.01)
+universal_robots_ur5e,turn_lever,CERTIFIED,CLEAN,18,18,
+universal_robots_ur5e,wipe,FAIL,CLEAN,0,18,slid 0.005 m under force in range (need 0.05)
+wonik_allegro_right,finger_press,CERTIFIED,NOT-COVERED,6,6,
+wonik_allegro_right,finger_reach,CERTIFIED,NOT-COVERED,6,6,
+wonik_allegro_right,reach,FAIL,NOT-COVERED,0,18,"robot geoms [2, 14, 16] touched the world at t=0.108"
+wonik_allegro_right,reach_around,REFUSED,NONE,0,18,construction failed: RuntimeError: no reachable target behind a wall
+wonik_allegro_right,trace_path,REFUSED,NOT-COVERED,0,18,"robot geoms [2, 14, 16] touched the world at t=0.108"
+wonik_allegro_right,track_target,REFUSED,NOT-COVERED,0,18,tipped (up 0.000)

@@ -1,0 +1,160 @@
+\section{Claim registry, provenance and audits}\label{app:claims}
+
+The main text refers to results in words. This appendix gives, for each, the identifier, grade and wording limits
+from the project's claim registry (\code{CLAIM_REGISTRY.md}) and its addendum of 11 October 2026
+(\code{CLAIM_REGISTRY_ADDENDUM_2026-10-11.md}), and the file each number, table and figure was taken from. Paths are
+relative to the project's source tree, collected under \code{referenced/} at
+\url{https://github.com/rohit-ravi2/gris-paper}. The files \code{EQUATION_SOURCES.md}
+and \code{CLAIM_LOCK.md} that accompany the manuscript give the same maps with line numbers.
+
+\subsection{Grades}
+
+The registry's grades are: A, corrected plant, start pose passing the static certificate, validity gates,
+seed-replicated, measured at a faithful 1\,ms step; B, validated with incomplete robustness; C, analytic only;
+D, historical and invalid (none is used). Addendum rows carry a status (Supported, Partially supported,
+Unsupported, Falsified, Not tested) in place of a grade. All grades concern simulation.
+
+\subsection{The actuator-envelope audit}\label{app:audit}
+
+The audit of 11 October 2026 (\claim{CLAIM-ENV-01}, grade A as an audit) found that with only torque limits and the
+driving envelope of Eq.~\eqref{eq:envelope} enforced, joints had been carried past rated speed in the two fastest
+solutions then on record: in a 25.2\,m/s throw the wrist reached 2.72 times and the elbow 1.05 times rated speed, and
+in a 3.5\,m/s deep-crouch jump the waist reached 1.16, the elbow 1.13 and the knee 1.05 times. Both figures were
+retracted as not realisable by the declared actuators, and the brake of Eq.~\eqref{eq:brake} with the 1.10 gate was
+added to every rollout. The registry row lists as superseded ``any pre-audit speed/height figure in this registry''.
+In this paper, results obtained before the audit are marked ``original envelope'' (column ``env.'' below: orig.),
+are used for comparisons between conditions run on that plant, and are not presented as attainable under the
+corrected envelope. Whether the registry row should be read as excluding such labelled use is noted for the author
+in the files that accompany the manuscript. The registry gives the wrist ratio as 2.72; a comment in the throw code
+gives 3.1.
+
+\subsection{Registry claims used}
+
+{\small
+\begin{longtable}{@{}p{0.105\linewidth}p{0.06\linewidth}p{0.20\linewidth}p{0.06\linewidth}p{0.40\linewidth}p{0.05\linewidth}@{}}
+\caption{Registry claims used, the result each corresponds to in the text, and the registry's wording limits.}\label{tab:claims}\\
+\toprule
+claim & grade & result in the text & where & wording the registry excludes, and caveats & env. \\
+\midrule
+\endfirsthead
+\toprule
+claim & grade & result in the text & where & wording the registry excludes, and caveats & env. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+JUMP-01 & A unseeded; B seeded & unseeded G1 jump medians & \ref{sec:prior} & ``G1 jumps about 2.2\,m/s'' as a capability statement; ``1.92\,m/s'' on the rotation-limited task (superseded). Values are search-limited. & orig. \\
+JUMP-02 & A & unseeded H1 jump medians & \ref{sec:prior} & Same search-limit caveat. & orig. \\
+PR-01 & A & recruitment rises with demand & \ref{sec:pr} & ``Demand does not change recruitment''; ``all humanoids''. The high-demand plateau approximates the capacity-share value. & orig. \\
+NS-01 & B & penalty toward human motion costs speed & \ref{sec:prior} & ``Native beats mocap by 0.4--0.5\,m/s'' (that was the penalty). & orig. \\
+NS-02 & A & human clip as seed: no reliable difference & \ref{sec:prior} & ``Native beats mocap-seeded refinement''. & orig. \\
+NS-03 & B & tracking a retargeted clip & \ref{sec:prior} & ``Never produced a valid jump'' (measurement artefact). & orig. \\
+NS-04 & A & deep-crouch starting motion changes the strategy & \ref{sec:prior} & Peak ground-reaction magnitudes as properties of the jump (impact transients of 5--27 body weights); ``landable'' on G1 in general (11/40). & orig. \\
+DEV-01 & B & signature of unseeded jumps; where they differ from human motion & \ref{sec:prior} & None listed. & orig. \\
+MECH-01 & B & placement of capacity along the chain & \ref{sec:mech} & None listed. Registry reading: mechanics and accessibility both matter. & orig. \\
+MECH-02 & B, demoted & work shares track capacity shares & \ref{sec:pr} & Largely definitional; only the 0.09--0.15 residual is informative. & orig. \\
+MECH-03 & B$-$, weakened & knee--hip interaction & \ref{sec:mech} & Four seeds. & orig. \\
+AN-01 & C & normalisation across bodies & \ref{app:deriv} & Analytic only. & --- \\
+AN-03 & C, demoted & knee dominates sensitivity of depth & \ref{sec:boundnumbers} & A property of the bound. & --- \\
+AN-04 & C+B & energy bound does not resolve recruitment & \ref{sec:boundnumbers} & ``Required depth predicts recruitment''. & --- \\
+GATEA-01 & B & planar-human squat jump & \ref{sec:gatea} & ``Gate A passes'' without naming the spec; quoting swept points as the model; heights from before the last correction to that model. & --- \\
+GATEA-02 & B & strength scaling without re-optimisation & \ref{sec:gatea} & ``Bobbert passes 7/8'' (earlier, contaminated result). & --- \\
+GATEA-03 & B & counter-movement lower than squat jump & \ref{sec:gatea} & None listed. A property of the actuator model class. & --- \\
+CERT-01 & A & static certificate matches simulator statics & \ref{sec:gate1} & None listed. Necessary, not sufficient. & --- \\
+THROW-01 & B & whole body against arm alone & \ref{sec:throw} & ``Humanoids need legs to throw'' generally. & orig. \\
+THROW-02 & B & legs' share rises with demanded speed & \ref{sec:throw} & ``Recruitment law confirmed''; cross-condition share comparisons. Held-joint work uncounted. & orig. \\
+THROW-02 (11 Oct.\ row) & B & wind-up throw at 16.0\,m/s & \ref{sec:throw} & The retracted 25\,m/s; ``human-like'' without the envelope caveat. Robot not recovered after release. & corr. \\
+THROW-03 & B & speed increases distally; timing order & \ref{sec:throw} & ``Proximal-to-distal sequencing always emerges''. & orig. \\
+THROW-04 & B$-$ & starting motion on the throw & \ref{sec:throw} & ``The analytic prior beats native search on the throw''. & orig. \\
+LAW-01 & refuted & one-joint model of the arm ceiling & \ref{sec:throw}, \ref{app:deriv} & ``The recruitment law is predictive''; any re-grading of the pre-registered result. & orig. \\
+JUMP-03 & B & levelling-off within the deep-crouch strategy & \ref{sec:prior} & ``Globally optimal jump''; ``deployable''. & orig. \\
+JUMP-04 & B & held crouch against counter-movement & \ref{sec:prior} & A human-like counter-movement advantage on robots. & orig. \\
+LAND-01 & B & G1 landing & \ref{app:landing} & ``A deployable jump''; ``robust to disturbances''; ``respects hardware stop margins''; ``does not slip''. & orig. \\
+LAND-02 & B & landing controller on H1 & \ref{app:landing} & ``Works on any humanoid'' (two robots, one manufacturer, both flat-footed). & orig. \\
+LAND-03 & B & H1 deep-crouch landing & \ref{app:landing} & ``No speed cost on H1''; ``found from scratch''. & orig. \\
+TOOL-01 & direct inspection & actuator types of Menagerie humanoids & \ref{sec:actuators} & None listed. & --- \\
+ENV-01 & A (audit) & corrected envelope & \ref{sec:envelope}, \ref{app:audit} & ``Any pre-audit speed/height figure in this registry''. The brake model is conservative and declared, not measured. & --- \\
+\end{longtable}
+}
+
+\paragraph{Addendum rows used.}
+\begin{itemize}
+\item Corrected G1 throw is replayable, 15.995\,m/s at 1\,ms and 16.009\,m/s at 0.5\,ms: \emph{Supported}.
+\item Historical 25.2\,m/s throw is valid: \emph{Falsified}.
+\item Corrected throw has distal speed amplification: \emph{Partially supported}; strict peak-time order is false.
+\item Corrected throw establishes a kinetic-chain momentum-transfer law: \emph{Unsupported}.
+\item A prepared strategy prior improves low-budget discovery of a valid basin: \emph{Partially supported}, two-seed
+exploratory comparison.
+\item Capacity weighting is necessary for the prior's benefit: \emph{Unsupported so far}.
+\item Transfer to held-out directions; transfer across morphology for throwing: \emph{Not tested}.
+\item The construction reproduces a whole-body throw under the actuator envelope (22.6, 19.6, 21.2\,m/s):
+\emph{Supported}.
+\item The same procedure, given only an effect specification, produces valid kicks, strikes, a ball kick, a
+left-hand throw and an H1 throw: \emph{Supported}; mostly pilot budget.
+\item Capacity counterfactuals reorganise the technique ($n=3$ each): \emph{Supported}. The addendum counts weak
+legs as arm-led in 3 of 3 seeds and weak arm as body-led in 2 of 3, noting the third as body-led as well.
+\item Human shoulder range costs nothing ($n=3$): \emph{Supported}; one definition of the range.
+\item Kick and strike are reproducible full-budget techniques ($n=3$): \emph{Supported}; G1 only.
+\item The procedure produces a mechanically appropriate push; a sustained push: \emph{Falsified}.
+\end{itemize}
+
+\subsection{Corrections to the plant and the certificate}
+
+Three corrections to the dynamic plant changed earlier numbers. (i) The first dynamic study drove the robot through
+position servos and spawned it at the wrong height; on that model the difference between proximal-strong and
+distal-strong bodies was $-0.32$\,m/s on seed means and not resolvable, against $+0.71$\,m/s on the corrected
+torque-driven model (findings-ledger entries F-014, F-017), and recruitment was flat across demand on that model (F-011) and still flat on the corrected torque-driven model
+(F-016); the trend appeared only under the later faithful measurement behind PR-01. (ii) Early measurements were taken from a replay
+whose timestep differed from the search's; ``faithful'' means measured at the 1\,ms step the solution was found
+at. (iii) The envelope audit above. Two defects in the certificate's contact-point generation were corrected after
+comparison with simulation: a tilted capsule touching at one end had both ends counted (P11), and a heel point could
+be attached to a thigh geometry above it (P14). An overestimated capsule footprint inflated the G1 foot support by
+40\,mm before the correction described in Section~\ref{sec:gate1}.
+
+\subsection{Sources of numbers, tables and figures}
+
+{\small
+\begin{longtable}{@{}p{0.34\linewidth}p{0.62\linewidth}@{}}
+\caption{Source file for each table, figure and group of numbers outside the registry.}\label{tab:prov}\\
+\toprule
+item & source \\
+\midrule
+\endfirsthead
+\toprule
+item & source \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Table~\ref{tab:declared}; Table~\ref{tab:caps}; spec example & \code{src/movement_law/spec/} (schema, derive, capabilities); reviewed spec files; \code{paper/matrix1/} number audit for spec statistics \\
+G1 ratings and mass (Section~\ref{sec:ratings}) & \code{spec/g1.yaml}; \code{results/movements/MOVEMENTS_2026-10-19.md}; \code{results/heldout/summary.json} (Apollo assumption) \\
+Frontier values 7.82, 6.30; 6.59, 4.75, 4.25 & \code{docs/FRONTIER_g1_h1.md}; \code{docs/historical/ANALYTIC_LAYER_VERDICT.md} \\
+Ratio 0.560; human 225.3 and 154.7\,cm; $+2.77$\,m/s; seed spreads & \code{docs/historical/FINDINGS_LEDGER.md} (F-018, F-002, F-017) \\
+Fig.~\ref{fig:overlay} & \code{results/phase9/figs/analytic_vs_dynamic_overlay.png}, copied unchanged \\
+Table~\ref{tab:gate1}; certificate validation & \code{docs/GATE1_STATIC_FEASIBILITY.md} \\
+Table~\ref{tab:intrinsic} & \code{results/unified/fall/intrinsic.json} (values re-read for this revision) \\
+Eq.~\eqref{eq:capshare} value 4.66 & \code{docs/historical/TAUTOLOGY_AUDITS.md} \\
+Table~\ref{tab:throwrec}; Fig.~\ref{fig:throwrec}; segment speeds and timings; seeded against unseeded throw & \code{docs/historical/PHASE11_RESULTS.md} \\
+Fig.~\ref{fig:ladder} & registry (JUMP-01, JUMP-03, JUMP-04); \code{docs/historical/PHASE13_RESULTS.md} \\
+Fig.~\ref{fig:mech}; 16.0\,m/s throw record & \code{results/mechanism_corrected_throw.png}, copied unchanged; \code{results/mechanism_corrected_throw.json}; \code{results/audit_baseline_manifest.json} \\
+Table~\ref{tab:capacity}; Table~\ref{tab:construct}; Eq.~\eqref{eq:own} values & \code{results/construct/LEDGER.md} (work by group, release-speed decomposition, validity, budget); addendum \\
+Table~\ref{tab:mjobs} & \code{results/movements/MOVEMENTS_2026-10-19.md}; \code{results/overnight/QUOTABLE_OCT27.md} \S F \\
+Running (Section~\ref{sec:run}); stride-model ceilings & \code{results/overnight/QUOTABLE_OCT27.md} \S A3, \S E; \code{results/heldout/summary.json} \\
+Cell matrix (Section~\ref{app:matrix}) & \code{paper/matrix1/main.tex} and its generated tables \\
+Activities; Table~\ref{tab:segments} & \code{docs/framework/ACTIVITIES_SCOREBOARD.md}; \code{WRAPUP.md} (1 December 2026) \\
+Landing; Table~\ref{tab:disturb} & \code{docs/historical/PHASE14_RESULTS.md}; registry (LAND-01..03) \\
+Carrying; Table~\ref{tab:score} & \code{results/overnight/QUOTABLE_OCT27.md} \S A1, \S C1, \S E1 \\
+Controlled descent; Table~\ref{tab:rho} & \code{docs/FALLING.md}; \code{docs/VIABILITY.md}; \code{docs/DERIVED_MOVEMENTS.md} \\
+\end{longtable}
+}
+
+\paragraph{Notes on the sources.}
+The running, movement, carrying, descent, cell-matrix and activity results are not registry claims and carry no
+registry grade; each is quoted with the labels its source requires, and the items those sources mark as not to be
+quoted are not quoted (no G1 sprint speed at a knee rating of 139\,N\,m, no H1 running speed without its contact
+setting, no 15\,m throw as robust, no post-hoc predictor score as prediction). Two disagreements between sources are
+left as they are: the registry says the seeded throw is valid at every budget, while the phase record gives 3 of 4
+at the largest budget (the text uses the latter); and the addendum cites a construction ledger of 47 rows, which
+now has 59. The phrase ``passes the static certificate'' refers only to the linear program of Eq.~\eqref{eq:lp};
+the pass label of the cell matrix is the project grader's and is not a certification by any outside body. No
+statement in this paper is a claim about hardware.

@@ -1,0 +1,89 @@
+\section{Discussion and limitations}\label{sec:limits}
+
+\subsection{What the body specification determines}
+
+The question of Section~\ref{sec:intro} was how much of a movement is determined once the body and a physical goal
+are given. The results suggest an answer in three parts.
+
+\emph{Bounds and necessary conditions are determined analytically.} From the ratings and the model alone one obtains
+a hierarchy of bounds on joint work, a per-trajectory energy check that needs only the envelope and a measured
+duration, a static-equilibrium certificate relative to a stated contact model, and the load a contact places on each
+joint. These are exact statements under their stated assumptions, and Section~\ref{sec:spec} is explicit about which
+assumption each one needs.
+
+\emph{In these experiments the organisation of a movement follows the capacities together with the dynamics, and
+can be measured by intervention.} The number of joint groups sharing the work of a jump rises with demand and, on G1, levels off near the
+value implied by the division of peak power in the specification. The division of work in a throw follows the capacities when they are
+changed. Neither is given by the energy bound, which is satisfied by one joint group throughout the range in which
+recruitment changes: the bound constrains how much energy is available and is silent on how a constrained,
+balanced, time-limited movement must distribute it.
+
+\emph{Starting motions are computable from the specification and change what a search finds.} The deep crouch that
+the pose search returns for this body moved the jump to a strategy that neither unseeded search nor human recordings
+reached. This is the clearest sense in which information in the body specification was used to construct movement.
+
+\subsection{Limitations}
+
+\paragraph{Simulation.}
+Every result is from simulation; none was obtained on a robot. Rigid-body contact in simulation is a model with its
+own parameters, and some results depend on them: one running gait exists at one contact time constant and not at the
+default (Section~\ref{sec:run}). Impact force magnitudes at takeoff and landing are not reported as properties of a jump. The
+two-timestep gate removes some discretisation artefacts and cannot detect an error common to both steps.
+
+\paragraph{Actuator model.}
+The actuator is a linear torque--speed envelope with a first-order lag and a declared brake above rated speed. It
+has no thermal model, torque-rate limit, gearbox friction, backlash or series elasticity, and no distinction between
+continuous and peak ratings. The jump results of Section~\ref{sec:chains} were obtained under the original envelope
+and a 40\,ms lag; they support comparisons between conditions on that plant, and their absolute speeds have not been
+re-measured under the corrected envelope. Ratings themselves differ between sources
+(Section~\ref{sec:ratings}), and a method that constructs movement from the specification inherits its errors. Links,
+stops and transmissions have no ratings, so ``within the modelled limits'' is the strongest statement a result here
+supports.
+
+\paragraph{Search.}
+The constructor is a sampling optimizer over an open-loop torque parameterisation. A value it finds is a lower
+bound on what the modelled body can do, and a movement it does not find has not been shown to be impossible.
+Differences between bodies can reflect how easy each is to optimise as well as its mechanics
+(Section~\ref{sec:mech}). Several comparisons rest on two to four seeds. No comparison with model-based trajectory
+optimisation or whole-body predictive control is part of this report, so the paper characterises how the constructed
+movements are organised and does not rank the constructor against those methods.
+
+\paragraph{Prediction.}
+The analytic quantities bound and seed a movement; they do not predict its organisation or its magnitude. The
+sufficient depth has no resolution in the operating range, one quantitative model of capacity scaling was not
+confirmed, and specification-level predictors for load and speed identified the binding joint more reliably than the
+magnitude (Appendix~\ref{app:eng}). The sampled frontier is a lower estimate of the global energy ceiling and is not
+used to declare a movement impossible.
+
+\paragraph{Scope.}
+The graded results are on G1, with H1 for several: two humanoid models from one manufacturer, both flat-footed. The
+tasks are one jump, one throw definition, kicks and strikes, and a running ladder. The planar-human comparison
+reproduces jump height only with invented or rescaled strengths (Section~\ref{sec:gatea}), so the method has not
+been validated against a measured movement of a physical body. Movements that must end in a stable state (landing,
+recovery of balance, controlled descent) rely on hand-written feedback and are at an earlier stage
+(Appendix~\ref{app:eng}).
+
+\paragraph{Record and reproducibility.}
+The grades are the project's own. The internal record was written to be checked against and it led to the actuator
+correction described in Section~\ref{sec:envelope}, but it is not independent review. The code and result files referenced by this report are collected at
+\url{https://github.com/rohit-ravi2/gris-paper}; Appendices~\ref{app:deriv} and \ref{app:claims} give the function and file for every
+equation and number.
+
+\section{Conclusion}\label{sec:conclusion}
+
+A robot's body, written down as a model file and a short specification with sourced actuator ratings, determines a
+set of analytic quantities: an actuator envelope, nested bounds on joint work and takeoff energy with explicit
+assumptions, a static-equilibrium certificate, and the joint loads produced by a contact. Used as constraints and as
+a source of starting motions for a search whose objective is only a physical effect, these quantities yield
+coordinated whole-body movements in simulation that were not programmed.
+
+The organisation of those movements depends on the body in ways that can be measured by treating the specification
+as an experimental variable. Recruitment rises with demand on two humanoid models and, on G1, levels off near the value implied by the
+division of peak power in the specification. A whole-body throw does most of its positive actuator work at the legs and
+reorganises toward the arm or the body when leg or arm capacity is halved. A starting motion computed from the
+specification changes the jump strategy that a fixed-budget search finds, in two simulators and on two robots.
+
+These are simulation results on a small number of bodies and tasks, obtained with a simple optimizer, and their
+magnitudes are less secure than their directions. The implementation, GRIS, is a proof of concept of the method:
+state the body with provenance, derive what can be derived, construct the rest under the body's own limits, and
+measure how the result depends on the body.

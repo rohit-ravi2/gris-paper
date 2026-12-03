@@ -1,0 +1,15 @@
+{
+ "Cert": 206,
+ "Null": 198,
+ "Depth": 177,
+ "Probe": 147,
+ "Fb": 8,
+ "N": 642,
+ "FbBodies": 3,
+ "ProbeBodies": 24,
+ "CertPct": "32.1",
+ "NullPct": "30.8",
+ "DepthPct": "27.6",
+ "ProbePct": "22.9",
+ "FbPct": "1.2"
+}
