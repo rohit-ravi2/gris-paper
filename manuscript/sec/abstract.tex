@@ -1,20 +1,16 @@
 \begin{abstract}
 \noindent
-How much of a movement is determined by the body that makes it? We study this question on humanoid robot models by
-treating the body's physical capacities both as the input from which movement is constructed and as a variable that
-can be changed in simulation. A body is described by a simulator model file and a short specification of actuator
-ratings, kinematic chains and support, with the source of every number recorded. From this description we derive an actuator envelope, bounds on joint work and takeoff energy, a
-static-equilibrium certificate, and the joint loads induced by a contact. Each is stated with the assumptions it
-needs. These quantities constrain and seed a search whose objective is a physical effect, with no demonstrations and no
-learned policy; the search is given a designed parameterisation (open-loop torque knots, a horizon, a support contract
-and a start pose). In simulation the jump and throw searches produce coordinated whole-body movements whose joint
-sequence was not specified, and their organisation follows the body's capacities. The number of joint groups sharing the
-work of a jump rises with the demanded takeoff speed on two humanoid models, and on the one examined at high demand
-it levels off near the value implied by the division of peak power in the specification. A throw constructed for hand speed does most of its positive actuator work at the legs,
-and when the torque ratings of the legs and trunk, or of the throwing arm, are halved in the specification the division
-of work changes accordingly (three seeds per condition). A starting
-motion computed from the specification changes the jump strategy that a fixed-budget search finds; this comparison
-was made under an earlier form of the actuator envelope and was replicated in a second simulator and on a second
-robot. Simulations were run in MuJoCo, with that one result replicated in Drake; no hardware experiments were
-performed.
+We ask how much of a movement is determined by the body that makes it, treating the body's physical capacities both as the input from which movement is constructed and as a variable changed
+in simulation. A body is described by a simulator model file and a short specification of actuator ratings, kinematic
+chains and support, with sources recorded. From it we derive an actuator envelope, bounds on joint
+work and takeoff energy, a static-equilibrium certificate and contact-induced joint loads, each with its assumptions.
+These quantities constrain and seed a search whose objective is a physical effect, with no demonstrations and no
+learned policy; the search is given a designed parameterisation (open-loop torque knots, horizon, support contract,
+start pose). The number of joint groups sharing the work of a jump rises with the demanded takeoff speed on two
+humanoid models and, on one, levels off near the value implied by the division of peak power in the specification. A
+throw constructed for hand speed does most of its positive actuator work at the legs, and halving the torque ratings
+of the legs and trunk, or of the throwing arm, changes the division of work (three seeds per condition). A starting
+motion computed from the specification changes the jump strategy that a fixed-budget search finds, a comparison made under an earlier
+actuator envelope and replicated on a second robot and in Drake. All results are from simulation (MuJoCo, and Drake
+for that one replication); no hardware experiments were performed.
 \end{abstract}
